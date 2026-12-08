@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas Chicureo | Mudanzas en Chicureo y Colina',
-    description: 'Mudanzas en Chicureo y Colina. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Norte RM. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en Chicureo y Colina. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Norte RM. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas Chicureo, mudanzas en Chicureo, mudanzas Colina Chicureo, fletes Chicureo, mudanzas norte Santiago'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Chicureo. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Chicureo. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en Chicureo?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas Chicureo–Santiago suelen tener un valor según km y m³.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio tramitar el salvoconducto en notaría antes del traslado.' },

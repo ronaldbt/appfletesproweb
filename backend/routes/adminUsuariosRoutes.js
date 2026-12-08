@@ -28,6 +28,9 @@ router.get('/admin/usuarios', async (req, res) => {
     } else if (tipo === 'conductores') {
       filters.push('tipo = $' + (++paramCount));
       params.push('conductor');
+    } else if (tipo === 'admins') {
+      filters.push('tipo = $' + (++paramCount));
+      params.push('admin');
     }
 
     // Filtro por estado
@@ -117,16 +120,18 @@ router.get('/admin/usuarios', async (req, res) => {
 // Obtener estadísticas de usuarios
 router.get('/admin/usuarios/stats', async (req, res) => {
   try {
-    const [clientesResult, conductoresResult, activosResult] = await Promise.all([
+    const [clientesResult, conductoresResult, activosResult, adminsResult] = await Promise.all([
       db.query('SELECT COUNT(*) as total FROM usuarios WHERE tipo = \'cliente\''),
       db.query('SELECT COUNT(*) as total FROM usuarios WHERE tipo = \'conductor\''),
-      db.query('SELECT COUNT(*) as total FROM conductores WHERE activo = true')
+      db.query('SELECT COUNT(*) as total FROM conductores WHERE activo = true'),
+      db.query('SELECT COUNT(*) as total FROM usuarios WHERE tipo = \'admin\'')
     ]);
 
     res.json({
       totalClientes: parseInt(clientesResult.rows[0].total),
       totalConductores: parseInt(conductoresResult.rows[0].total),
-      conductoresActivos: parseInt(activosResult.rows[0].total)
+      conductoresActivos: parseInt(activosResult.rows[0].total),
+      totalAdmins: parseInt(adminsResult.rows[0].total)
     });
 
   } catch (error) {
@@ -134,6 +139,92 @@ router.get('/admin/usuarios/stats', async (req, res) => {
     res.status(500).json({ error: 'Error al obtener estadísticas' });
   }
 });
+
+const TIPOS_CREABLES = ['admin', 'cliente', 'conductor']
+
+router.post('/admin/usuarios', async (req, res) => {
+  const client = await db.pool.connect()
+  try {
+    const { nombre, email, telefono, password, tipo } = req.body || {}
+    const nombreLimpio = String(nombre || '').trim()
+    const emailLimpio = String(email || '').trim().toLowerCase()
+    const telefonoLimpio = String(telefono || '').trim()
+    const clave = String(password || '')
+
+    if (!nombreLimpio) {
+      return res.status(400).json({ error: 'El nombre es obligatorio' })
+    }
+    if (!TIPOS_CREABLES.includes(tipo)) {
+      return res.status(400).json({ error: 'El tipo debe ser admin, cliente o conductor' })
+    }
+    if (clave.length < 6) {
+      return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' })
+    }
+    if (tipo === 'admin' && !emailLimpio) {
+      return res.status(400).json({ error: 'Un administrador necesita email para iniciar sesión' })
+    }
+    if (tipo === 'conductor' && !telefonoLimpio) {
+      return res.status(400).json({ error: 'Un conductor necesita teléfono' })
+    }
+    if (!emailLimpio && !telefonoLimpio) {
+      return res.status(400).json({ error: 'Indica email o teléfono' })
+    }
+
+    if (emailLimpio) {
+      const ya = await client.query('SELECT id FROM usuarios WHERE LOWER(email) = LOWER($1) LIMIT 1', [emailLimpio])
+      if (ya.rowCount) return res.status(409).json({ error: 'Ya existe un usuario con este email' })
+    }
+    if (telefonoLimpio) {
+      const ya = await client.query('SELECT id FROM usuarios WHERE telefono = $1 LIMIT 1', [telefonoLimpio])
+      if (ya.rowCount) return res.status(409).json({ error: 'Ya existe un usuario con este teléfono' })
+    }
+
+    await client.query('BEGIN')
+    const bcrypt = require('bcrypt')
+    const hash = await bcrypt.hash(clave, 10)
+    const creado = await client.query(
+      `INSERT INTO usuarios (nombre, email, telefono, password, tipo)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id::text, nombre, email, telefono, tipo, creado_en`,
+      [nombreLimpio, emailLimpio || null, telefonoLimpio || null, hash, tipo]
+    )
+    const usuario = creado.rows[0]
+
+    if (tipo === 'conductor') {
+      const { rut, vehiculo_placa, vehiculo_tipo, direccion, zona } = req.body || {}
+      await client.query(
+        `INSERT INTO conductores (nombre, numero, rut, vehiculo_placa, vehiculo_tipo, direccion, activo, zona, usuario_id)
+         VALUES ($1, $2, $3, $4, $5, $6, true, $7, $8)`,
+        [
+          nombreLimpio,
+          telefonoLimpio,
+          rut || null,
+          vehiculo_placa || null,
+          vehiculo_tipo || null,
+          direccion || null,
+          zona || null,
+          usuario.id
+        ]
+      )
+    }
+
+    await client.query('COMMIT')
+    res.status(201).json({
+      success: true,
+      message: 'Usuario creado',
+      usuario
+    })
+  } catch (error) {
+    try { await client.query('ROLLBACK') } catch (_) {}
+    if (error && error.code === '23505') {
+      return res.status(409).json({ error: 'Ese email o teléfono ya está registrado' })
+    }
+    console.error('❌ Error al crear usuario:', error)
+    res.status(500).json({ error: 'Error al crear usuario' })
+  } finally {
+    client.release()
+  }
+})
 
 // Actualizar estado de conductor
 router.put('/admin/usuarios/:id/estado', async (req, res) => {
@@ -252,5 +343,52 @@ router.put('/admin/usuarios/:id', async (req, res) => {
     client.release();
   }
 });
+
+// Eliminar usuario
+router.delete('/admin/usuarios/:id', async (req, res) => {
+  const client = await db.pool.connect()
+  try {
+    const { id } = req.params
+    const current = await client.query(
+      'SELECT id, nombre, email, tipo FROM usuarios WHERE id = $1',
+      [id]
+    )
+    if (!current.rows.length) {
+      return res.status(404).json({ error: 'Usuario no encontrado' })
+    }
+    const user = current.rows[0]
+
+    if (user.tipo === 'admin') {
+      const admins = await client.query(
+        "SELECT COUNT(*)::int AS total FROM usuarios WHERE tipo = 'admin'"
+      )
+      if (admins.rows[0].total <= 1) {
+        return res.status(400).json({ error: 'No puedes eliminar el último administrador' })
+      }
+    }
+
+    await client.query('BEGIN')
+    // conductores.usuario_id es NO ACTION: borrar fila de conductor antes
+    await client.query('DELETE FROM conductores WHERE usuario_id = $1', [id])
+    await client.query('DELETE FROM usuarios WHERE id = $1', [id])
+    await client.query('COMMIT')
+
+    res.json({
+      success: true,
+      message: `Usuario ${user.nombre || user.email || id} eliminado`
+    })
+  } catch (error) {
+    try { await client.query('ROLLBACK') } catch (_) {}
+    console.error('❌ Error al eliminar usuario:', error)
+    if (error && error.code === '23503') {
+      return res.status(409).json({
+        error: 'No se puede eliminar: el usuario tiene registros asociados en otras tablas'
+      })
+    }
+    res.status(500).json({ error: 'Error al eliminar usuario' })
+  } finally {
+    client.release()
+  }
+})
 
 module.exports = router;

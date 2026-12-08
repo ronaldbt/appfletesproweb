@@ -61,7 +61,7 @@ useHead(() => ({
     { property: 'og:description', content: t('pages.guardamuebles.description') },
     { property: 'og:image', content: defaultImage },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:url', content: currentUrl },
     { name: 'twitter:title', content: `${t('pages.guardamuebles.hero.title')} | FletesPro` },

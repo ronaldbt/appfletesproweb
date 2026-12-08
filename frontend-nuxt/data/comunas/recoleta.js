@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Recoleta | Fletes baratos y económicos Recoleta | FletesPro",
-    "description": "Fletes en Recoleta. Fletes baratos y económicos Recoleta Santiago. Flete camión plano Recoleta. Fletes Maipú a Recoleta, San Bernardo a Recoleta. Fletes y mudanzas Recoleta. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Recoleta. Fletes baratos y económicos Recoleta Santiago. Flete camión plano Recoleta. Fletes Maipú a Recoleta, San Bernardo a Recoleta. Fletes y mudanzas Recoleta. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes recoleta, fletes recoleta santiago, flete barato recoleta, flete economico recoleta, fletes baratos recoleta, fletes economicos recoleta, flete camion plano recoleta, fletes y mudanzas recoleta, fletes maipu recoleta"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en Recoleta",
     "intro": "El valor del flete en Recoleta depende del volumen y la distancia. Fletes económicos Recoleta desde $28.000 para cargas de hasta 2 m³. Para saber cuánto sale un flete de San Bernardo a Recoleta o fletes Maipú a Recoleta indica origen y destino en la calculadora. Flete barato Recoleta cuando la carga es liviana; flete camión plano Recoleta para mudanzas o cargas voluminosas.",
-    "p1": "¿Cuánto cuesta un flete en Recoleta? Fletes baratos Recoleta para camioneta con pocos bultos; fletes económicos Recoleta con carga y descarga incluida. Fletes en la comuna de Recoleta y conexiones con Santiago, Maipú, San Bernardo y toda la RM. Para fletes y mudanzas Recoleta cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis.",
+    "p1": "¿Cuánto cuesta un flete en Recoleta? Fletes baratos Recoleta para camioneta con pocos bultos; fletes económicos Recoleta con carga y descarga incluida. Fletes en la comuna de Recoleta y conexiones con Santiago, Maipú, San Bernardo y toda la RM. Para fletes y mudanzas Recoleta cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis.",
     "h3Valores": "Tarifas para fletes en Recoleta",
     "p2": "Fletes en Recoleta con camioneta o camión plano según la carga. Fletes baratos y económicos Recoleta con precios transparentes; la calculadora y WhatsApp te dan el valor al instante."
   },
@@ -51,10 +51,10 @@ export default {
     "Fletes y mudanzas en la comuna de Recoleta con precios claros.",
     "Precios transparentes; cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en Recoleta. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en Recoleta. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Recoleta?",
   "faqs": [
-    { "question": "¿Cuánto sale un flete de San Bernardo a Recoleta?", "answer": "El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de San Bernardo a Recoleta indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 7979 6841. El presupuesto es gratis. Fletes económicos Recoleta con tarifa clara." },
+    { "question": "¿Cuánto sale un flete de San Bernardo a Recoleta?", "answer": "El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de San Bernardo a Recoleta indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 8342 0052. El presupuesto es gratis. Fletes económicos Recoleta con tarifa clara." },
     { "question": "¿Hacen fletes desde Maipú a Recoleta?", "answer": "Sí. Realizamos fletes desde Maipú a Recoleta, flete Recoleta Santiago y conexiones con toda la RM. Fletes baratos Recoleta cuando la carga es liviana. Indica origen y destino en la calculadora para ver el precio." },
     { "question": "¿Ofrecen flete camión plano en Recoleta?", "answer": "Sí. Para mudanzas o cargas grandes ofrecemos flete camión plano Recoleta. Fletes y mudanzas en la comuna de Recoleta con equipo de carga y descarga. Cotiza con la calculadora o por WhatsApp." }
   ]

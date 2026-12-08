@@ -52,9 +52,9 @@ export default {
     'Años de experiencia en fletes y mudanzas.',
     'Cotiza con la calculadora o por WhatsApp; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Cerro Navia. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Cerro Navia. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
-    { question: '¿Cuánto cuesta un flete en Cerro Navia?', answer: 'El precio depende del destino y el volumen. Para flete Cerro Navia a Maipú, flete de Santiago Cerro Navia a San Bernardo o fletes económicos Cerro Navia, usa la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.' },
+    { question: '¿Cuánto cuesta un flete en Cerro Navia?', answer: 'El precio depende del destino y el volumen. Para flete Cerro Navia a Maipú, flete de Santiago Cerro Navia a San Bernardo o fletes económicos Cerro Navia, usa la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.' },
     { question: '¿Hacen flete de Santiago Cerro Navia a San Bernardo?', answer: 'Sí. Si necesitas flete de Santiago Cerro Navia a San Bernardo, indica los detalles en la calculadora o por WhatsApp y te damos el precio al instante. Fletes en Cerro Navia y desde Cerro Navia a toda la RM.' },
     { question: '¿Hacen flete a Maipú desde Cerro Navia?', answer: 'Sí. Realizamos flete a Maipú desde Cerro Navia y también flete Cerro Navia a otros sectores. Fletes económicos Cerro Navia con tarifa base desde $28.000. Cotiza con la calculadora o por WhatsApp.' }
   ]

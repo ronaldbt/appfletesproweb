@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas Ñuñoa | Mudanzas en Ñuñoa',
-    description: 'Mudanzas en Ñuñoa. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Cobertura oriente Santiago. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en Ñuñoa. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Cobertura oriente Santiago. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas Ñuñoa, mudanzas en Ñuñoa, empresa mudanzas Ñuñoa, servicio mudanzas Ñuñoa, fletes Ñuñoa'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Ñuñoa. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Ñuñoa. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en Ñuñoa?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas dentro de Ñuñoa o a Providencia suelen partir desde unos $40.000.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio. Tramítalo en notaría 2 a 5 días antes del traslado.' },

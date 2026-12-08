@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Quilicura | Fletes baratos y económicos Quilicura | FletesPro',
-    description: 'Fletes en Quilicura. Fletes baratos y económicos Quilicura. Flete Puente Alto a Quilicura, Quilicura a Manquehue, Chicureo, Macul, Maipú. Camión 6 metros. Servicio de flete Quilicura. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Quilicura. Fletes baratos y económicos Quilicura. Flete Puente Alto a Quilicura, Quilicura a Manquehue, Chicureo, Macul, Maipú. Camión 6 metros. Servicio de flete Quilicura. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes quilicura, fletes economicos quilicura, fletes baratos quilicura, flete puente alto a quilicura, flete quilicura a manquehue, flete chicureo a quilicura, camion 6 metros quilicura, servicio de flete quilicura, fletes pequeños quilicura'
   },
   hero: {
@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Quilicura',
     intro: 'El valor del flete en Quilicura depende del volumen y la distancia. Fletes económicos en Quilicura desde $28.000 para cargas de hasta 2 m³. Si quieres saber cuánto sale un flete de Puente Alto a Quilicura o de Quilicura a Manquehue, indica origen y destino en la calculadora. Para mudanzas o cargas grandes usamos camión 6 metros; el precio se calcula según metros cúbicos y kilómetros.',
-    p1: '¿Cuánto sale un flete en Quilicura? Fletes baratos Quilicura para camioneta con pocos bultos; servicio de flete Quilicura con camión 6 metros para mudanzas. Flete desde Quilicura a Macul, desde Maipú a Quilicura o flete Lo Cruzat Quilicura: cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis. Fletes en Quilicura con carga y descarga incluida.',
+    p1: '¿Cuánto sale un flete en Quilicura? Fletes baratos Quilicura para camioneta con pocos bultos; servicio de flete Quilicura con camión 6 metros para mudanzas. Flete desde Quilicura a Macul, desde Maipú a Quilicura o flete Lo Cruzat Quilicura: cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis. Fletes en Quilicura con carga y descarga incluida.',
     h3Valores: 'Tarifas para fletes en Quilicura',
     p2: 'Fletes en Quilicura con camioneta o camión según la carga. Fletes económicos y baratos en Quilicura con precios transparentes; camiones y fletes en Quilicura con el mismo estándar de servicio.'
   },
@@ -59,11 +59,11 @@ export default {
     'Fletes pequeños y menores en Quilicura para cargas livianas.',
     'Precios transparentes; cotización al instante por calculadora o WhatsApp.'
   ],
-  cierre: 'Contáctanos para fletes en Quilicura. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Quilicura. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto sale un flete de Puente Alto a Quilicura?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de Puente Alto a Quilicura indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 7979 6841. El presupuesto es gratis. Fletes Puente Alto Quilicura con tarifa clara.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de Puente Alto a Quilicura indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 8342 0052. El presupuesto es gratis. Fletes Puente Alto Quilicura con tarifa clara.'
     },
     {
       question: '¿Hacen flete de Chicureo a Quilicura o de Quilicura a Macul?',

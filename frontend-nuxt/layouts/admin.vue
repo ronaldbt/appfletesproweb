@@ -30,7 +30,9 @@ const userRole = ref('admin')
 onMounted(() => {
   try {
     const u = JSON.parse(localStorage.getItem('usuario') || 'null')
-    if (u?.tipo === 'agenda') userRole.value = 'agenda'
+    if (u?.tipo === 'agenda' || u?.tipo === 'conductor' || u?.tipo === 'cliente' || u?.tipo === 'cliente_bodega') {
+      userRole.value = u.tipo
+    }
   } catch (_) {}
 })
 

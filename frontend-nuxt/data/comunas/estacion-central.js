@@ -57,11 +57,11 @@ export default {
     'Fletes de carga Estación Central y fletes mudanzas Estación Central con flota adecuada.',
     'Calculadora en página para estimar el valor de un flete desde Estación Central a Ñuñoa o a cualquier destino.'
   ],
-  cierre: 'Contáctanos para fletes en Estación Central, fletes baratos Estación Central o fletes mudanzas Estación Central. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Estación Central, fletes baratos Estación Central o fletes mudanzas Estación Central. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto vale un flete desde Estación Central a Ñuñoa?',
-      answer: 'El valor de un flete desde Estación Central a Ñuñoa depende del volumen. Usa la calculadora de esta página con las direcciones o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El valor de un flete desde Estación Central a Ñuñoa depende del volumen. Usa la calculadora de esta página con las direcciones o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete de Providencia a Estación Central?',

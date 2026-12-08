@@ -14,7 +14,7 @@ const INTROS = [
   (n) => `En ${n} contamos con un servicio de fletes y mudanzas pensado para ti. Ya sea un flete chico o una mudanza completa, en FletesPro te ofrecemos precios justos, cuidado con tus pertenencias y disponibilidad 24 horas.`,
   (n) => `Mudanzas y fletes en ${n} con la calidad que buscas. Trabajamos en ${n} y en todas las comunas de la Región Metropolitana. Usa la calculadora para un precio estimado o escríbenos por WhatsApp para un presupuesto a medida.`,
   (n) => `¿Fletes o mudanzas en ${n}? En nuestra empresa entendemos lo importante que es un traslado sin sorpresas. Por eso ofrecemos en ${n} tarifas transparentes, flota moderna y personal capacitado en embalaje y carga.`,
-  (n) => `En ${n} y alrededores realizamos fletes y mudanzas para particulares y empresas. Cobertura en ${n}, Santiago y regiones. Precios desde $28.000. Cotiza online o por WhatsApp +56 9 7979 6841.`,
+  (n) => `En ${n} y alrededores realizamos fletes y mudanzas para particulares y empresas. Cobertura en ${n}, Santiago y regiones. Precios desde $28.000. Cotiza online o por WhatsApp +56 9 8342 0052.`,
   (n) => `Servicio de fletes y mudanzas en ${n}: confiable, puntual y a precio justo. En FletesPro atendemos ${n} y toda la RM. Calculadora de precios en la página, presupuesto personalizado sin compromiso y seguimiento de tu envío.`,
   (n) => `Desde ${n} llevamos tus muebles, electrodomésticos o carga a cualquier destino en Santiago o a regiones. Fletes y mudanzas en ${n} con vehículos adecuados y equipo que cuida tus pertenencias. Presupuesto gratis.`,
   (n) => `En ${n} ofrecemos fletes y mudanzas con atención personalizada. No importa si es un departamento, una casa o una oficina: en FletesPro planificamos tu traslado y te damos un precio claro desde el inicio.`,
@@ -49,7 +49,7 @@ const VENTAJAS_POOL = [
 // Variantes de cierre (1 por comuna, rotación)
 const CIERRES = [
   (n) => `No dejes que el estrés de una mudanza te complique. Confía en FletesPro para fletes y mudanzas en ${n}. Contáctanos hoy por WhatsApp o usa la calculadora para cotizar.`,
-  (n) => `¿Listo para tu flete o mudanza en ${n}? Escríbenos por WhatsApp +56 9 7979 6841 o obtén un precio estimado con la calculadora de esta página. Te respondemos a la brevedad.`,
+  (n) => `¿Listo para tu flete o mudanza en ${n}? Escríbenos por WhatsApp +56 9 8342 0052 o obtén un precio estimado con la calculadora de esta página. Te respondemos a la brevedad.`,
   (n) => `En ${n} y toda la RM, FletesPro está listo para ayudarte. Cotiza tu flete o mudanza sin compromiso. Presupuesto gratis y servicio profesional.`,
   (n) => `Contáctanos hoy para más información sobre fletes y mudanzas en ${n}. Calculadora online para un estimado o presupuesto personalizado por WhatsApp.`,
   (n) => `Confía en nosotros para tu traslado en ${n}. Fletes y mudanzas con precios claros y servicio de calidad. ¡Cotiza ya con la calculadora o por WhatsApp!`,
@@ -77,7 +77,7 @@ function getContenidoComuna(slug) {
       'Servicio de fletes en Santiago para particulares y empresas.',
       'Cotización al instante: calculadora online y presupuesto por WhatsApp sin compromiso.'
     ]
-    const cierre = 'Cotiza online con la calculadora o escríbenos por WhatsApp al +56 9 7979 6841. Te respondemos de inmediato.'
+    const cierre = 'Cotiza online con la calculadora o escríbenos por WhatsApp al +56 9 8342 0052. Te respondemos de inmediato.'
     return { intro, ventajas, cierre }
   }
 

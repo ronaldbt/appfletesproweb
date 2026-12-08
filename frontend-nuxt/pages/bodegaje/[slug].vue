@@ -84,7 +84,7 @@ useHead(() => ({
     { property: 'og:description', content: pageDesc.value },
     { property: 'og:image', content: defaultImage },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: locale.value === 'en' ? 'en_US' : 'es_ES' },
+    { property: 'og:locale', content: locale.value === 'en' ? 'en_US' : 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:url', content: currentUrl.value },
     { name: 'twitter:title', content: pageTitle.value },

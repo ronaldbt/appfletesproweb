@@ -5,7 +5,7 @@ export default {
   meta: {
     title: 'Fletes Talca | Flete Santiago Talca, Valor Flete Talca | FletesPro',
     description:
-      'Fletes Talca y flete Santiago Talca. Valor flete Santiago a Talca y flete Talca Santiago. Fletes baratos Talca, mudanzas y carga. Cotiza por calculadora o WhatsApp +56 9 7979 6841.',
+      'Fletes Talca y flete Santiago Talca. Valor flete Santiago a Talca y flete Talca Santiago. Fletes baratos Talca, mudanzas y carga. Cotiza por calculadora o WhatsApp +56 9 8342 0052.',
     keywords:
       'fletes talca, flete santiago talca, flete talca santiago, valor flete santiago talca, fletes de talca a santiago, fletes baratos talca'
   },
@@ -19,7 +19,7 @@ export default {
   precios: {
     h2: 'Precios fletes Talca y Santiago-Talca',
     intro: 'El valor flete Santiago a Talca depende del volumen y vehiculo.',
-    p1: 'Usa la calculadora o WhatsApp +56 9 7979 6841. Fletes Talca para particulares y empresas.',
+    p1: 'Usa la calculadora o WhatsApp +56 9 8342 0052. Fletes Talca para particulares y empresas.',
     h3Valores: 'Tarifas transparentes',
     p2: 'Fletes baratos Talca: te decimos que incluye el servicio.'
   },
@@ -51,12 +51,12 @@ export default {
     'Vehiculo adecuado',
     'Presupuesto gratis'
   ],
-  cierre: 'WhatsApp +56 9 7979 6841.',
+  cierre: 'WhatsApp +56 9 8342 0052.',
   h2Ventajas: 'Por que FletesPro en fletes Talca?',
   faqs: [
     {
       question: 'Cuanto vale un flete de Santiago a Talca?',
-      answer: 'Depende del volumen y direcciones. Calculadora o WhatsApp +56 9 7979 6841.'
+      answer: 'Depende del volumen y direcciones. Calculadora o WhatsApp +56 9 8342 0052.'
     },
     {
       question: 'Hacen flete Talca Santiago?',

@@ -9,7 +9,7 @@
           <span class="inline-block bg-white text-teal-700 px-6 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm border border-slate-200">
             {{ tp('hero.badge') }}
           </span>
-          <h1 class="text-5xl md:text-8xl font-black text-slate-950 leading-[0.9] tracking-tighter mb-8">
+          <h1 class="text-4xl md:text-6xl font-black text-slate-950 leading-[0.95] tracking-tighter mb-8">
             {{ tp('hero.title') }}
           </h1>
           <p class="text-lg md:text-2xl text-slate-500 max-w-3xl mx-auto font-medium">
@@ -18,7 +18,8 @@
         </div>
 
         <div class="animate-slide-up">
-          <ClientOnly>
+          <PianoCalculator v-if="pageKey === 'mudanzasPiano'" />
+          <ClientOnly v-else>
             <PortesCalculator :is-hero="true" />
             <template #fallback>
               <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 animate-pulse">
@@ -116,6 +117,164 @@
       </div>
     </section>
 
+    <section v-if="tiene('guide')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('guide.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium mb-8">{{ tp('guide.intro') }}</p>
+        <ol class="space-y-4 list-decimal pl-6 text-slate-700 font-medium">
+          <li v-for="(paso, idx) in lista('guide.steps')" :key="idx" class="leading-relaxed">{{ paso }}</li>
+        </ol>
+        <h3 class="text-2xl font-black text-slate-900 mt-10 mb-4">{{ tp('guide.floorTitle') }}</h3>
+        <p class="text-slate-600 leading-relaxed font-medium">{{ tp('guide.floorBody') }}</p>
+      </div>
+    </section>
+
+    <section v-if="tiene('how')" class="py-24 bg-slate-50">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('how.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium mb-8">{{ tp('how.body') }}</p>
+        <p v-if="texto('how.closing')" class="text-lg text-slate-600 leading-relaxed font-medium mb-8">{{ texto('how.closing') }}</p>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          <li v-for="(punto, idx) in lista('how.points')" :key="idx" class="bg-white border border-slate-100 rounded-2xl px-5 py-4 text-slate-700 font-medium">
+            {{ punto }}
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section v-if="tiene('gear')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">{{ tp('gear.title') }}</h2>
+        <p class="text-lg text-slate-500 font-medium mb-8 max-w-3xl">{{ tp('gear.intro') }}</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article v-for="(item, idx) in tarjetas('gear.items')" :key="idx" class="bg-slate-50 border border-slate-100 rounded-2xl p-6">
+            <h3 class="text-lg font-black text-slate-900 mb-2">{{ item.title }}</h3>
+            <p class="text-slate-600 font-medium">{{ item.body }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="tiene('lift')" class="py-24 bg-slate-50">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('lift.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium">{{ tp('lift.body') }}</p>
+      </div>
+    </section>
+
+    <section v-if="tiene('prices')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-6xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">{{ tp('prices.title') }}</h2>
+        <p class="text-lg text-slate-500 font-medium mb-8">{{ tp('prices.intro') }}</p>
+        <div v-if="matrizPrecio.length" class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-sm min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th v-for="(col, idx) in columnasPrecio" :key="idx" class="px-4 py-3 font-black" :class="idx === 0 ? 'text-left' : 'text-left'">{{ col }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="(fila, idx) in matrizPrecio"
+                :key="idx"
+                class="border-b border-slate-100 last:border-0"
+                :class="fila.highlight ? 'bg-teal-50' : (idx % 2 ? 'bg-slate-50' : 'bg-white')"
+              >
+                <th class="px-4 py-3 font-bold text-slate-800">{{ fila.label }}</th>
+                <td v-for="(cell, j) in fila.cells" :key="j" class="px-4 py-3 text-slate-700 font-medium">{{ cell }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div v-else class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-sm">
+            <tbody>
+              <tr v-for="(fila, idx) in filasPrecio" :key="idx" class="border-b border-slate-100 last:border-0">
+                <th class="px-5 py-4 font-bold text-slate-800 bg-slate-50 w-1/2">{{ fila.label }}</th>
+                <td class="px-5 py-4 text-slate-600 font-medium">{{ fila.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-if="texto('prices.note')" class="text-sm text-slate-500 font-medium mt-4">{{ texto('prices.note') }}</p>
+        <div v-if="extrasPrecio.length" class="mt-12 space-y-8">
+          <h3 class="text-2xl font-black text-slate-900">{{ tp('prices.extraTitle') }}</h3>
+          <article v-for="(extra, idx) in extrasPrecio" :key="idx">
+            <h3 class="text-xl font-black text-slate-900 mb-2">{{ extra.title }}</h3>
+            <p class="text-slate-600 leading-relaxed font-medium">{{ extra.body }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="tiene('compare')" class="py-24 bg-slate-50">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-10 tracking-tighter text-center">{{ tp('compare.title') }}</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="bg-white rounded-3xl border border-slate-100 p-8">
+            <h3 class="text-2xl font-black text-slate-900 mb-4">{{ tp('compare.verticalTitle') }}</h3>
+            <p class="text-slate-600 leading-relaxed font-medium">{{ tp('compare.verticalBody') }}</p>
+          </article>
+          <article class="bg-white rounded-3xl border border-slate-100 p-8">
+            <h3 class="text-2xl font-black text-slate-900 mb-4">{{ tp('compare.grandTitle') }}</h3>
+            <p class="text-slate-600 leading-relaxed font-medium">{{ tp('compare.grandBody') }}</p>
+          </article>
+        </div>
+        <div v-if="filasComparacion.length" class="mt-12">
+          <h3 class="text-2xl font-black text-slate-900 mb-6 text-center">{{ tp('compare.tableTitle') }}</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-100">
+                  <th class="px-5 py-4" />
+                  <th class="px-5 py-4 font-black text-slate-900">{{ tp('compare.colVertical') }}</th>
+                  <th class="px-5 py-4 font-black text-slate-900">{{ tp('compare.colGrand') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(fila, idx) in filasComparacion" :key="idx" class="border-b border-slate-100 last:border-0">
+                  <th class="px-5 py-4 font-bold text-slate-800 bg-slate-50">{{ fila.label }}</th>
+                  <td class="px-5 py-4 text-slate-600 font-medium">{{ fila.vertical }}</td>
+                  <td class="px-5 py-4 text-slate-600 font-medium">{{ fila.grand }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="tiene('coverage')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">{{ tp('coverage.title') }}</h2>
+        <p class="text-lg text-slate-500 font-medium mb-8 max-w-3xl">{{ tp('coverage.intro') }}</p>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <NuxtLink
+            v-for="(item, idx) in comunas"
+            :key="idx"
+            :to="item.to"
+            class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold hover:border-teal-500 hover:text-teal-700"
+          >
+            {{ item.name }}
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="tiene('storage')" class="py-24 bg-slate-50">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('storage.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium">{{ tp('storage.body') }}</p>
+      </div>
+    </section>
+
+    <section v-if="tiene('liability')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('liability.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium">{{ tp('liability.body') }}</p>
+      </div>
+    </section>
+
     <section class="relative py-24 bg-slate-900 text-white overflow-hidden">
       <div class="absolute top-0 right-0 w-full h-full bg-teal-600/[0.05] -skew-y-3 origin-top-right -z-10" />
 
@@ -196,6 +355,13 @@
       </div>
     </section>
 
+    <section v-if="tiene('identity')" class="py-24 bg-white">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">{{ tp('identity.title') }}</h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium">{{ tp('identity.body') }}</p>
+      </div>
+    </section>
+
     <PortesStats />
     <PortesTestimonials />
 
@@ -222,7 +388,7 @@ const props = defineProps({
   }
 })
 
-const { t } = useI18n()
+const { t, te, tm } = useI18n()
 const config = useRuntimeConfig()
 const siteUrl = String(config.public.siteUrl || 'https://fletespro.cl').replace(/\/$/, '')
 
@@ -278,21 +444,52 @@ const processSteps = computed(() => [
   { title: tp('process.step4.title'), description: tp('process.step4.description') }
 ])
 
-const faqCount = 6
-const faqOpenStates = ref(Array(faqCount).fill(false))
+const faqOpenStates = ref({})
 function toggleFaq (idx) {
-  const next = [...faqOpenStates.value]
-  next[idx] = !next[idx]
-  faqOpenStates.value = next
+  faqOpenStates.value = { ...faqOpenStates.value, [idx]: !faqOpenStates.value[idx] }
 }
+const tiene = (bloque) => te(`pages.${props.pageKey}.${bloque}.title`)
+const texto = (sufijo) => {
+  const key = `pages.${props.pageKey}.${sufijo}`
+  return te(key) ? t(key) : ''
+}
+const lista = (sufijo) => {
+  const raw = tm(`pages.${props.pageKey}.${sufijo}`)
+  return Array.isArray(raw) ? raw.map((item) => (typeof item === 'string' ? item : String(item))) : []
+}
+const tarjetas = (sufijo) => {
+  const raw = tm(`pages.${props.pageKey}.${sufijo}`)
+  return Array.isArray(raw) ? raw : []
+}
+const filasPrecio = computed(() => {
+  const raw = tm(`pages.${props.pageKey}.prices.rows`)
+  return Array.isArray(raw) ? raw : []
+})
+const extrasPrecio = computed(() => tarjetas('prices.extras'))
+const columnasPrecio = computed(() => {
+  const raw = tm(`pages.${props.pageKey}.prices.columns`)
+  return Array.isArray(raw) ? raw : []
+})
+const matrizPrecio = computed(() => tarjetas('prices.matrix'))
+const filasComparacion = computed(() => tarjetas('compare.rows'))
+const comunas = computed(() => {
+  const raw = tm(`pages.${props.pageKey}.coverage.items`)
+  return Array.isArray(raw) ? raw : []
+})
 const faqs = computed(() => {
   const o = faqOpenStates.value
   const base = `pages.${props.pageKey}.faqs`
-  return Array.from({ length: faqCount }, (_, i) => ({
-    question: t(`${base}.faq${i + 1}.question`),
-    answer: t(`${base}.faq${i + 1}.answer`),
-    open: o[i]
-  }))
+  const items = []
+  for (let i = 1; i <= 40; i += 1) {
+    const qk = `${base}.faq${i}.question`
+    if (!te(qk)) break
+    items.push({
+      question: t(qk),
+      answer: t(`${base}.faq${i}.answer`),
+      open: !!o[i - 1]
+    })
+  }
+  return items
 })
 
 const currentUrl = computed(() => `${siteUrl}${props.canonicalPath}`)
@@ -308,7 +505,7 @@ useHead(computed(() => ({
     { property: 'og:description', content: tp('seo.ogDescription') },
     { property: 'og:image', content: defaultImage },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:url', content: currentUrl.value },
     { name: 'twitter:title', content: tp('seo.twitterTitle') },
@@ -321,7 +518,7 @@ useHead(computed(() => ({
   script: [
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Service',
         serviceType: tp('seo.schemaServiceType'),
@@ -330,16 +527,17 @@ useHead(computed(() => ({
           name: 'FletesPro',
           url: siteUrl
         },
-        areaServed: {
-          '@type': 'City',
-          name: ['Santiago', 'Región Metropolitana', 'Chile']
-        },
+        areaServed: [
+          { '@type': 'City', name: 'Santiago' },
+          { '@type': 'AdministrativeArea', name: 'Región Metropolitana' },
+          { '@type': 'Country', name: 'Chile' }
+        ],
         description: tp('seo.schemaDescription')
       })
     },
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -366,7 +564,7 @@ useHead(computed(() => ({
     },
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faqs.value.map(faq => ({

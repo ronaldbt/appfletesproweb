@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Alhué | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en Alhué. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Alhué. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes Alhué, fletes y mudanzas Alhué, flete Alhué, fletes baratos Alhué, fletes económicos Alhué"
   },
   "hero": {
@@ -22,6 +22,6 @@ export default {
     "Años de experiencia en fletes y mudanzas.",
     "Cotiza por WhatsApp o con la calculadora de esta página."
   ],
-  "cierre": "Contáctanos para fletes y mudanzas en Alhué. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes y mudanzas en Alhué. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Alhué?"
 }

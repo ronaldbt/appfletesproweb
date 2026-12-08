@@ -54,36 +54,46 @@ router.get('/conductor/stats/:id', async (req, res) => {
     const conductorId = req.params.id;
     
     // Obtener estadísticas del conductor
-    const fletesActivos = await db.query(
-      'SELECT COUNT(*) as count FROM reservas WHERE conductor_asignado = $1 AND estado IN ($2, $3)',
-      [conductorId, 'asignado', 'en_proceso']
-    );
-    
-    const fletesCompletados = await db.query(
-      'SELECT COUNT(*) as count FROM reservas WHERE conductor_asignado = $1 AND estado = $2',
-      [conductorId, 'completado']
-    );
-    
-    const gananciaMes = await db.query(
-      `SELECT COALESCE(SUM(precio), 0) as total 
-       FROM reservas 
-       WHERE conductor_asignado = $1 
-       AND estado = $2 
-       AND EXTRACT(MONTH FROM fecha) = EXTRACT(MONTH FROM CURRENT_DATE) 
-       AND EXTRACT(YEAR FROM fecha) = EXTRACT(YEAR FROM CURRENT_DATE)`,
-      [conductorId, 'completado']
-    );
-    
-    const rating = await db.query(
-      'SELECT COALESCE(AVG(rating), 4.5) as promedio FROM reservas WHERE conductor_asignado = $1 AND rating IS NOT NULL',
+    const filas = await db.query(
+      `SELECT precio,
+              to_char((programado_para AT TIME ZONE 'America/Santiago')::date, 'YYYY-MM-DD') AS dia,
+              to_char((NOW() AT TIME ZONE 'America/Santiago')::date, 'YYYY-MM-DD') AS hoy,
+              to_char(((NOW() AT TIME ZONE 'America/Santiago')::date - 6), 'YYYY-MM-DD') AS desde_semana
+       FROM admin_fletes
+       WHERE conductor_usuario_id = $1
+         AND COALESCE(estado, '') NOT LIKE 'cancelado%'
+         AND COALESCE(estado, '') <> 'expirado'
+         AND programado_para IS NOT NULL`,
       [conductorId]
     );
+    const hoyClave = filas.rows[0]?.hoy || new Date().toISOString().slice(0, 10);
+    const mes = hoyClave.slice(0, 7);
+    const desdeSemana = filas.rows[0]?.desde_semana || hoyClave;
+    let activos = 0;
+    let hechos = 0;
+    let gananciaMes = 0;
+    let gananciaSemana = 0;
+    filas.rows.forEach((f) => {
+      const dia = String(f.dia).slice(0, 10);
+      const parte = Math.round(Number(f.precio || 0) * 0.2);
+      if (dia > hoyClave) activos += 1;
+      if (dia <= hoyClave) {
+        hechos += 1;
+        if (dia.startsWith(mes)) gananciaMes += parte;
+        if (dia >= desdeSemana) gananciaSemana += parte;
+      }
+    });
     
     res.json({
-      fletes_activos: fletesActivos.rows[0].count,
-      fletes_completados: fletesCompletados.rows[0].count,
-      ganancia_mes: gananciaMes.rows[0].total,
-      rating_promedio: parseFloat(rating.rows[0].promedio).toFixed(1)
+      fletesActivos: activos,
+      fletesCompletados: hechos,
+      gananciaMes,
+      gananciaSemana,
+      ratingPromedio: 4.5,
+      fletes_activos: activos,
+      fletes_completados: hechos,
+      ganancia_mes: gananciaMes,
+      rating_promedio: '4.5'
     });
   } catch (error) {
     console.error('❌ Error al obtener estadísticas del conductor:', error);
@@ -110,11 +120,9 @@ router.get('/conductor/historial/:id', async (req, res) => {
       return res.json({ historial: [], stats: { completados: 0, gananciaTotal: 0, ratingPromedio: 0, tiempoPromedio: 0 } });
     }
     
-    const conductorTelefono = conductorInfo.rows[0].telefono;
-    
     // Construir filtros de fecha
     let fechaFiltro = '';
-    const params = [conductorTelefono];
+    const params = [conductorId];
     let paramIndex = 2;
     
     if (periodo === 'mes') {
@@ -136,7 +144,7 @@ router.get('/conductor/historial/:id', async (req, res) => {
         precio,
         estado,
         conductor_asignado,
-        created_at as fecha,
+        COALESCE(programado_para, created_at) as fecha,
         programado_para,
         cliente_nombre as nombre_cliente,
         cliente_telefono as telefono_cliente,
@@ -144,10 +152,12 @@ router.get('/conductor/historial/:id', async (req, res) => {
         NULL as rating,
         NULL as tiempo_estimado
       FROM admin_fletes 
-      WHERE conductor_asignado = $1 
-        AND estado IN ('completado', 'cancelado_admin', 'cancelado_conductor', 'cancelado_cliente')
-        ${fechaFiltro}
-      ORDER BY created_at DESC
+      WHERE conductor_usuario_id = $1
+        AND COALESCE(estado, '') NOT LIKE 'cancelado%'
+        AND COALESCE(estado, '') <> 'expirado'
+        AND (programado_para AT TIME ZONE 'America/Santiago')::date < (NOW() AT TIME ZONE 'America/Santiago')::date
+        ${fechaFiltro.replaceAll('created_at', 'programado_para')}
+      ORDER BY programado_para DESC
     `;
     
     const adminFletes = await db.query(adminFletesQuery, params);
@@ -170,8 +180,8 @@ router.get('/conductor/historial/:id', async (req, res) => {
     }
     
     // Calcular estadísticas
-    const completados = historialFiltrado.filter(f => f.estado === 'completado');
-    const gananciaTotal = completados.reduce((sum, f) => sum + (f.precio * 0.9), 0);
+    const completados = historialFiltrado.filter(f => !String(f.estado || '').startsWith('cancelado'));
+    const gananciaTotal = completados.reduce((sum, f) => sum + (Number(f.precio) * 0.2), 0);
     const ratingPromedio = completados.length > 0 ? 4.5 : 0; // Placeholder
     const tiempoPromedio = completados.length > 0 ? 2.5 : 0; // Placeholder
     
@@ -209,10 +219,8 @@ router.get('/conductor/reservas/:id', async (req, res) => {
       return res.json([]);
     }
     
-    const conductorTelefono = conductorInfo.rows[0].telefono;
-    console.log(`🔍 Buscando fletes para conductor ID ${conductorId} con teléfono ${conductorTelefono}`);
+    console.log(`🔍 Buscando fletes para conductor ID ${conductorId}`);
     
-    // Buscar en tabla admin_fletes (fletes creados por admin) - Solo fletes asignados, no completados
     const adminFletes = await db.query(
       `SELECT 
         id,
@@ -223,48 +231,20 @@ router.get('/conductor/reservas/:id', async (req, res) => {
         precio,
         estado,
         conductor_asignado,
-        created_at as fecha,
+        COALESCE(programado_para, created_at) as fecha,
         programado_para,
         cliente_nombre as nombre_cliente,
         cliente_telefono as telefono_cliente,
         'admin' as tipo_flete
        FROM admin_fletes 
-       WHERE conductor_asignado = $1 
-         AND estado = 'asignado'
-       ORDER BY created_at DESC`,
-      [conductorTelefono]
+       WHERE conductor_usuario_id = $1
+         AND COALESCE(estado, '') NOT LIKE 'cancelado%'
+         AND COALESCE(estado, '') <> 'expirado'
+       ORDER BY programado_para DESC NULLS LAST`,
+      [conductorId]
     );
     
-    // Buscar en tabla reservas (reservas creadas por clientes)
-    const reservas = await db.query(
-      `SELECT 
-        r.id,
-        r.origen,
-        r.destino,
-        r.estado,
-        r.fecha,
-        r.precio,
-        u.nombre as nombre_cliente,
-        u.telefono as telefono_cliente,
-        'cliente' as tipo_flete,
-        NULL as carga,
-        NULL as ayudante,
-        NULL as conductor_asignado,
-        NULL as programado_para
-       FROM reservas r
-       LEFT JOIN usuarios u ON r.usuario_id = u.id
-       WHERE r.estado IS NOT NULL 
-       ORDER BY r.fecha DESC`,
-      []
-    );
-    
-    // Combinar ambos resultados
-    const todasLasReservas = [...adminFletes.rows, ...reservas.rows];
-    
-    // Ordenar por fecha descendente
-    todasLasReservas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-    
-    res.json(todasLasReservas);
+    res.json(adminFletes.rows);
   } catch (error) {
     console.error('❌ Error al obtener reservas del conductor:', error);
     res.status(500).json({ error: 'Error interno del servidor' });
@@ -278,7 +258,7 @@ router.get('/conductor/perfil/:id', async (req, res) => {
     
     // Obtener datos del conductor desde la tabla conductores
     const result = await db.query(
-      `SELECT c.*, u.email 
+      `SELECT c.*, u.email, u.creado_en
        FROM conductores c
        JOIN usuarios u ON c.usuario_id = u.id
        WHERE c.usuario_id = $1`,
@@ -289,12 +269,29 @@ router.get('/conductor/perfil/:id', async (req, res) => {
       return res.status(404).json({ error: 'Conductor no encontrado' });
     }
     
-    const conductor = result.rows[0];
-    
-    // Obtener estadísticas
+    const row = result.rows[0];
+    const fechaRegistro = row.created_at || row.creado_en || null;
+    const conductor = {
+      ...row,
+      fecha_registro: fechaRegistro
+    };
+
+    const hechos = await db.query(
+      `SELECT COUNT(*)::int AS total
+       FROM admin_fletes
+       WHERE conductor_usuario_id = $1
+         AND COALESCE(estado, '') NOT LIKE 'cancelado%'
+         AND COALESCE(estado, '') <> 'expirado'
+         AND programado_para IS NOT NULL
+         AND (programado_para AT TIME ZONE 'America/Santiago')::date
+             <= (NOW() AT TIME ZONE 'America/Santiago')::date`,
+      [conductorId]
+    );
+
     const stats = {
-      fletesCompletados: 0,
-      ratingPromedio: 4.5
+      fletesCompletados: hechos.rows[0]?.total ?? 0,
+      // Aún no hay calificaciones en la base; null = sin información
+      ratingPromedio: null
     };
     
     res.json({ conductor, stats });

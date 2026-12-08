@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Padre Hurtado',
     intro: 'El valor del flete en Padre Hurtado depende del origen, destino y volumen. Para saber cuánto sale un flete mudanza desde Santiago a Padre Hurtado indica ambas direcciones en la calculadora. Fletes baratos en comuna de Padre Hurtado y fletes económicos Maipú a Padre Hurtado con tarifa base desde $28.000.',
-    p1: '¿Cuánto sale un flete mudanza desde Santiago a Padre Hurtado o cuánto cuesta fletes Maipú Padre Hurtado? Usa la calculadora de esta página. Fletes comuna Padre Hurtado con tarifas transparentes. Fletes en Padre Hurtado y fletes negocios comuna Padre Hurtado con cotización al instante por WhatsApp al +56 9 7979 6841.',
+    p1: '¿Cuánto sale un flete mudanza desde Santiago a Padre Hurtado o cuánto cuesta fletes Maipú Padre Hurtado? Usa la calculadora de esta página. Fletes comuna Padre Hurtado con tarifas transparentes. Fletes en Padre Hurtado y fletes negocios comuna Padre Hurtado con cotización al instante por WhatsApp al +56 9 8342 0052.',
     h3Valores: 'Fletes baratos en comuna de Padre Hurtado',
     p2: 'Fletes en Padre Hurtado con camioneta o camión. Fletes económicos Maipú a Padre Hurtado y fletes Padre Hurtado desde Santiago con carga y descarga incluida. Presupuesto gratis.'
   },
@@ -57,11 +57,11 @@ export default {
     'Fletes negocios comuna Padre Hurtado para empresas con el mismo estándar.',
     'Calculadora en página para fletes en Padre Hurtado; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Padre Hurtado, cuánto sale un flete mudanza desde Santiago a Padre Hurtado o fletes Maipú Padre Hurtado. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Padre Hurtado, cuánto sale un flete mudanza desde Santiago a Padre Hurtado o fletes Maipú Padre Hurtado. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto sale un flete mudanza desde Santiago a Padre Hurtado?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete mudanza desde Santiago a Padre Hurtado usa la calculadora de esta página indicando origen (Santiago) y destino (Padre Hurtado), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete mudanza desde Santiago a Padre Hurtado usa la calculadora de esta página indicando origen (Santiago) y destino (Padre Hurtado), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen fletes Maipú Padre Hurtado?',

@@ -1,8 +1,54 @@
 <template>
   <div class="overflow-x-hidden" :class="selectionClass">
     <Breadcrumbs />
+
+    <!-- Hero Vitacura: grid areas head / calc / extra -->
+    <section
+      v-if="heroLayout === 'vitacura'"
+      id="hero-calculator"
+      class="hero-vitacura"
+      aria-labelledby="h1"
+    >
+      <div class="hero-vitacura__wrap hero-vitacura__grid">
+        <div class="head">
+          <h1 id="h1">{{ hero.title }}</h1>
+          <p>{{ hero.intro }}</p>
+        </div>
+
+        <div class="calc" ref="vitacuraCalcRef">
+          <ClientOnly>
+            <PortesCalculator :is-hero="true" />
+            <template #fallback>
+              <div class="hero-vitacura__calc-fallback" aria-hidden="true" />
+            </template>
+          </ClientOnly>
+        </div>
+
+        <div class="extra">
+          <ul class="hero-vitacura__ticks" v-if="hero.ticks?.length">
+            <li v-for="(tick, i) in hero.ticks" :key="i">{{ tick }}</li>
+          </ul>
+          <div class="hero-vitacura__cta">
+            <a class="hero-vitacura__btn hero-vitacura__btn--primary" href="#hero-calculator" @click.prevent="scrollToVitacuraCalc">
+              Calcular mi precio
+            </a>
+            <a
+              class="hero-vitacura__btn hero-vitacura__btn--wa"
+              :href="hero.waHref || 'https://wa.me/56983420052'"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+          </div>
+          <p v-if="hero.proof" class="hero-vitacura__proof">{{ hero.proof }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero + Calculadora: variante por defecto (teal) o las-condes (amber) -->
     <section
+      v-else
       id="hero-calculator"
       class="relative pt-8 pb-24 md:pt-12 md:pb-32 overflow-hidden"
       :class="[heroSectionClass, compactHero ? 'hero-calculator--compact' : '']"
@@ -145,6 +191,11 @@ const props = defineProps({
     type: String,
     default: ''
   },
+  /** Layout especial del hero (p. ej. vitacura con grid areas). */
+  heroLayout: {
+    type: String,
+    default: ''
+  },
   showLocalAuthority: {
     type: Boolean,
     default: true
@@ -169,6 +220,13 @@ const props = defineProps({
     default: ''
   }
 })
+
+const vitacuraCalcRef = ref(null)
+
+function scrollToVitacuraCalc () {
+  if (!import.meta.client) return
+  vitacuraCalcRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const variantStyles = {
   'las-condes': { selection: 'selection:bg-amber-100 selection:text-slate-900', heroBg: 'bg-gradient-to-br from-slate-50 via-white to-amber-50/30', align: 'text-center mx-auto', tagline: 'bg-white/90 text-amber-800 border-amber-200/60', title: 'text-4xl md:text-6xl lg:text-7xl', intro: 'md:text-xl text-slate-600 mx-auto', extraAlign: '' },
@@ -217,5 +275,182 @@ const compactHero = computed(() => !!props.heroTitleClassOverride)
   font-weight: 500 !important;
   color: #64748b !important;
   max-width: 40rem;
+}
+
+.hero-vitacura {
+  --ink: #10263a;
+  --nieve: #f4f7fa;
+  --amarillo: #f5c518;
+  --ok: #17794f;
+  background: var(--nieve);
+  color: var(--ink);
+  padding: 1.25rem 0 3rem;
+  overflow-x: clip;
+}
+
+.hero-vitacura__wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-vitacura__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "calc"
+    "extra";
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.hero-vitacura .head { grid-area: head; text-align: left; max-width: 56ch; }
+.hero-vitacura .calc { grid-area: calc; min-height: 520px; min-width: 0; width: 100%; }
+.hero-vitacura .extra { grid-area: extra; text-align: left; max-width: 56ch; }
+
+.hero-vitacura .head h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.9rem, 3.45vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-vitacura .head p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #2c4258;
+  max-width: 52ch;
+}
+
+.hero-vitacura__ticks {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hero-vitacura__ticks li {
+  position: relative;
+  padding-left: 2rem;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 52ch;
+}
+
+.hero-vitacura__ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: 1.15rem;
+  height: 0.65rem;
+  border-left: 3px solid var(--ok);
+  border-bottom: 3px solid var(--ok);
+  transform: rotate(-48deg) scale(0.9);
+}
+
+.hero-vitacura__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-vitacura__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.35rem;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+.hero-vitacura__btn:focus-visible {
+  outline: 3px solid #e0b000;
+  outline-offset: 2px;
+}
+
+.hero-vitacura__btn--primary {
+  background: var(--amarillo);
+}
+
+.hero-vitacura__btn--primary:hover {
+  background: var(--ink);
+  color: var(--amarillo);
+}
+
+.hero-vitacura__btn--wa {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hero-vitacura__btn--wa:hover {
+  background: #2c4258;
+}
+
+.hero-vitacura__proof {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #2c4258;
+  border-left: 4px solid var(--amarillo);
+  padding-left: 1rem;
+  max-width: 52ch;
+}
+
+.hero-vitacura__calc-fallback {
+  min-height: 520px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+@media (min-width: 1024px) {
+  .hero-vitacura {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .hero-vitacura__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "head calc"
+      "extra calc";
+    gap: 2rem 3rem;
+    row-gap: 1.75rem;
+  }
+
+  .hero-vitacura .calc {
+    min-height: 560px;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .hero-vitacura__calc-fallback {
+    min-height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-vitacura * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>

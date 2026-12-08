@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en El Bosque',
     intro: 'El valor del flete en El Bosque depende del origen, destino y volumen. Ofrecemos fletes baratos en El Bosque y fletes económicos en El Bosque con tarifa base desde $28.000 (hasta 2 m³).',
-    p1: '¿Cuánto cuesta un flete de El Bosque a Buin o un flete desde El Bosque a Puente Alto? Usa la calculadora de esta página indicando direcciones y metros cúbicos, o escríbenos por WhatsApp al +56 9 7979 6841. Te damos el precio al instante y sin compromiso.',
+    p1: '¿Cuánto cuesta un flete de El Bosque a Buin o un flete desde El Bosque a Puente Alto? Usa la calculadora de esta página indicando direcciones y metros cúbicos, o escríbenos por WhatsApp al +56 9 8342 0052. Te damos el precio al instante y sin compromiso.',
     h3Valores: 'Tarifas claras para fletes comuna El Bosque',
     p2: 'Nuestro servicio de fletes en El Bosque incluye carga y descarga. Fletes en El Bosque Santiago y hacia otras comunas con el mismo estándar. Cotización gratis.'
   },
@@ -57,11 +57,11 @@ export default {
     'Calculadora en esta página para estimar cuánto cuesta un flete de El Bosque a Buin o otras rutas.',
     'Servicio de fletes en El Bosque Santiago con flota adecuada a tu carga.'
   ],
-  cierre: 'Contáctanos para fletes en El Bosque, fletes comuna El Bosque o fletes y mudanzas El Bosque. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en El Bosque, fletes comuna El Bosque o fletes y mudanzas El Bosque. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete de El Bosque a Buin?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto cuesta un flete de El Bosque a Buin, usa la calculadora de esta página indicando origen (El Bosque) y destino (Buin), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto cuesta un flete de El Bosque a Buin, usa la calculadora de esta página indicando origen (El Bosque) y destino (Buin), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete desde El Bosque a Puente Alto?',

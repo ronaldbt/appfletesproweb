@@ -89,7 +89,7 @@ function buildContent (slug, name, keywords) {
   const kwMeta = kw.join(', ')
   const introKw = kw.slice(0, 5).join(', ')
   const title = `Fletes ${name} | Fletes y mudanzas | FletesPro`
-  const description = `Fletes en ${name}. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.`
+  const description = `Fletes en ${name}. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.`
   return {
     meta: { title, description, keywords: kwMeta },
     hero: {
@@ -106,7 +106,7 @@ function buildContent (slug, name, keywords) {
       'Años de experiencia en fletes y mudanzas.',
       'Cotiza por WhatsApp o con la calculadora de esta página.'
     ],
-    cierre: `Contáctanos para fletes y mudanzas en ${name}. Presupuesto gratis. WhatsApp +56 9 7979 6841.`,
+    cierre: `Contáctanos para fletes y mudanzas en ${name}. Presupuesto gratis. WhatsApp +56 9 8342 0052.`,
     h2Ventajas: `¿Por qué elegir FletesPro para fletes en ${name}?`
   }
 }

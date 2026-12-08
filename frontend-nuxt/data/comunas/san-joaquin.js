@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes San Joaquín | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en San Joaquín. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en San Joaquín. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes san joaquin, flete de san joaquin a puente alto, flete resdrigerador san joaquin, flete san joaquin express, fletes comuna san joaquin, fletes de materiales comuna san joaquin, fletes de san joaquin a independencia, fletes economicos san joaquin, fletes san joaquin a tiltil, fletes san joaquin camiones, fletes san joaquín a puente alto"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en San Joaquín",
     "intro": "El valor del flete en San Joaquín depende del volumen y la distancia. Fletes económicos San Joaquín desde $28.000 para cargas de hasta 2 m³. Para flete de San Joaquín a Puente Alto, fletes de San Joaquín a Independencia o fletes San Joaquín a Til Til indica origen y destino en la calculadora. Flete refrigerador San Joaquín y fletes de materiales comuna San Joaquín: cotiza por WhatsApp.",
-    "p1": "¿Cuánto cuesta un flete en San Joaquín? Fletes comuna San Joaquín con carga y descarga incluida. Fletes San Joaquín camiones para mudanzas; camioneta para cargas livianas. Fletes económicos San Joaquín con precios transparentes. Presupuesto gratis por calculadora o WhatsApp al +56 9 7979 6841.",
+    "p1": "¿Cuánto cuesta un flete en San Joaquín? Fletes comuna San Joaquín con carga y descarga incluida. Fletes San Joaquín camiones para mudanzas; camioneta para cargas livianas. Fletes económicos San Joaquín con precios transparentes. Presupuesto gratis por calculadora o WhatsApp al +56 9 8342 0052.",
     "h3Valores": "Tarifas para fletes en San Joaquín",
     "p2": "Fletes en San Joaquín con camioneta o camión según el volumen. Fletes San Joaquín camiones y flete San Joaquín express con el mismo estándar de servicio."
   },
@@ -50,10 +50,10 @@ export default {
     "Flete refrigerador San Joaquín, fletes de materiales comuna San Joaquín.",
     "Fletes comuna San Joaquín con cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en San Joaquín. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en San Joaquín. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en San Joaquín?",
   "faqs": [
-    { "question": "¿Hacen flete de San Joaquín a Puente Alto?", "answer": "Sí. Realizamos flete de San Joaquín a Puente Alto, fletes de San Joaquín a Independencia, fletes San Joaquín a Til Til y conexiones con toda la RM. Fletes económicos San Joaquín con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis." },
+    { "question": "¿Hacen flete de San Joaquín a Puente Alto?", "answer": "Sí. Realizamos flete de San Joaquín a Puente Alto, fletes de San Joaquín a Independencia, fletes San Joaquín a Til Til y conexiones con toda la RM. Fletes económicos San Joaquín con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis." },
     { "question": "¿Ofrecen flete refrigerador en San Joaquín?", "answer": "Sí. Ofrecemos flete refrigerador San Joaquín y fletes de materiales comuna San Joaquín. Fletes comuna San Joaquín con carga y descarga incluida. Cotiza con la calculadora o por WhatsApp." },
     { "question": "¿Tienen camiones para fletes en San Joaquín?", "answer": "Sí. Para mudanzas o cargas grandes ofrecemos fletes San Joaquín camiones. Fletes económicos San Joaquín según volumen y distancia. Flete San Joaquín express con respuesta rápida. Cotiza con la calculadora o por WhatsApp." }
   ]

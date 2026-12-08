@@ -61,11 +61,11 @@ export default {
     'Flete camión pluma Paine y flete bins en Paine con cotización por WhatsApp.',
     'Flete Paine Chile con años de experiencia en rutas a la zona.'
   ],
-  cierre: 'Contáctanos para flete de Santiago a Paine, flete Maipú Paine o flete camión pluma Paine. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para flete de Santiago a Paine, flete Maipú Paine o flete camión pluma Paine. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete de Santiago a Paine?',
-      answer: 'El precio depende de la distancia exacta y el volumen. Para saber cuánto cuesta un flete de Santiago a Paine usa la calculadora de esta página indicando origen (Santiago) y destino (Paine), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende de la distancia exacta y el volumen. Para saber cuánto cuesta un flete de Santiago a Paine usa la calculadora de esta página indicando origen (Santiago) y destino (Paine), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Qué valor tiene un flete de Paine a Puente Alto?',

@@ -58,11 +58,11 @@ export default {
     'Flete Sodimac Peñalolén y servicio de fletes en Peñalolén con cotización al instante.',
     'Calculadora en página para cuánto sale un flete entre Peñalolén y Vicuña Mackenna; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Peñalolén, fletes para Peñalolén o flete Maipú a Peñalolén. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Peñalolén, fletes para Peñalolén o flete Maipú a Peñalolén. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto sale un flete entre Peñalolén y Vicuña Mackenna?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete entre Peñalolén y Vicuña Mackenna usa la calculadora de esta página indicando origen (Peñalolén) y destino (Vicuña Mackenna o dirección cercana), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete entre Peñalolén y Vicuña Mackenna usa la calculadora de esta página indicando origen (Peñalolén) y destino (Vicuña Mackenna o dirección cercana), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete Maipú a Peñalolén?',

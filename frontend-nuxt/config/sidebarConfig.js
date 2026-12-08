@@ -56,6 +56,11 @@ const menuConfigs = {
       icon: icons.reservations
     },
     {
+      name: 'Carga consolidada',
+      path: '/dashboard-admin/carga-consolidada',
+      icon: icons.boxes
+    },
+    {
       name: 'Rutas',
       path: '/dashboard-admin/rutas',
       icon: icons.routes
@@ -121,6 +126,16 @@ const menuConfigs = {
       name: 'Contabilidad',
       path: '/dashboard-admin/contabilidad',
       icon: icons.stats
+    },
+    {
+      name: 'Estadísticas',
+      path: '/dashboard-admin/estadisticas',
+      icon: icons.stats
+    },
+    {
+      name: 'WhatsApp',
+      path: '/dashboard-admin/whatsapp',
+      icon: icons.whatsapp
     },
     {
       name: 'Flota',

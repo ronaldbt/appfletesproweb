@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas Colina | Mudanzas en Colina y Chicureo',
-    description: 'Mudanzas en Colina y Chicureo. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en Colina y Chicureo. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas Colina, mudanzas Chicureo, mudanzas Colina precios, fletes Colina'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Colina. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Colina. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en Colina?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para una estimación.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio tramitar el salvoconducto en notaría antes del traslado.' },

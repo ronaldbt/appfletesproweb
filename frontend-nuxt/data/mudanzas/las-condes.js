@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas en Las Condes【Precios y Cotización】Premium | FletesPro',
-    description: 'Mudanzas en Las Condes desde $40.000. Empresa de mudanzas residenciales, de oficinas y premium: El Golf, Apoquindo, San Carlos, Los Dominicos y toda la comuna. Precios claros, calculadora online, salvoconducto y ayudantes. Cotiza gratis por WhatsApp ☎ +56 9 7979 6841.',
+    description: 'Mudanzas en Las Condes desde $40.000. Empresa de mudanzas residenciales, de oficinas y premium: El Golf, Apoquindo, San Carlos, Los Dominicos y toda la comuna. Precios claros, calculadora online, salvoconducto y ayudantes. Cotiza gratis por WhatsApp ☎ +56 9 8342 0052.',
     keywords: 'mudanzas Las Condes, mudanzas en Las Condes, mudanzas Las Condes precios, mudanzas oficinas Las Condes, mudanzas El Golf, mudanzas premium Las Condes, fletes Las Condes, mudanzas Apoquindo, mudanzas Los Dominicos, salvoconducto mudanza Las Condes'
   },
   hero: {
@@ -113,7 +113,7 @@ export default {
     'Coordinación con administración de edificios y condominios.',
     'Asesoría sobre salvoconducto y presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Las Condes. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Las Condes. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta una mudanza en Las Condes?',

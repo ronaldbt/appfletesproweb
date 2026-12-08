@@ -48,9 +48,9 @@ export default {
     'Años de experiencia en fletes y mudanza en Colina.',
     'Cotiza con la calculadora o por WhatsApp; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Colina. Fletes Colina Santiago y fletes de Santiago a Colina. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Colina. Fletes Colina Santiago y fletes de Santiago a Colina. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
-    { question: '¿Cuánto sale un flete de Conchalí a Colina?', answer: 'El precio flete Conchalí a Colina depende del volumen. Para saber cuánto sale un flete de Conchalí a Colina, usa la calculadora indicando origen (Conchalí) y destino (Colina) y los m³, o escríbenos por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.' },
+    { question: '¿Cuánto sale un flete de Conchalí a Colina?', answer: 'El precio flete Conchalí a Colina depende del volumen. Para saber cuánto sale un flete de Conchalí a Colina, usa la calculadora indicando origen (Conchalí) y destino (Colina) y los m³, o escríbenos por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.' },
     { question: '¿Hacen fletes de Santiago a Colina?', answer: 'Sí. Realizamos fletes de Santiago a Colina y fletes Colina Santiago en ambas direcciones. Flete particular en Colina y fletes y mudanza en Colina con tarifas transparentes.' },
     { question: '¿Tienen flete 3/4 en Colina?', answer: 'Sí. Ofrecemos flete 3/4 en Colina para cargas medianas. Fletes en Colina y fletes cerca de Colina con camión tres cuartos cuando lo necesites. Cotiza con la calculadora o por WhatsApp.' },
     { question: '¿Cuál es el flete desde Colina a Cerrillos precio?', answer: 'El flete desde Colina a Cerrillos precio depende del volumen de carga. Indica origen (Colina), destino (Cerrillos) y m³ en la calculadora o por WhatsApp para recibir el precio al instante.' }

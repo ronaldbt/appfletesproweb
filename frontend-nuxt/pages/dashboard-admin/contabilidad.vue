@@ -76,6 +76,18 @@
     </section>
 
     <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm mb-8">
+      <h2 class="text-lg font-black text-slate-900 mb-1">Reparto del período</h2>
+      <p class="text-sm text-slate-500 mb-4">Sobre el precio neto: la plataforma se lleva el 20%, el chofer el 20% y el ayudante el 10% cuando el flete lleva ayudante. El resto queda en la empresa.</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div v-for="parte in reparto" :key="parte.label" class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-bold uppercase text-slate-500">{{ parte.label }}</p>
+          <p class="text-xl font-black text-slate-900">{{ parte.texto }}</p>
+          <p class="text-xs text-slate-500 mt-1">{{ parte.detalle }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm mb-8">
       <h2 class="text-lg font-black text-slate-900 mb-1">Estado de resultados</h2>
       <p class="text-sm text-slate-500 mb-4">Los precios de las reservas son netos, sin IVA. El resultado es esa venta menos los gastos del período.</p>
       <table class="w-full text-sm">
@@ -465,10 +477,45 @@ const tarjetas = computed(() => {
   })
 })
 
+function dineroParte (lista) {
+  let plataforma = 0
+  let chofer = 0
+  let ayudante = 0
+  let empresa = 0
+  let conAyudante = 0
+  lista.forEach((f) => {
+    const neto = parseFloat(f.precio || 0)
+    const p = Math.round(neto * 0.2)
+    const c = Math.round(neto * 0.2)
+    const a = f.ayudante ? Math.round(neto * 0.1) : 0
+    plataforma += p
+    chofer += c
+    ayudante += a
+    empresa += neto - p - c - a
+    if (f.ayudante) conAyudante += 1
+  })
+  return { plataforma, chofer, ayudante, empresa, conAyudante, fletes: lista.length }
+}
+
+const reparto = computed(() => {
+  const r = dineroParte(fletesPeriodo.value)
+  return [
+    { label: 'Plataforma 20%', texto: clp(r.plataforma), detalle: `${r.fletes} fletes` },
+    { label: 'Choferes 20%', texto: clp(r.chofer), detalle: `${r.fletes} fletes` },
+    { label: 'Ayudantes 10%', texto: clp(r.ayudante), detalle: r.conAyudante ? `${r.conAyudante} con ayudante` : 'Ningún flete con ayudante' },
+    { label: 'Empresa', texto: clp(r.empresa), detalle: 'Lo que queda después del reparto' }
+  ]
+})
+
 const estadoResultados = computed(() => {
   const a = resumen.value
+  const r = dineroParte(fletesPeriodo.value)
   const lineas = [
-    { concepto: 'Ventas netas (sin IVA)', monto: clp(a.ingresos), fuerte: true }
+    { concepto: 'Ventas netas (sin IVA)', monto: clp(a.ingresos), fuerte: true },
+    { concepto: 'Plataforma (20%)', monto: clp(r.plataforma) },
+    { concepto: 'Choferes (20%)', monto: clp(r.chofer) },
+    { concepto: 'Ayudantes (10% si lleva ayudante)', monto: clp(r.ayudante) },
+    { concepto: 'Queda en la empresa', monto: clp(r.empresa), fuerte: true }
   ]
   gastosPorTipo.value.forEach((g) => {
     lineas.push({ concepto: `Gasto: ${getTipoGastoLabel(g.tipo)}`, monto: clp(-g.monto), negativo: true })

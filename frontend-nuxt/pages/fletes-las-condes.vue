@@ -46,7 +46,7 @@
           ¿Quieres el valor exacto? Usa la
           <button type="button" class="text-amber-700 font-bold underline underline-offset-2" @click="scrollToCalc">calculadora</button>
           o pide un presupuesto gratis por
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="text-amber-700 font-bold underline underline-offset-2">WhatsApp</a>.
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="text-amber-700 font-bold underline underline-offset-2">WhatsApp</a>.
         </p>
       </div>
     </section>
@@ -64,7 +64,7 @@
           <p class="text-slate-600 leading-relaxed mb-4">{{ content.urgentes.p1 }}</p>
           <div class="flex flex-wrap gap-3">
             <a
-              href="https://wa.me/56979796841"
+              href="https://wa.me/56983420052"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 bg-amber-600 text-white px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-amber-700 transition-colors"
@@ -184,7 +184,7 @@
         </ol>
         <p class="mt-10 text-slate-600 leading-relaxed font-medium">{{ content.cierre }}</p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-amber-700 transition-colors">Contactar por WhatsApp</a>
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-amber-700 transition-colors">Contactar por WhatsApp</a>
           <button type="button" class="inline-flex items-center gap-2 border-2 border-amber-600 text-amber-700 px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-amber-50 transition-colors" @click="scrollToCalc">Cotizar con la calculadora</button>
         </div>
       </div>
@@ -400,7 +400,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 3,
       name: 'Confirma por WhatsApp',
-      text: 'Escríbenos al +56 9 7979 6841. Presupuesto gratis; express el mismo día según agenda.'
+      text: 'Escríbenos al +56 9 8342 0052. Presupuesto gratis; express el mismo día según agenda.'
     }
   ]
 }
@@ -448,7 +448,7 @@ useHead(() => ({
     { property: 'og:description', content: content.meta.description.slice(0, 200) },
     { property: 'og:image', content: logoUrl },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: content.meta.title },
     { name: 'twitter:description', content: content.meta.description.slice(0, 200) }

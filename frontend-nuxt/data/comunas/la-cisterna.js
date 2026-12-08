@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en La Cisterna',
     intro: 'El valor del flete en La Cisterna depende del tipo de vehículo (camioneta o camión), el volumen y la ruta. Ofrecemos fletes económicos en La Cisterna y fletes económicos La Cisterna con tarifa base desde $28.000 (hasta 2 m³).',
-    p1: '¿Cuánto cuesta un flete La Cisterna a Estación Central o un flete mudanza La Cisterna? Usa la calculadora de esta página indicando direcciones y metros cúbicos. Para flete San Ramón La Cisterna o fletes mudanzas La Cisterna con carga más grande, escríbenos por WhatsApp al +56 9 7979 6841. Te damos el precio al instante.',
+    p1: '¿Cuánto cuesta un flete La Cisterna a Estación Central o un flete mudanza La Cisterna? Usa la calculadora de esta página indicando direcciones y metros cúbicos. Para flete San Ramón La Cisterna o fletes mudanzas La Cisterna con carga más grande, escríbenos por WhatsApp al +56 9 8342 0052. Te damos el precio al instante.',
     h3Valores: 'Tarifas claras para fletes La Cisterna',
     p2: 'Camionetas para fletes La Cisterna cuando la carga es pequeña; camiones para fletes y mudanzas La Cisterna. Nuestro servicio de flete en La Cisterna incluye carga y descarga. Cotización gratis.'
   },
@@ -57,11 +57,11 @@ export default {
     'Experiencia en flete en La Cisterna y fletes mudanzas La Cisterna para particulares y empresas.',
     'Calculadora en página y cotización gratis para flete mudanza La Cisterna o flete La Cisterna a Estación Central.'
   ],
-  cierre: 'Contáctanos para fletes La Cisterna, camionetas para fletes La Cisterna o fletes y mudanzas La Cisterna. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes La Cisterna, camionetas para fletes La Cisterna o fletes y mudanzas La Cisterna. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete La Cisterna a Estación Central?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para flete La Cisterna a Estación Central usa la calculadora de esta página indicando origen (La Cisterna) y destino (Estación Central), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para flete La Cisterna a Estación Central usa la calculadora de esta página indicando origen (La Cisterna) y destino (Estación Central), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Tienen camionetas para fletes La Cisterna?',

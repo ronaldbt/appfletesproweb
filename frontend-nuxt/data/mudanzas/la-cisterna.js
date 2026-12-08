@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas La Cisterna | Mudanzas en La Cisterna',
-    description: 'Mudanzas en La Cisterna. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona sur Santiago. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en La Cisterna. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona sur Santiago. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas La Cisterna, mudanzas en La Cisterna, fletes La Cisterna, mudanzas sur Santiago, traslado La Cisterna'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en La Cisterna. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en La Cisterna. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en La Cisterna?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas dentro de La Cisterna o a San Miguel suelen partir desde unos $38.000.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio tramitarlo en notaría 2 a 5 días antes del traslado.' },

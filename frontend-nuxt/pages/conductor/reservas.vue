@@ -1,21 +1,11 @@
 <template>
-  <div class="min-h-screen bg-white text-gray-900">
-    <Sidebar :userRole="'conductor'" ref="sidebar" />
-    
-    <button @click="toggleSidebar" 
-            class="fixed top-4 left-4 z-50 lg:hidden bg-green-600 text-white p-2 rounded-lg shadow-lg">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-
-    <div class="lg:ml-64 transition-all duration-300">
-      <div class="max-w-6xl mx-auto p-6">
-        <h1 class="text-3xl font-bold mb-6 text-green-700">📋 Reservas Asignadas</h1>
+  <div class="mx-auto max-w-6xl">
+        <h1 class="text-2xl font-black tracking-tight text-slate-900 mb-1">Reservas asignadas</h1>
+        <p class="text-sm text-slate-500 mb-6">Fletes de hoy y de los días que vienen. Los que ya pasaron están en el historial.</p>
         
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
-          <div class="p-6 border-b border-gray-200">
-            <h2 class="text-xl font-semibold text-green-700">🚛 Fletes Pendientes</h2>
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="p-6 border-b border-slate-200">
+            <h2 class="text-lg font-black text-slate-900">Por hacer</h2>
           </div>
           
           <div class="p-6">
@@ -28,8 +18,8 @@
               <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
               </svg>
-              <h3 class="mt-2 text-sm font-medium text-gray-900">No tienes reservas asignadas</h3>
-              <p class="mt-1 text-sm text-gray-500">Las reservas aparecerán aquí cuando tengas fletes asignados.</p>
+              <h3 class="mt-2 text-sm font-medium text-gray-900">No tienes fletes por hacer</h3>
+              <p class="mt-1 text-sm text-gray-500">Cuando te asignen un flete de hoy o de más adelante, aparece aquí.</p>
             </div>
             
             <div v-else class="space-y-4">
@@ -38,33 +28,29 @@
                 <div class="flex justify-between items-start">
                   <div class="flex-1">
                     <div class="flex items-center mb-2">
-                      <h3 class="text-lg font-semibold text-gray-900">Reserva #{{ reserva.id }}</h3>
-                      <span class="ml-3 px-2 py-1 text-xs font-medium rounded-full"
-                            :class="getEstadoClass(reserva.estado)">
-                        {{ getEstadoText(reserva.estado) }}
-                      </span>
+                      <h3 class="text-lg font-semibold text-gray-900">{{ reserva.nombre_cliente || 'Cliente' }}</h3>
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
                       <div>
+                        <p class="text-sm text-gray-500">Cuándo</p>
+                        <p class="text-gray-900">{{ formatCuando(reserva.programado_para || reserva.fecha) }}</p>
+                      </div>
+                      <div>
                         <p class="text-sm text-gray-500">Ruta</p>
-                        <p class="text-gray-900">📍 {{ reserva.origen }} → {{ reserva.destino }}</p>
+                        <p class="text-gray-900">{{ reserva.origen || 'Sin origen' }} → {{ reserva.destino || 'Sin destino' }}</p>
                       </div>
-                      <div>
+                      <div v-if="mostrarGanancias">
                         <p class="text-sm text-gray-500">Tu ganancia</p>
-                        <p class="text-gray-900 font-semibold text-green-600">${{ Math.round(reserva.precio * 0.9).toLocaleString() }} CLP</p>
-                      </div>
-                      <div>
-                        <p class="text-sm text-gray-500">Fecha programada</p>
-                        <p class="text-gray-900">{{ formatDate(reserva.fecha) }}</p>
+                        <p class="text-teal-800 font-semibold">${{ Math.round(reserva.precio * 0.2).toLocaleString('es-CL') }}</p>
                       </div>
                     </div>
                     
                     <div class="flex items-center space-x-4 text-sm text-gray-500">
-                      <span>👤 {{ reserva.nombre_cliente || 'Cliente' }}</span>
-                      <span>📞 {{ reserva.telefono_cliente || 'N/A' }}</span>
-                      <span v-if="reserva.carga">📦 Carga: {{ reserva.carga }}</span>
-                      <span>🚚 Ayudante: {{ reserva.ayudante ? 'Sí' : 'No' }}</span>
+                      <span>{{ reserva.nombre_cliente || 'Cliente' }}</span>
+                      <span>{{ reserva.telefono_cliente || 'Sin teléfono' }}</span>
+                      <span v-if="reserva.carga">Carga: {{ reserva.carga }}</span>
+                      <span>Ayudante: {{ reserva.ayudante ? 'Sí' : 'No' }}</span>
                     </div>
                   </div>
                   
@@ -72,16 +58,16 @@
                     <button @click="completarReserva(reserva)" 
                             v-if="reserva.estado === 'asignado'"
                             class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                      ✅ Completado
+                      Completado
                     </button>
                     <button @click="rechazarReserva(reserva)" 
                             v-if="reserva.estado === 'asignado'"
                             class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                      ❌ Rechazar
+                      Rechazar
                     </button>
                     <button @click="verDetalles(reserva)" 
-                            class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-                      👁️ Detalles
+                            class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                      Detalles
                     </button>
                   </div>
                 </div>
@@ -89,28 +75,22 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { API_BASE_URL } from '../../config/api.js'
-import Sidebar from '../../components/Sidebar.vue'
+import { MOSTRAR_GANANCIAS_CONDUCTOR } from '../../config/conductorUi.js'
 import { useSidebar } from '../../composables/useSidebar.js'
 
+definePageMeta({ layout: 'admin' })
+
+const mostrarGanancias = MOSTRAR_GANANCIAS_CONDUCTOR
 const { updateReservasCount } = useSidebar()
 
-const sidebar = ref(null)
 const reservas = ref([])
 const loading = ref(false)
-
-const toggleSidebar = () => {
-  if (sidebar.value) {
-    sidebar.value.toggleSidebar()
-  }
-}
 
 const loadReservas = async () => {
   try {
@@ -137,16 +117,11 @@ const loadReservas = async () => {
     console.log('📦 [ConductorReservas] Tipo de datos:', typeof data)
     console.log('📦 [ConductorReservas] Es array?', Array.isArray(data))
     
-    if (Array.isArray(data)) {
-      reservas.value = data
-      console.log('✅ [ConductorReservas] Reservas cargadas:', data.length, 'elementos')
-    } else if (data.reservas) {
-      reservas.value = data.reservas
-      console.log('✅ [ConductorReservas] Reservas desde data.reservas:', data.reservas.length, 'elementos')
-    } else {
-      reservas.value = []
-      console.log('⚠️ [ConductorReservas] No se encontraron reservas en la respuesta')
-    }
+    const lista = Array.isArray(data) ? data : (data.reservas || [])
+    const hoy = hoyChile()
+    reservas.value = lista
+      .filter((r) => claveChile(r.programado_para || r.fecha) >= hoy)
+      .sort((a, b) => new Date(a.programado_para || a.fecha) - new Date(b.programado_para || b.fecha))
     
     console.log('📋 [ConductorReservas] Estado final de reservas:', reservas.value)
     
@@ -180,8 +155,27 @@ const getEstadoText = (estado) => {
   return texts[estado] || estado
 }
 
-const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('es-CL')
+function claveChile (iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
+}
+
+function hoyChile () {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+}
+
+const formatCuando = (dateString) => {
+  if (!dateString) return 'Sin fecha'
+  return new Date(dateString).toLocaleString('es-CL', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'America/Santiago'
+  })
 }
 
 const completarReserva = async (reserva) => {

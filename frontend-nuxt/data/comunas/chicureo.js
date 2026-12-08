@@ -58,7 +58,7 @@ export default {
     'Mudanzas Chicureo con años de experiencia.',
     'Cotiza con la calculadora o por WhatsApp; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Chicureo. Flete Chicureo Santiago y fletes desde Chicureo. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Chicureo. Flete Chicureo Santiago y fletes desde Chicureo. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Hacen flete Chicureo Santiago?',

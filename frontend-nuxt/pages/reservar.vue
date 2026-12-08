@@ -16,6 +16,11 @@
   <script setup>
   import { ref } from 'vue'
   import { useRouter } from '#app'
+
+  useSeoMeta({
+    title: 'Reservar flete',
+    robots: 'noindex, nofollow'
+  })
   
   const nombre = ref('')
   const telefono = ref('')

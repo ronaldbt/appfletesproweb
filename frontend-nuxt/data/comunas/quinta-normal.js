@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Quinta Normal | Fletes baratos y económicos Quinta Normal | FletesPro',
-    description: 'Fletes en Quinta Normal. Fletes baratos y económicos Quinta Normal. Fletes chicos Santiago Quinta Normal. Furgón y fletes y mudanzas Quinta Normal. Valor flete Quinta Normal a Concepción. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Quinta Normal. Fletes baratos y económicos Quinta Normal. Fletes chicos Santiago Quinta Normal. Furgón y fletes y mudanzas Quinta Normal. Valor flete Quinta Normal a Concepción. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes quinta normal, fletes economicos quinta normal, fletes baratos quinta normal, fletes chicos quinta normal, fletes y mudanzas quinta normal, furgon fletes quinta normal, valor flete quinta normal concepcion'
   },
   hero: {
@@ -16,7 +16,7 @@ export default {
   },
   precios: {
     h2: 'Precios de fletes en Quinta Normal',
-    intro: 'El valor del flete en Quinta Normal depende del volumen y la distancia. Fletes económicos Quinta Normal desde $28.000 para cargas de hasta 2 m³. Fletes en Quinta Normal baratos cuando la carga es liviana: fletes chicos Santiago Quinta Normal con camioneta o furgón. Para mudanzas completas el precio se calcula según metros cúbicos y kilómetros. Si necesitas el valor de un flete de Quinta Normal a Concepción, escríbenos por WhatsApp al +56 9 7979 6841; cotizamos rutas largas.',
+    intro: 'El valor del flete en Quinta Normal depende del volumen y la distancia. Fletes económicos Quinta Normal desde $28.000 para cargas de hasta 2 m³. Fletes en Quinta Normal baratos cuando la carga es liviana: fletes chicos Santiago Quinta Normal con camioneta o furgón. Para mudanzas completas el precio se calcula según metros cúbicos y kilómetros. Si necesitas el valor de un flete de Quinta Normal a Concepción, escríbenos por WhatsApp al +56 9 8342 0052; cotizamos rutas largas.',
     p1: '¿Cuánto cuesta un flete en Quinta Normal? Fletes baratos en Quinta Normal para una camioneta o furgón con pocos bultos. Fletes y mudanzas Quinta Normal con el mismo estándar: precios transparentes y carga y descarga incluida. Fletes económicos en Quinta Normal; presupuesto gratis por calculadora o WhatsApp.',
     h3Valores: 'Tarifas para fletes en Quinta Normal',
     p2: 'Fletes en Quinta Normal con camioneta o furgón según la carga. Fletes chicos y baratos en Quinta Normal con precios claros; fletes y mudanzas en Quinta Normal con cotización al instante.'
@@ -57,11 +57,11 @@ export default {
     'Precios transparentes; cotización al instante por calculadora o WhatsApp.',
     'Cotización para rutas largas (por ejemplo valor flete Quinta Normal a Concepción).'
   ],
-  cierre: 'Contáctanos para fletes en Quinta Normal. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Quinta Normal. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete en Quinta Normal?',
-      answer: 'Depende del volumen y la distancia. Fletes económicos Quinta Normal desde $28.000 para hasta 2 m³. Fletes en Quinta Normal baratos para cargas chicas. Usa la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'Depende del volumen y la distancia. Fletes económicos Quinta Normal desde $28.000 para hasta 2 m³. Fletes en Quinta Normal baratos para cargas chicas. Usa la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen fletes chicos en Quinta Normal?',
@@ -69,7 +69,7 @@ export default {
     },
     {
       question: '¿Cuál es el valor de un flete de Quinta Normal a Concepción?',
-      answer: 'Las rutas largas como Quinta Normal a Concepción se cotizan según volumen, peso y dirección exacta. Escríbenos por WhatsApp al +56 9 7979 6841 con origen, destino y lo que necesitas trasladar; te damos el valor del flete de Quinta Normal a Concepción sin compromiso.'
+      answer: 'Las rutas largas como Quinta Normal a Concepción se cotizan según volumen, peso y dirección exacta. Escríbenos por WhatsApp al +56 9 8342 0052 con origen, destino y lo que necesitas trasladar; te damos el valor del flete de Quinta Normal a Concepción sin compromiso.'
     }
   ]
 }

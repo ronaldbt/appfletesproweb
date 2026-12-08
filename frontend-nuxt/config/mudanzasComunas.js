@@ -5,6 +5,7 @@
 export const mudanzasComunas = [
   { slug: 'colina', name: 'Colina' },
   { slug: 'las-condes', name: 'Las Condes' },
+  { slug: 'vitacura', name: 'Vitacura' },
   { slug: 'lo-barnechea', name: 'Lo Barnechea' },
   { slug: 'la-reina', name: 'La Reina' },
   { slug: 'nunoa', name: 'Ñuñoa' },

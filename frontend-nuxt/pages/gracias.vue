@@ -45,6 +45,11 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
+useSeoMeta({
+  title: 'Gracias por tu solicitud',
+  robots: 'noindex, nofollow'
+})
+
 const nombre = ref('')
 const destino = ref('')
 const email = ref('')

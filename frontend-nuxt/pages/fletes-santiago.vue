@@ -75,7 +75,7 @@
           </ol>
           <p class="mt-10 text-slate-600 leading-relaxed font-medium">{{ content.cierre }}</p>
           <div class="mt-10 flex flex-wrap gap-4">
-            <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
+            <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
             <button type="button" @click="scrollToCalc" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-600 px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors">Cotizar con la calculadora</button>
           </div>
         </div>
@@ -120,7 +120,14 @@
         <h2 class="text-3xl font-black text-slate-900 mb-4">{{ content.rutas.h2 }}</h2>
         <p class="text-slate-600 leading-relaxed mb-6">{{ content.rutas.p }}</p>
         <ul class="text-slate-600 space-y-1 columns-2 md:columns-3 gap-x-6">
-          <li v-for="(item, i) in content.rutas.items" :key="i">{{ item }}</li>
+          <li v-for="(item, i) in content.rutas.items" :key="i" class="break-inside-avoid">
+            <NuxtLink
+              v-if="item.to"
+              :to="item.to"
+              class="font-semibold text-teal-700 hover:text-teal-900 hover:underline"
+            >{{ item.label }}</NuxtLink>
+            <span v-else>{{ item.label || item }}</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -130,9 +137,16 @@
       <div class="container mx-auto px-4 max-w-4xl">
         <h2 class="text-3xl font-black text-slate-900 mb-6">{{ content.fletesSantiagoRegiones.h2 }}</h2>
         <p class="text-slate-600 leading-relaxed mb-4">{{ content.fletesSantiagoRegiones.p1 }}</p>
-        <p class="text-slate-600 leading-relaxed mb-3">{{ content.fletesSantiagoRegiones.ciudadesTitulo }}</p>
+        <p class="text-slate-600 leading-relaxed mb-3 font-semibold text-slate-800">{{ content.fletesSantiagoRegiones.ciudadesTitulo }}</p>
         <ul class="list-disc list-inside text-slate-600 space-y-1 mb-4 columns-2 md:columns-3 gap-x-6">
-          <li v-for="(ciudad, i) in content.fletesSantiagoRegiones.ciudades" :key="i">{{ ciudad }}</li>
+          <li v-for="(ciudad, i) in content.fletesSantiagoRegiones.ciudades" :key="i" class="break-inside-avoid">
+            <NuxtLink
+              v-if="ciudad.to"
+              :to="ciudad.to"
+              class="font-semibold text-teal-700 hover:text-teal-900 hover:underline"
+            >{{ ciudad.label }}</NuxtLink>
+            <span v-else>{{ ciudad.label || ciudad }}</span>
+          </li>
         </ul>
         <p class="text-slate-600 leading-relaxed mb-4">{{ content.fletesSantiagoRegiones.p2 }}</p>
         <p class="text-slate-600 leading-relaxed">{{ content.fletesSantiagoRegiones.p3 }}</p>
@@ -152,17 +166,13 @@
       </div>
     </section>
 
-    <!-- Enlaces internos: servicios relacionados -->
-    <section class="py-16 md:py-20 bg-slate-50 border-t border-slate-100">
+    <!-- Interlink: regiones + mudanzas (anti-canibalización) -->
+    <RegionesInterlinks current="fletes" max-w="max-w-4xl" section-class="py-16 md:py-20 bg-slate-50 border-t border-slate-100" />
+
+    <section class="py-12 bg-white border-t border-slate-100">
       <div class="container mx-auto px-4 max-w-4xl">
-        <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-4 pb-3 border-b-4 border-teal-500 w-fit">Servicios relacionados</h2>
-        <p class="text-slate-600 leading-relaxed mb-6">Si además de fletes en Santiago necesitas mudanzas, transporte refrigerado o quieres ver precios por comuna, revisa estas páginas:</p>
-        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <li>
-            <NuxtLink to="/mudanzas-santiago" class="block px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-700 transition-colors">
-              Mudanzas Santiago
-            </NuxtLink>
-          </li>
+        <h2 class="text-xl font-black text-slate-900 mb-4">También en la RM</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <li>
             <NuxtLink to="/transporte-frio" class="block px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-700 transition-colors">
               Transporte en frío
@@ -171,11 +181,6 @@
           <li>
             <NuxtLink to="/empresa-fletes-santiago" class="block px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-700 transition-colors">
               Quiénes somos — Empresa de fletes
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/blog" class="block px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-700 transition-colors">
-              Blog
             </NuxtLink>
           </li>
           <li>
@@ -193,10 +198,12 @@
               Fletes Providencia
             </NuxtLink>
           </li>
+          <li>
+            <NuxtLink to="/blog" class="block px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-700 transition-colors">
+              Blog
+            </NuxtLink>
+          </li>
         </ul>
-        <p class="text-slate-500 text-sm mt-6">
-          <NuxtLink to="/" class="text-teal-600 font-semibold hover:underline">Inicio</NuxtLink> · Fletes Santiago
-        </p>
       </div>
     </section>
   </FletesComunaLayout>
@@ -242,7 +249,7 @@ const serviceSchema = computed(() => ({
     name: 'FletesPro',
     url: siteUrl,
     image: `${siteUrl}/ejemplo-flete-sencillo.webp`,
-    telephone: '+56 9 7979 6841',
+    telephone: '+56 9 8342 0052',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Providencia',
@@ -265,7 +272,7 @@ useHead(computed(() => ({
     { property: 'og:description', content: content.meta.description.slice(0, 160) },
     { property: 'og:image', content: `${siteUrl}/og-image.jpg` },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: content.meta.title },
     { name: 'twitter:description', content: content.meta.description.slice(0, 160) }

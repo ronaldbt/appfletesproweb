@@ -92,7 +92,7 @@ export default {
     'Fletes express el mismo día cuando hay agenda.',
     'Ayudante adicional desde $15.000; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Las Condes. Desde $28.000. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Las Condes. Desde $28.000. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete en Las Condes?',

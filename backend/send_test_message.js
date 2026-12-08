@@ -33,7 +33,7 @@ async function sendTestMessage() {
         const info = await client.info;
         console.log('Numero conectado:', info.wid.user);
         
-        const number = '56979796841@s.whatsapp.net';
+        const number = '56983420052@s.whatsapp.net';
         const message = 'Mensaje de prueba desde el servidor - WhatsApp funcionando correctamente';
         
         console.log('Enviando mensaje...');

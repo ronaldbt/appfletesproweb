@@ -1,17 +1,6 @@
 <template>
-  <div class="min-h-screen bg-white text-gray-900">
-    <Sidebar :userRole="'conductor'" ref="sidebar" />
-    
-    <button @click="toggleSidebar" 
-            class="fixed top-4 left-4 z-50 lg:hidden bg-green-600 text-white p-2 rounded-lg shadow-lg">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-
-    <div class="lg:ml-64 transition-all duration-300">
-      <div class="max-w-4xl mx-auto p-6">
-        <h1 class="text-3xl font-bold mb-6 text-green-700">👤 Mi Perfil</h1>
+  <div class="mx-auto max-w-4xl">
+        <h1 class="text-2xl font-black tracking-tight text-slate-900 mb-6">Mi perfil</h1>
         
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <!-- Información del perfil -->
@@ -34,19 +23,19 @@
 
             <!-- Estadísticas rápidas -->
             <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm mt-6">
-              <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Estadísticas</h3>
+              <h3 class="text-lg font-black text-slate-900 mb-4">Estadísticas</h3>
               <div class="space-y-3">
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-3">
                   <span class="text-gray-600">Fletes completados:</span>
-                  <span class="font-semibold">{{ stats.fletesCompletados }}</span>
+                  <span class="font-semibold text-right">{{ textoONumero(stats.fletesCompletados) }}</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-3">
                   <span class="text-gray-600">Rating promedio:</span>
-                  <span class="font-semibold">{{ stats.ratingPromedio }}/5</span>
+                  <span class="font-semibold text-right">{{ textoRating(stats.ratingPromedio) }}</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-3">
                   <span class="text-gray-600">Miembro desde:</span>
-                  <span class="font-semibold">{{ formatDate(perfil.fecha_registro) }}</span>
+                  <span class="font-semibold text-right">{{ formatDate(perfil.fecha_registro || perfil.created_at || perfil.creado_en) }}</span>
                 </div>
               </div>
             </div>
@@ -56,7 +45,7 @@
           <div class="lg:col-span-2">
             <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
               <div class="flex justify-between items-center mb-6">
-                <h3 class="text-xl font-semibold text-green-700">✏️ Editar Perfil</h3>
+                <h3 class="text-xl font-black text-slate-900">Editar perfil</h3>
                 <button @click="toggleEditMode" 
                         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                   {{ editMode ? 'Cancelar' : 'Editar' }}
@@ -245,13 +234,13 @@
                 </div>
 
                 <!-- Información de pagos -->
-                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+                <div v-if="mostrarGanancias" class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
                   <div class="flex items-start">
                     <svg class="w-5 h-5 text-blue-600 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <div>
-                      <p class="text-sm text-blue-800 font-medium">💸 Información de pagos</p>
+                      <p class="text-sm text-blue-800 font-medium">Información de pagos</p>
                       <p class="text-sm text-blue-700 mt-1">
                         Tus ganancias se depositan todos los <strong>miércoles</strong> automáticamente a la cuenta registrada.
                       </p>
@@ -266,7 +255,7 @@
                     class="bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed px-6 py-2 rounded-lg font-medium transition-colors flex items-center"
                   >
                     <span v-if="saving" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                    {{ saving ? 'Guardando...' : '💾 Guardar Cambios' }}
+                    {{ saving ? 'Guardando...' : 'Guardar cambios' }}
                   </button>
                   
                   <button 
@@ -275,7 +264,7 @@
                     :disabled="saving"
                     class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-2 rounded-lg font-medium transition-colors"
                   >
-                    ❌ Cancelar
+                    Cancelar
                   </button>
                 </div>
               </form>
@@ -287,17 +276,18 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { API_BASE_URL } from '../../config/api.js'
-import Sidebar from '../../components/Sidebar.vue'
+import { MOSTRAR_GANANCIAS_CONDUCTOR } from '../../config/conductorUi.js'
 
-const sidebar = ref(null)
+definePageMeta({ layout: 'admin' })
+
+const mostrarGanancias = MOSTRAR_GANANCIAS_CONDUCTOR
+
 const perfil = ref({
   nombre: '',
   email: '',
@@ -311,9 +301,10 @@ const perfil = ref({
   fecha_registro: ''
 })
 const stats = ref({
-  fletesCompletados: 0,
-  ratingPromedio: 4.5
+  fletesCompletados: null,
+  ratingPromedio: null
 })
+const SIN_INFO = 'No hay información'
 const editMode = ref(false)
 const saving = ref(false)
 const message = ref('')
@@ -335,12 +326,6 @@ const editForm = ref({
   nombre_titular: ''
 })
 
-const toggleSidebar = () => {
-  if (sidebar.value) {
-    sidebar.value.toggleSidebar()
-  }
-}
-
 // Cargar perfil del conductor
 const loadProfile = async () => {
   try {
@@ -351,7 +336,11 @@ const loadProfile = async () => {
     const data = await response.json()
     
     if (data.conductor) {
-      perfil.value = { ...data.conductor, ...usuario }
+      perfil.value = {
+        ...usuario,
+        ...data.conductor,
+        fecha_registro: data.conductor.fecha_registro || data.conductor.created_at || data.conductor.creado_en || usuario.creado_en || ''
+      }
       editForm.value = {
         nombre: data.conductor.nombre || usuario.nombre || '',
         email: data.conductor.email || usuario.email || '',
@@ -432,7 +421,7 @@ const saveProfile = async () => {
     const data = await response.json()
     if (!response.ok) throw new Error(data.error || 'Error al actualizar perfil')
     
-    message.value = '✅ Perfil actualizado correctamente'
+    message.value = 'Perfil actualizado correctamente'
     editMode.value = false
     
     // Actualizar localStorage si se cambió el nombre
@@ -445,7 +434,7 @@ const saveProfile = async () => {
     
   } catch (error) {
     console.error('❌ Error al guardar perfil:', error)
-    message.value = `❌ Error: ${error.message}`
+    message.value = `Error: ${error.message}`
   } finally {
     saving.value = false
   }
@@ -457,9 +446,21 @@ const getInitials = (nombre) => {
   return nombre.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2)
 }
 
+const textoONumero = (valor) => {
+  if (valor == null || valor === '') return SIN_INFO
+  return String(valor)
+}
+
+const textoRating = (valor) => {
+  if (valor == null || valor === '' || Number.isNaN(Number(valor))) return SIN_INFO
+  return `${Number(valor)}/5`
+}
+
 const formatDate = (dateString) => {
-  if (!dateString) return 'N/A'
-  return new Date(dateString).toLocaleDateString('es-CL')
+  if (!dateString) return SIN_INFO
+  const d = new Date(dateString)
+  if (Number.isNaN(d.getTime())) return SIN_INFO
+  return d.toLocaleDateString('es-CL', { timeZone: 'America/Santiago' })
 }
 
 onMounted(() => {

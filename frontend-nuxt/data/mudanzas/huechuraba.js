@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas Huechuraba | Mudanzas en Huechuraba',
-    description: 'Mudanzas en Huechuraba. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona norte Santiago. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en Huechuraba. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona norte Santiago. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas Huechuraba, mudanzas en Huechuraba, fletes Huechuraba, mudanzas norte Santiago, empresa mudanzas Huechuraba'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Huechuraba. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Huechuraba. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en Huechuraba?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas dentro de Huechuraba o a Providencia suelen partir desde unos $40.000.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio. Tramítalo en notaría 2 a 5 días antes del traslado.' },

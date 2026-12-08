@@ -52,9 +52,9 @@ export default {
     'Fletes para Conchalí con respuesta rápida por WhatsApp.',
     'Cotiza con la calculadora o por WhatsApp; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Conchalí. Fletes para Conchalí y fletes en comuna de Conchalí. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Conchalí. Fletes para Conchalí y fletes en comuna de Conchalí. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
-    { question: '¿Cuánto cuesta un flete desde Lo Valledor a Conchalí?', answer: 'El precio depende del volumen. Para saber cuánto cuesta un flete desde Lo Valledor a Conchalí, usa la calculadora indicando origen (Lo Valledor) y destino (Conchalí) o escríbenos por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.' },
+    { question: '¿Cuánto cuesta un flete desde Lo Valledor a Conchalí?', answer: 'El precio depende del volumen. Para saber cuánto cuesta un flete desde Lo Valledor a Conchalí, usa la calculadora indicando origen (Lo Valledor) y destino (Conchalí) o escríbenos por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.' },
     { question: '¿Cuánto sale un flete de Conchalí a Colina?', answer: 'El precio flete Conchalí a Colina depende del volumen. Para saber cuánto sale un flete de Conchalí a Colina, indica los m³ en la calculadora o por WhatsApp y te damos el valor al instante.' },
     { question: '¿Tienen fletes camiones tres cuartos en Conchalí?', answer: 'Sí. Ofrecemos fletes camiones tres cuartos en Conchalí para mudanzas y cargas medianas. Fletes económicos Conchalí y fletes para Conchalí con camión 3/4. Cotiza con la calculadora o por WhatsApp.' },
     { question: '¿Cuál es el valor de flete desde La Granja a Conchalí?', answer: 'El valor de flete desde La Granja a Conchalí depende del volumen. Fletes en comuna de Conchalí con tarifas claras. Indica origen y destino en la calculadora o por WhatsApp para el precio.' }

@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas San Miguel | Mudanzas en San Miguel',
-    description: 'Mudanzas en San Miguel. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona sur Santiago. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en San Miguel. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Zona sur Santiago. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas San Miguel, mudanzas en San Miguel, servicio mudanzas San Miguel, fletes San Miguel, mudanzas zona sur Santiago'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en San Miguel. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en San Miguel. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en San Miguel?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas dentro de San Miguel o a La Cisterna suelen partir desde unos $38.000.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio. Tramítalo en notaría 2 a 5 días antes del traslado.' },

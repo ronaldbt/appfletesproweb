@@ -61,11 +61,11 @@ export default {
     'Años de experiencia en fletes y mudanzas en Buin.',
     'Cotiza con la calculadora o por WhatsApp; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes y mudanzas en Buin. Fletes Santiago Buin y fletes Buin Santiago. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes y mudanzas en Buin. Fletes Santiago Buin y fletes Buin Santiago. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete a Buin?',
-      answer: 'El precio depende del origen, destino y volumen. Para saber cuánto cuesta un flete de El Bosque a Buin, el valor del flete desde Plaza Sur hasta Buin o flete de Buin a Santiago, usa la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del origen, destino y volumen. Para saber cuánto cuesta un flete de El Bosque a Buin, el valor del flete desde Plaza Sur hasta Buin o flete de Buin a Santiago, usa la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete de Buin a Santiago?',

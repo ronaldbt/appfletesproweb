@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Ñuñoa',
     intro: 'El valor del flete en Ñuñoa depende del origen, destino y volumen. Ofrecemos fletes económicos en Ñuñoa y fletes baratos Ñuñoa con tarifa base desde $28.000 (hasta 2 m³). El valor de un flete desde Estación Central a Ñuñoa o el valor fletes Santiago Ñuñoa lo obtienes con la calculadora indicando direcciones.',
-    p1: '¿Cuánto cuesta un flete de Ñuñoa a Santiago, un flete en Ñuñoa o un flete en Santiago Ñuñoa? Usa la calculadora de esta página. Para flete mudanza Ñuñoa o fletes y mudanzas Ñuñoa con carga más grande, escríbenos por WhatsApp al +56 9 7979 6841. Fletes pequeños Ñuñoa y fletes bultos pequeños Ñuñoa con tarifa según volumen. Datos de fletes Ñuñoa y presupuesto al instante.',
+    p1: '¿Cuánto cuesta un flete de Ñuñoa a Santiago, un flete en Ñuñoa o un flete en Santiago Ñuñoa? Usa la calculadora de esta página. Para flete mudanza Ñuñoa o fletes y mudanzas Ñuñoa con carga más grande, escríbenos por WhatsApp al +56 9 8342 0052. Fletes pequeños Ñuñoa y fletes bultos pequeños Ñuñoa con tarifa según volumen. Datos de fletes Ñuñoa y presupuesto al instante.',
     h3Valores: 'Fletes baratos Ñuñoa y fletes económicos Ñuñoa',
     p2: 'Fletes camionetas Ñuñoa cuando la carga es liviana; fletes de camión cerrado 3/4 en Ñuñoa para mudanzas. Nuestro servicio de flete en Ñuñoa incluye carga y descarga. Cotización gratis.'
   },
@@ -66,11 +66,11 @@ export default {
     'Fletes dentro de Ñuñoa y fletes desde Ñuñoa para particulares y empresas con años de experiencia.',
     'Calculadora en página y cotización gratis para flete mudanza Ñuñoa o flete en Ñuñoa.'
   ],
-  cierre: 'Contáctanos para fletes en Ñuñoa, fletes económicos Ñuñoa o fletes y mudanzas Ñuñoa. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Ñuñoa, fletes económicos Ñuñoa o fletes y mudanzas Ñuñoa. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete de Ñuñoa a Santiago?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para flete de Ñuñoa a Santiago usa la calculadora de esta página indicando origen (Ñuñoa) y destino, o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis. Valor fletes Santiago Ñuñoa al instante.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para flete de Ñuñoa a Santiago usa la calculadora de esta página indicando origen (Ñuñoa) y destino, o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis. Valor fletes Santiago Ñuñoa al instante.'
     },
     {
       question: '¿Tienen fletes camionetas en Ñuñoa?',

@@ -100,7 +100,7 @@
           Fletes de materiales de construcción, compras a pedido, arriendo de equipos. Cotiza sin compromiso.
         </p>
         <a
-          href="https://wa.me/56979796841?text=Hola,%20necesito%20cotizar%20fletes%20para%20constructora"
+          href="https://wa.me/56983420052?text=Hola,%20necesito%20cotizar%20fletes%20para%20constructora"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-xl font-black text-sm uppercase tracking-widest shadow-lg transition-all hover:scale-105"
@@ -138,7 +138,7 @@ const serviceSchema = {
     '@type': 'LocalBusiness',
     name: 'FletesPro',
     url: siteUrl,
-    telephone: '+56 9 7979 6841'
+    telephone: '+56 9 8342 0052'
   },
   areaServed: {
     '@type': 'AdministrativeArea',
@@ -156,15 +156,15 @@ useHead({
     { property: 'og:description', content: 'Fletes de materiales de construcción, compras a pedido y arriendo de equipos para constructoras en la RM.' },
     { property: 'og:image', content: `${siteUrl}/og-image.jpg` },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: 'Fletes para Constructoras | FletesPro' },
     { name: 'twitter:description', content: 'Fletes de materiales de construcción, compras a pedido y arriendo de equipos para constructoras.' }
   ],
   link: [{ rel: 'canonical', href: currentUrl }],
   script: [
-    { type: 'application/ld+json', children: JSON.stringify(breadcrumbSchema) },
-    { type: 'application/ld+json', children: JSON.stringify(serviceSchema) }
+    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbSchema) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(serviceSchema) }
   ]
 })
 </script>

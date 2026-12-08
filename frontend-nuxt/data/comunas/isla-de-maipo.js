@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Isla de Maipo | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en Isla de Maipo. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Isla de Maipo. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "flete camion de isla de maipo a puente alto, flete de isla de maipo a puente alto, flete maquinaria isla de maipo, fleted en isla de maipo, fletes en isla de maipo"
   },
   "hero": {
@@ -22,6 +22,6 @@ export default {
     "Años de experiencia en fletes y mudanzas.",
     "Cotiza por WhatsApp o con la calculadora de esta página."
   ],
-  "cierre": "Contáctanos para fletes y mudanzas en Isla de Maipo. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes y mudanzas en Isla de Maipo. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Isla de Maipo?"
 }

@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes San Miguel | Fletes económicos San Miguel Santiago | FletesPro",
-    "description": "Fletes en San Miguel. Fletes económicos San Miguel. Flete Renca a San Miguel, Providencia a San Miguel. Servicios fletes y mudanzas San Miguel. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en San Miguel. Fletes económicos San Miguel. Flete Renca a San Miguel, Providencia a San Miguel. Servicios fletes y mudanzas San Miguel. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes san miguel, fletes san miguel santiago, fletes economicos san miguel, fletes y mudanzas san miguel, flete de renca a san miguel, flete providencia a san miguel, servicios de fletes y mudanzas en san miguel"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en San Miguel",
     "intro": "El valor del flete en San Miguel depende del volumen y la distancia. Fletes económicos San Miguel desde $28.000 para cargas de hasta 2 m³. Para flete de Renca a San Miguel o flete Providencia a San Miguel indica origen y destino en la calculadora.",
-    "p1": "¿Cuánto cuesta un flete en San Miguel? Fletes San Miguel Santiago con carga y descarga incluida. Servicios de fletes y mudanzas en San Miguel con cotización al instante. Presupuesto gratis por calculadora o WhatsApp al +56 9 7979 6841.",
+    "p1": "¿Cuánto cuesta un flete en San Miguel? Fletes San Miguel Santiago con carga y descarga incluida. Servicios de fletes y mudanzas en San Miguel con cotización al instante. Presupuesto gratis por calculadora o WhatsApp al +56 9 8342 0052.",
     "h3Valores": "Tarifas para fletes en San Miguel",
     "p2": "Fletes en San Miguel con camioneta o camión según el volumen. Fletes económicos San Miguel y fletes y mudanzas San Miguel con el mismo estándar."
   },
@@ -49,10 +49,10 @@ export default {
     "Fletes en San Miguel Santiago Chile con cotización al instante.",
     "Cotización por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en San Miguel. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en San Miguel. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en San Miguel?",
   "faqs": [
-    { "question": "¿Hacen flete de Renca a San Miguel?", "answer": "Sí. Realizamos flete de Renca a San Miguel, flete Providencia a San Miguel y conexiones con toda la RM. Fletes económicos San Miguel con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis." },
+    { "question": "¿Hacen flete de Renca a San Miguel?", "answer": "Sí. Realizamos flete de Renca a San Miguel, flete Providencia a San Miguel y conexiones con toda la RM. Fletes económicos San Miguel con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis." },
     { "question": "¿Cuánto cuesta un flete en San Miguel?", "answer": "Depende del volumen y la distancia. Fletes económicos San Miguel desde $28.000 para hasta 2 m³. Fletes en San Miguel Santiago Chile con carga y descarga incluida. Usa la calculadora de esta página para ver el precio." },
     { "question": "¿Ofrecen servicios de fletes y mudanzas en San Miguel?", "answer": "Sí. Servicios de fletes y mudanzas en San Miguel para particulares y empresas. Fletes y mudanzas San Miguel con camioneta o camión. Cotiza con la calculadora o por WhatsApp." }
   ]

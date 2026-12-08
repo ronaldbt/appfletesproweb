@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Renca | Fletes baratos en Renca | FletesPro',
-    description: 'Fletes en Renca. Fletes baratos en Renca. Flete de Renca a San Miguel. Servicio de fletes por Renca y zona poniente. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Renca. Fletes baratos en Renca. Flete de Renca a San Miguel. Servicio de fletes por Renca y zona poniente. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes en renca, flete de renca a san miguel, fletes baratos en renca, fletes baratos renca, fletes por renca'
   },
   hero: {
@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Renca',
     intro: 'El valor del flete en Renca depende del volumen y la distancia. Fletes baratos en Renca desde $28.000 para cargas de hasta 2 m³. Para flete de Renca a San Miguel o fletes por Renca dentro de la comuna el precio suele ser menor. La calculadora de esta página te da el valor según origen y destino.',
-    p1: '¿Cuánto cuesta un flete en Renca? Fletes baratos Renca para camioneta con pocos bultos; fletes económicos cuando la ruta es corta. Fletes en Renca con carga y descarga incluida. Para mudanzas completas cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis.',
+    p1: '¿Cuánto cuesta un flete en Renca? Fletes baratos Renca para camioneta con pocos bultos; fletes económicos cuando la ruta es corta. Fletes en Renca con carga y descarga incluida. Para mudanzas completas cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis.',
     h3Valores: 'Tarifas para fletes en Renca',
     p2: 'Fletes en Renca con camioneta o camión según el volumen. Fletes baratos en Renca con precios transparentes; la calculadora te muestra el valor al instante.'
   },
@@ -57,11 +57,11 @@ export default {
     'Camioneta o camión según tu carga.',
     'Cotización al instante por calculadora o WhatsApp.'
   ],
-  cierre: 'Contáctanos para fletes en Renca. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Renca. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Hacen flete de Renca a San Miguel?',
-      answer: 'Sí. Realizamos flete de Renca a San Miguel, fletes por Renca y conexiones con toda la RM. Fletes baratos en Renca para cargas livianas. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'Sí. Realizamos flete de Renca a San Miguel, fletes por Renca y conexiones con toda la RM. Fletes baratos en Renca para cargas livianas. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Cuánto cuesta un flete en Renca?',

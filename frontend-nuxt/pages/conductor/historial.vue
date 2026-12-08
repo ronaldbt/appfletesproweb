@@ -1,112 +1,36 @@
 <template>
-  <div class="min-h-screen bg-white text-gray-900">
-    <Sidebar :userRole="'conductor'" ref="sidebar" />
-    
-    <button @click="toggleSidebar" 
-            class="fixed top-4 left-4 z-50 lg:hidden bg-green-600 text-white p-2 rounded-lg shadow-lg">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-
-    <div class="lg:ml-64 transition-all duration-300">
-      <div class="max-w-6xl mx-auto p-6">
-        <h1 class="text-3xl font-bold mb-6 text-green-700">📊 Mi Historial</h1>
+  <div class="mx-auto max-w-6xl">
+        <h1 class="text-2xl font-black tracking-tight text-slate-900 mb-1">Mi historial</h1>
+        <p class="text-sm text-slate-500 mb-6">Fletes cuya fecha ya pasó. El de hoy sigue en reservas asignadas hasta que termine el día.</p>
         
-        <!-- Filtros -->
-        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm mb-6">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">Período</label>
-              <select v-model="filtro.periodo" @change="loadHistorial" 
-                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
-                <option value="mes">Este mes</option>
-                <option value="3meses">Últimos 3 meses</option>
-                <option value="año">Este año</option>
-                <option value="todos">Todos</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">Estado</label>
-              <select v-model="filtro.estado" @change="loadHistorial"
-                      class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
-                <option value="todos">Todos</option>
-                <option value="completado">Completados</option>
-                <option value="cancelado">Cancelados</option>
-              </select>
-            </div>
-            <div class="flex items-end">
-              <button @click="loadHistorial" 
-                      class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
-                🔍 Filtrar
-              </button>
-            </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Período</label>
+            <select v-model="filtro.periodo" @change="loadHistorial" 
+                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-teal-500">
+              <option value="mes">Este mes</option>
+              <option value="3meses">Últimos 3 meses</option>
+              <option value="año">Este año</option>
+              <option value="todos">Todos</option>
+            </select>
           </div>
         </div>
 
-        <!-- Estadísticas del período -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-          <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-            <div class="flex items-center">
-              <div class="p-3 bg-green-100 rounded-lg">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Fletes Completados</p>
-                <p class="text-2xl font-bold text-gray-900">{{ stats.completados }}</p>
-              </div>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <p class="text-xs font-bold uppercase text-slate-500">Fletes ya hechos</p>
+            <p class="text-2xl font-black text-slate-900">{{ stats.completados }}</p>
           </div>
-
-          <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-            <div class="flex items-center">
-              <div class="p-3 bg-blue-100 rounded-lg">
-                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
-                </svg>
-              </div>
-              <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Ganancia Total</p>
-                <p class="text-2xl font-bold text-gray-900">${{ stats.gananciaTotal.toLocaleString() }}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-            <div class="flex items-center">
-              <div class="p-3 bg-yellow-100 rounded-lg">
-                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                </svg>
-              </div>
-              <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Rating Promedio</p>
-                <p class="text-2xl font-bold text-gray-900">{{ stats.ratingPromedio }}/5</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-            <div class="flex items-center">
-              <div class="p-3 bg-purple-100 rounded-lg">
-                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <div class="ml-4">
-                <p class="text-sm font-medium text-gray-600">Tiempo Promedio</p>
-                <p class="text-2xl font-bold text-gray-900">{{ stats.tiempoPromedio }}h</p>
-              </div>
-            </div>
+          <div v-if="mostrarGanancias" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <p class="text-xs font-bold uppercase text-slate-500">Tu ganancia</p>
+            <p class="text-2xl font-black text-teal-800">${{ stats.gananciaTotal.toLocaleString('es-CL') }}</p>
           </div>
         </div>
 
         <!-- Lista de fletes -->
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
           <div class="p-6 border-b border-gray-200">
-            <h2 class="text-xl font-semibold text-green-700">📋 Historial de Fletes</h2>
+            <h2 class="text-lg font-black text-slate-900">Historial de fletes</h2>
           </div>
           
           <div class="p-6">
@@ -119,8 +43,8 @@
               <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
               </svg>
-              <h3 class="mt-2 text-sm font-medium text-gray-900">No hay fletes en el historial</h3>
-              <p class="mt-1 text-sm text-gray-500">Los fletes completados aparecerán aquí.</p>
+              <h3 class="mt-2 text-sm font-medium text-gray-900">No hay fletes en este período</h3>
+              <p class="mt-1 text-sm text-gray-500">Cuando pase el día de un flete, queda registrado aquí.</p>
             </div>
             
             <div v-else class="space-y-4">
@@ -129,21 +53,17 @@
                 <div class="flex justify-between items-start">
                   <div class="flex-1">
                     <div class="flex items-center mb-2">
-                      <h3 class="text-lg font-semibold text-gray-900">Flete #{{ flete.id }}</h3>
-                      <span class="ml-3 px-2 py-1 text-xs font-medium rounded-full"
-                            :class="getEstadoClass(flete.estado)">
-                        {{ getEstadoText(flete.estado) }}
-                      </span>
+                      <h3 class="text-lg font-semibold text-gray-900">{{ flete.nombre_cliente || 'Cliente' }}</h3>
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
                       <div>
                         <p class="text-sm text-gray-500">Ruta</p>
-                        <p class="text-gray-900">📍 {{ flete.origen }} → {{ flete.destino }}</p>
+                        <p class="text-gray-900">{{ flete.origen }} → {{ flete.destino }}</p>
                       </div>
-                      <div>
+                      <div v-if="mostrarGanancias">
                         <p class="text-sm text-gray-500">Ganancia</p>
-                        <p class="text-gray-900 font-semibold text-green-600">${{ Math.round(flete.precio * 0.9).toLocaleString() }} CLP</p>
+                        <p class="text-teal-800 font-semibold">${{ Math.round(flete.precio * 0.2).toLocaleString('es-CL') }}</p>
                       </div>
                       <div>
                         <p class="text-sm text-gray-500">Fecha</p>
@@ -152,11 +72,10 @@
                     </div>
                     
                     <div class="flex items-center space-x-4 text-sm text-gray-500">
-                      <span>👤 {{ flete.nombre_cliente || 'Cliente' }}</span>
-                      <span>📞 {{ flete.telefono_cliente || 'N/A' }}</span>
-                      <span v-if="flete.carga">📦 Carga: {{ flete.carga }}</span>
-                      <span>🚚 Ayudante: {{ flete.ayudante ? 'Sí' : 'No' }}</span>
-                      <span>⭐ {{ flete.rating || 'Sin calificar' }}/5</span>
+                      <span>{{ flete.nombre_cliente || 'Cliente' }}</span>
+                      <span>{{ flete.telefono_cliente || 'Sin teléfono' }}</span>
+                      <span v-if="flete.carga">Carga: {{ flete.carga }}</span>
+                      <span>Ayudante: {{ flete.ayudante ? 'Sí' : 'No' }}</span>
                     </div>
                   </div>
                 </div>
@@ -164,17 +83,17 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { API_BASE_URL } from '../../config/api.js'
-import Sidebar from '../../components/Sidebar.vue'
+import { MOSTRAR_GANANCIAS_CONDUCTOR } from '../../config/conductorUi.js'
 
-const sidebar = ref(null)
+definePageMeta({ layout: 'admin' })
+
+const mostrarGanancias = MOSTRAR_GANANCIAS_CONDUCTOR
 const historial = ref([])
 const loading = ref(false)
 const filtro = ref({
@@ -187,12 +106,6 @@ const stats = ref({
   ratingPromedio: 4.5,
   tiempoPromedio: 2.5
 })
-
-const toggleSidebar = () => {
-  if (sidebar.value) {
-    sidebar.value.toggleSidebar()
-  }
-}
 
 const loadHistorial = async () => {
   try {
@@ -250,7 +163,14 @@ const getEstadoText = (estado) => {
 }
 
 const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('es-CL')
+  if (!dateString) return 'Sin fecha'
+  return new Date(dateString).toLocaleString('es-CL', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'America/Santiago'
+  })
 }
 
 onMounted(() => {

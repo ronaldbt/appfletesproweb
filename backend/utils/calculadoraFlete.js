@@ -8,7 +8,7 @@ function calcularPrecio(distanciaKm, conAyudante = false) {
     }
   
     if (conAyudante) {
-      precio += 10000;
+      precio += 15000;
     }
   
     return Math.round(precio);

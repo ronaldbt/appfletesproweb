@@ -346,11 +346,11 @@ useHead(() => {
     script: [
       ...(articleSchema.value ? [{
         type: 'application/ld+json',
-        children: JSON.stringify(articleSchema.value)
+        innerHTML: JSON.stringify(articleSchema.value)
       }] : []),
       ...(breadcrumbSchema.value ? [{
         type: 'application/ld+json',
-        children: JSON.stringify(breadcrumbSchema.value)
+        innerHTML: JSON.stringify(breadcrumbSchema.value)
       }] : [])
     ]
   }

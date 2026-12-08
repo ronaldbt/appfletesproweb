@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Lo Barnechea | Fletes económicos y mudanzas | FletesPro',
-    description: 'Fletes en Lo Barnechea. Fletes económicos Lo Barnechea. Flete Melipilla Lo Barnechea, fletes y mudanzas en la comuna. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Lo Barnechea. Fletes económicos Lo Barnechea. Flete Melipilla Lo Barnechea, fletes y mudanzas en la comuna. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes lo barnechea, flete melipilla lo barnechea, fletes economicos lo barnechea, fletes en lo barnechea'
   },
   hero: {
@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Lo Barnechea',
     intro: 'El valor del flete en Lo Barnechea depende del origen, destino y volumen. Ofrecemos fletes económicos Lo Barnechea con tarifa base desde $28.000 (hasta 2 m³).',
-    p1: '¿Cuánto cuesta un flete Melipilla Lo Barnechea o un flete desde Santiago a Lo Barnechea? Usa la calculadora indicando direcciones y metros cúbicos. Para fletes en Lo Barnechea con carga más grande o mudanzas completas, escríbenos por WhatsApp al +56 9 7979 6841. Te damos el precio al instante.',
+    p1: '¿Cuánto cuesta un flete Melipilla Lo Barnechea o un flete desde Santiago a Lo Barnechea? Usa la calculadora indicando direcciones y metros cúbicos. Para fletes en Lo Barnechea con carga más grande o mudanzas completas, escríbenos por WhatsApp al +56 9 8342 0052. Te damos el precio al instante.',
     h3Valores: 'Tarifas claras para fletes Lo Barnechea',
     p2: 'Fletes en Lo Barnechea con camioneta cuando la carga es liviana; camión para mudanzas. Nuestro servicio de fletes Lo Barnechea incluye carga y descarga. Cotización gratis.'
   },
@@ -58,11 +58,11 @@ export default {
     'Experiencia en fletes Lo Barnechea y mudanzas en la comuna.',
     'Calculadora en página y cotización gratis para fletes en Lo Barnechea.'
   ],
-  cierre: 'Contáctanos para fletes en Lo Barnechea y fletes económicos Lo Barnechea. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Lo Barnechea y fletes económicos Lo Barnechea. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete Melipilla Lo Barnechea?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para flete Melipilla Lo Barnechea usa la calculadora de esta página indicando origen (Melipilla) y destino (Lo Barnechea), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para flete Melipilla Lo Barnechea usa la calculadora de esta página indicando origen (Melipilla) y destino (Lo Barnechea), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Ofrecen fletes económicos en Lo Barnechea?',

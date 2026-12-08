@@ -44,7 +44,7 @@
           ¿Quieres el valor exacto? Usa la
           <button type="button" class="text-teal-700 font-bold underline underline-offset-2" @click="scrollToCalc">calculadora</button>
           o pide un presupuesto gratis por
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline underline-offset-2">WhatsApp</a>.
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline underline-offset-2">WhatsApp</a>.
         </p>
       </div>
     </section>
@@ -59,7 +59,7 @@
           <button type="button" class="inline-flex items-center gap-2 bg-teal-600 text-white px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors" @click="scrollToCalc">
             Cotizar mudanza barata
           </button>
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-700 px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors">
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-700 px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors">
             WhatsApp
           </a>
         </div>
@@ -139,7 +139,7 @@
         </ol>
         <p class="mt-10 text-slate-600 leading-relaxed font-medium">{{ content.cierre }}</p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
           <button type="button" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-600 px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors" @click="scrollToCalc">Cotizar con la calculadora</button>
         </div>
       </div>
@@ -159,6 +159,9 @@
         </ul>
       </div>
     </section>
+
+    <!-- Interlink: flete a regiones vs mudanza RM -->
+    <RegionesInterlinks current="mudanzas" max-w="max-w-4xl" section-class="py-16 md:py-20 bg-slate-50 border-t border-slate-100" />
 
     <!-- FAQs -->
     <section class="py-16 md:py-20 bg-white" id="faqs">
@@ -191,7 +194,7 @@ import { enrichLocalBusinessWithReviews } from '~/utils/fletesProReviewsSchema.j
 const siteUrl = FLETESPRO_CL_URL
 const currentUrl = `${siteUrl}/mudanzas-santiago`
 const logoUrl = `${siteUrl}/logo-portespro.png`
-const waUrl = 'https://wa.me/56979796841'
+const waUrl = 'https://wa.me/56983420052'
 const { allReviews } = useFletesProReviews()
 
 function parseClpNumbers (precio) {
@@ -264,7 +267,7 @@ const movingCompanyBase = {
   logo: logoUrl,
   url: siteUrl,
   mainEntityOfPage: currentUrl,
-  telephone: '+56 9 7979 6841',
+  telephone: '+56 9 8342 0052',
   email: 'contacto@fletespro.cl',
   priceRange: '$$',
   currenciesAccepted: 'CLP',
@@ -318,7 +321,7 @@ const movingCompanyBase = {
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+56 9 7979 6841',
+      telephone: '+56 9 8342 0052',
       contactType: 'customer service',
       areaServed: 'CL',
       availableLanguage: ['Spanish', 'es'],
@@ -427,8 +430,8 @@ const serviceSchema = {
   availableChannel: {
     '@type': 'ServiceChannel',
     serviceUrl: currentUrl,
-    serviceSmsNumber: '+56 9 7979 6841',
-    servicePhone: '+56 9 7979 6841'
+    serviceSmsNumber: '+56 9 8342 0052',
+    servicePhone: '+56 9 8342 0052'
   },
   termsOfService: `${siteUrl}/terminos`,
   offers: {
@@ -523,7 +526,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 4,
       name: 'Confirma por WhatsApp',
-      text: 'Escríbenos al +56 9 7979 6841 para agendar fecha, salvoconducto y detalles finales. Presupuesto gratis.'
+      text: 'Escríbenos al +56 9 8342 0052 para agendar fecha, salvoconducto y detalles finales. Presupuesto gratis.'
     }
   ]
 }
@@ -578,25 +581,25 @@ useHead(() => ({
     { property: 'og:description', content: content.meta.description.slice(0, 200) },
     { property: 'og:image', content: logoUrl },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: content.meta.title },
     { name: 'twitter:description', content: content.meta.description.slice(0, 200) }
   ],
   link: [{ rel: 'canonical', href: currentUrl }],
   script: [
-    { key: 'ld-breadcrumb', type: 'application/ld+json', children: JSON.stringify(breadcrumbSchema) },
-    { key: 'ld-website', type: 'application/ld+json', children: JSON.stringify(websiteSchema) },
-    { key: 'ld-webpage', type: 'application/ld+json', children: JSON.stringify(webPageSchema) },
-    { key: 'ld-founder', type: 'application/ld+json', children: JSON.stringify(founderSchema) },
-    { key: 'ld-moving-company', type: 'application/ld+json', children: JSON.stringify(movingCompanySchema.value) },
-    { key: 'ld-service', type: 'application/ld+json', children: JSON.stringify(serviceSchema) },
-    { key: 'ld-offer-catalog', type: 'application/ld+json', children: JSON.stringify(offerCatalogSchema) },
-    { key: 'ld-product', type: 'application/ld+json', children: JSON.stringify(productServiceSchema) },
-    { key: 'ld-tipos', type: 'application/ld+json', children: JSON.stringify(serviceTypesItemList) },
-    { key: 'ld-comunas', type: 'application/ld+json', children: JSON.stringify(comunasItemList) },
-    { key: 'ld-howto', type: 'application/ld+json', children: JSON.stringify(howToSchema) },
-    { key: 'ld-faq', type: 'application/ld+json', children: JSON.stringify(faqSchema) }
+    { key: 'ld-breadcrumb', type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbSchema) },
+    { key: 'ld-website', type: 'application/ld+json', innerHTML: JSON.stringify(websiteSchema) },
+    { key: 'ld-webpage', type: 'application/ld+json', innerHTML: JSON.stringify(webPageSchema) },
+    { key: 'ld-founder', type: 'application/ld+json', innerHTML: JSON.stringify(founderSchema) },
+    { key: 'ld-moving-company', type: 'application/ld+json', innerHTML: JSON.stringify(movingCompanySchema.value) },
+    { key: 'ld-service', type: 'application/ld+json', innerHTML: JSON.stringify(serviceSchema) },
+    { key: 'ld-offer-catalog', type: 'application/ld+json', innerHTML: JSON.stringify(offerCatalogSchema) },
+    { key: 'ld-product', type: 'application/ld+json', innerHTML: JSON.stringify(productServiceSchema) },
+    { key: 'ld-tipos', type: 'application/ld+json', innerHTML: JSON.stringify(serviceTypesItemList) },
+    { key: 'ld-comunas', type: 'application/ld+json', innerHTML: JSON.stringify(comunasItemList) },
+    { key: 'ld-howto', type: 'application/ld+json', innerHTML: JSON.stringify(howToSchema) },
+    { key: 'ld-faq', type: 'application/ld+json', innerHTML: JSON.stringify(faqSchema) }
   ]
 }))
 

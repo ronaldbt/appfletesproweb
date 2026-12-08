@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes El Monte | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en El Monte. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en El Monte. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes El Monte, fletes y mudanzas El Monte, flete El Monte, fletes baratos El Monte, fletes económicos El Monte"
   },
   "hero": {
@@ -22,6 +22,6 @@ export default {
     "Años de experiencia en fletes y mudanzas.",
     "Cotiza por WhatsApp o con la calculadora de esta página."
   ],
-  "cierre": "Contáctanos para fletes y mudanzas en El Monte. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes y mudanzas en El Monte. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en El Monte?"
 }

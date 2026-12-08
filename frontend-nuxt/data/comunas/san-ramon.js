@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes San Ramón | Flete Las Condes San Ramón, San Ramón La Cisterna | FletesPro",
-    "description": "Fletes en San Ramón. Flete Las Condes a San Ramón. Flete San Ramón La Cisterna. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en San Ramón. Flete Las Condes a San Ramón. Flete San Ramón La Cisterna. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes san ramon, flete las condes a san ramon, flete san ramon la cisterna, fletes en san ramon"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en San Ramón",
     "intro": "El valor del flete en San Ramón depende del volumen y la distancia. Para flete Las Condes a San Ramón o flete San Ramón La Cisterna indica origen y destino en la calculadora. Fletes en San Ramón con precios transparentes.",
-    "p1": "¿Cuánto cuesta un flete en San Ramón? Fletes San Ramón con carga y descarga incluida. Flete Las Condes a San Ramón, flete San Ramón La Cisterna y conexiones con zona sur y oriente. Presupuesto gratis por calculadora o WhatsApp al +56 9 7979 6841.",
+    "p1": "¿Cuánto cuesta un flete en San Ramón? Fletes San Ramón con carga y descarga incluida. Flete Las Condes a San Ramón, flete San Ramón La Cisterna y conexiones con zona sur y oriente. Presupuesto gratis por calculadora o WhatsApp al +56 9 8342 0052.",
     "h3Valores": "Tarifas para fletes en San Ramón",
     "p2": "Fletes en San Ramón con camioneta o camión según el volumen. Fletes San Ramón con el mismo estándar de servicio."
   },
@@ -49,10 +49,10 @@ export default {
     "Camioneta o camión según tu carga.",
     "Cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en San Ramón. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en San Ramón. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en San Ramón?",
   "faqs": [
-    { "question": "¿Hacen flete Las Condes a San Ramón?", "answer": "Sí. Realizamos flete Las Condes a San Ramón, flete San Ramón La Cisterna y conexiones con toda la RM. Fletes en San Ramón con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis." },
+    { "question": "¿Hacen flete Las Condes a San Ramón?", "answer": "Sí. Realizamos flete Las Condes a San Ramón, flete San Ramón La Cisterna y conexiones con toda la RM. Fletes en San Ramón con precios claros. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis." },
     { "question": "¿Cuánto cuesta un flete en San Ramón?", "answer": "Depende del volumen y la distancia. Fletes en San Ramón con carga y descarga incluida. Para flete Las Condes a San Ramón o flete San Ramón La Cisterna usa la calculadora de esta página para ver el precio." }
   ]
 }

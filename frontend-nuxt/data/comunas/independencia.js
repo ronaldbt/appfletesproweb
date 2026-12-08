@@ -58,11 +58,11 @@ export default {
     'Fletes Santiago centro Independencia y fletes por Independencia con flota adecuada.',
     'Calculadora en página y WhatsApp para fletes Independencia baratos al instante.'
   ],
-  cierre: 'Contáctanos para fletes en Independencia, fletes baratos Independencia o flete camión rampla Independencia. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Independencia, fletes baratos Independencia o flete camión rampla Independencia. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Hacen flete desde Independencia a La Reina?',
-      answer: 'Sí. Realizamos flete desde Independencia a La Reina y fletes económicos desde Independencia a La Reina. Fletes en Independencia y hacia todas las comunas. Cotiza con la calculadora o por WhatsApp al +56 9 7979 6841.'
+      answer: 'Sí. Realizamos flete desde Independencia a La Reina y fletes económicos desde Independencia a La Reina. Fletes en Independencia y hacia todas las comunas. Cotiza con la calculadora o por WhatsApp al +56 9 8342 0052.'
     },
     {
       question: '¿Tienen camión rampla y camioneta en Independencia?',

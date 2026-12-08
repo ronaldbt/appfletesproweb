@@ -23,6 +23,10 @@
 import { ref } from 'vue'
 import Sidebar from '../components/Sidebar.vue'
 
+useSeoMeta({
+  robots: 'noindex, nofollow'
+})
+
 const sidebar = ref(null)
 
 const toggleSidebar = () => {

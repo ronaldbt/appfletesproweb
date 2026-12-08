@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas en Lo Barnechea y La Dehesa【Precios】Premium | FletesPro',
-    description: 'Mudanzas en Lo Barnechea, La Dehesa y El Arrayán desde $45.000. Empresa de mudanzas premium con acceso a condominios y sectores altos. Precios claros, calculadora online, embalaje y salvoconducto. Cotiza gratis por WhatsApp ☎ +56 9 7979 6841.',
+    description: 'Mudanzas en Lo Barnechea, La Dehesa y El Arrayán desde $45.000. Empresa de mudanzas premium con acceso a condominios y sectores altos. Precios claros, calculadora online, embalaje y salvoconducto. Cotiza gratis por WhatsApp ☎ +56 9 8342 0052.',
     keywords: 'mudanzas Lo Barnechea, mudanzas La Dehesa, mudanzas El Arrayán, mudanzas Lo Barnechea precios, mudanzas premium Lo Barnechea, fletes Lo Barnechea, mudanzas Cerro 18, mudanzas Los Trapenses, salvoconducto mudanza Lo Barnechea'
   },
   hero: {
@@ -115,7 +115,7 @@ export default {
     'Coordinación con conserjería y control de acceso.',
     'Asesoría sobre salvoconducto y presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en Lo Barnechea y La Dehesa. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Lo Barnechea y La Dehesa. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta una mudanza en Lo Barnechea?',

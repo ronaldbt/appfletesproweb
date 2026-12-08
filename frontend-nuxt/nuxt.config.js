@@ -4,7 +4,7 @@ import { bodegajePrerenderSlugs } from './config/bodegajeComunas.js'
 import { beasties } from 'vite-plugin-beasties'
 
 const rutasFletesComunas = comunasRM.map(c => `/fletes-${c.slug}`)
-const rutasBodegajeComunas = bodegajePrerenderSlugs.flatMap(s => [`/bodegaje/${s}`, `/en/bodegaje/${s}`])
+const rutasBodegajeComunas = bodegajePrerenderSlugs.map(s => `/bodegaje/${s}`)
 
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
@@ -53,47 +53,68 @@ export default defineNuxtConfig({
     '/fletes-chicureo/': { redirect: { to: '/fletes-en-chicureo', statusCode: 301 } },
     '/fletes-nunoa': { redirect: { to: '/fletes-en-nunoa', statusCode: 301 } },
     '/fletes-nunoa/': { redirect: { to: '/fletes-en-nunoa', statusCode: 301 } },
-    // Transporte frío: solo versión en español (evita /en/ indexada con contenido incorrecto)
-    '/en/transporte-frio': { redirect: { to: '/transporte-frio', statusCode: 301 } },
-    '/en/transporte-frio/': { redirect: { to: '/transporte-frio', statusCode: 301 } },
-    '/en/transporte-en-frio-santiago': { redirect: { to: '/transporte-en-frio-santiago', statusCode: 301 } },
-    '/en/transporte-en-frio-santiago/': { redirect: { to: '/transporte-en-frio-santiago', statusCode: 301 } },
-    // Prefijo /en/ duplicado (crawler / enlaces mal resueltos)
-    '/en/en/transporte-frio': { redirect: { to: '/transporte-frio', statusCode: 301 } },
-    '/en/en/transporte-frio/': { redirect: { to: '/transporte-frio', statusCode: 301 } },
-    '/en/en/transporte-en-frio-santiago': { redirect: { to: '/transporte-en-frio-santiago', statusCode: 301 } },
-    '/en/en/transporte-en-frio-santiago/': { redirect: { to: '/transporte-en-frio-santiago', statusCode: 301 } },
     '/guardamuebles': { redirect: { to: '/bodegaje', statusCode: 301 } },
     '/guardamuebles/': { redirect: { to: '/bodegaje', statusCode: 301 } },
-    '/en/guardamuebles': { redirect: { to: '/en/bodegaje', statusCode: 301 } },
-    '/en/guardamuebles/': { redirect: { to: '/en/bodegaje', statusCode: 301 } },
     // Slugs SEO: mudanzas/* → /fletes-*
     '/mudanzas/piano': { redirect: { to: '/fletes-piano', statusCode: 301 } },
     '/mudanzas/piano/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
-    '/en/mudanzas/piano': { redirect: { to: '/en/fletes-piano', statusCode: 301 } },
-    '/en/mudanzas/piano/': { redirect: { to: '/en/fletes-piano', statusCode: 301 } },
+    '/fletes-pianos': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/fletes-pianos/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/fletes-de-pianos': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/fletes-de-pianos/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/traslado-de-pianos': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/traslado-de-pianos/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/transporte-de-pianos': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/transporte-de-pianos/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/mudanza-de-piano': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/mudanza-de-piano/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/mudanza-de-pianos': { redirect: { to: '/fletes-piano', statusCode: 301 } },
+    '/mudanza-de-pianos/': { redirect: { to: '/fletes-piano', statusCode: 301 } },
     '/mudanzas/antiguedades': { redirect: { to: '/fletes-antiguedades', statusCode: 301 } },
     '/mudanzas/antiguedades/': { redirect: { to: '/fletes-antiguedades', statusCode: 301 } },
-    '/en/mudanzas/antiguedades': { redirect: { to: '/en/fletes-antiguedades', statusCode: 301 } },
-    '/en/mudanzas/antiguedades/': { redirect: { to: '/en/fletes-antiguedades', statusCode: 301 } },
     '/mudanzas/obras-arte': { redirect: { to: '/fletes-obras-de-arte', statusCode: 301 } },
     '/mudanzas/obras-arte/': { redirect: { to: '/fletes-obras-de-arte', statusCode: 301 } },
-    '/en/mudanzas/obras-arte': { redirect: { to: '/en/fletes-obras-de-arte', statusCode: 301 } },
-    '/en/mudanzas/obras-arte/': { redirect: { to: '/en/fletes-obras-de-arte', statusCode: 301 } },
     '/mudanzas/oficinas': { redirect: { to: '/fletes-para-oficinas', statusCode: 301 } },
     '/mudanzas/oficinas/': { redirect: { to: '/fletes-para-oficinas', statusCode: 301 } },
-    '/en/mudanzas/oficinas': { redirect: { to: '/en/fletes-para-oficinas', statusCode: 301 } },
-    '/en/mudanzas/oficinas/': { redirect: { to: '/en/fletes-para-oficinas', statusCode: 301 } },
+    '/fletes-santiago-vina-del-mar': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    '/fletes-santiago-vina-del-mar/': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    '/fletes-santiago-rancagua': { redirect: { to: '/flete-santiago-rancagua', statusCode: 301 } },
+    '/fletes-santiago-rancagua/': { redirect: { to: '/flete-santiago-rancagua', statusCode: 301 } },
+    '/fletes-santiago-curico': { redirect: { to: '/flete-santiago-curico', statusCode: 301 } },
+    '/fletes-santiago-curico/': { redirect: { to: '/flete-santiago-curico', statusCode: 301 } },
+    '/fletes-santiago-talca': { redirect: { to: '/flete-santiago-talca', statusCode: 301 } },
+    '/fletes-santiago-talca/': { redirect: { to: '/flete-santiago-talca', statusCode: 301 } },
+    '/fletes-santiago-vina': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    '/fletes-santiago-vina/': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    '/fletes-vina-del-mar': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    '/fletes-vina-del-mar/': { redirect: { to: '/flete-santiago-vina-del-mar', statusCode: 301 } },
+    // Privadas / sin valor SEO
+    '/dashboard-bodega': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/dashboard-bodega/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/reservar': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/gracias': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     ...Object.fromEntries(rutasFletesComunas.map(r => [r, { prerender: true }])),
     ...Object.fromEntries(rutasBodegajeComunas.map(r => [r, { prerender: true }]))
   },
   
   // Nitro: prerender índice blog + cada artículo + todas las URLs /fletes-{comuna}
+  // No prerenderizar /en/* (excepto /en): deben ser 301 en runtime, no HTML estático.
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/blog', ...rutasFletesComunas, ...rutasBodegajeComunas, '/fletes-talca', '/mudanzas-vitacura', '/bodegaje', '/fletes-piano', '/fletes-antiguedades', '/fletes-obras-de-arte', '/fletes-para-oficinas', '/en/fletes-piano', '/en/fletes-antiguedades', '/en/fletes-obras-de-arte', '/en/fletes-para-oficinas', '/empresa-fletes-santiago', '/fletes-santiago'],
+      routes: ['/', '/en', '/blog', ...rutasFletesComunas, ...rutasBodegajeComunas, '/fletes-talca', '/mudanzas-vitacura', '/bodegaje', '/fletes-piano', '/fletes-antiguedades', '/fletes-obras-de-arte', '/fletes-para-oficinas', '/empresa-fletes-santiago', '/fletes-santiago', '/flete-santiago-vina-del-mar', '/fletes-a-regiones'],
+      ignore: ['/en/**'],
       failOnError: false
+    }
+  },
+
+  hooks: {
+    'prerender:routes' (ctx) {
+      // Elimina del crawl cualquier /en/<página> descubierta por enlaces
+      if (!ctx?.routes) return
+      for (const route of [...ctx.routes]) {
+        if (typeof route === 'string' && route.startsWith('/en/')) ctx.routes.delete(route)
+      }
     }
   },
   
@@ -126,8 +147,8 @@ export default defineNuxtConfig({
     baseUrl: 'https://fletespro.cl',
     seo: false,
     locales: [
-      { code: 'es', iso: 'es-ES', file: 'es.json', name: 'Español' },
-      { code: 'en', iso: 'en-US', file: 'en.json', name: 'English' }
+      { code: 'es', iso: 'es-CL', language: 'es-CL', file: 'es.json', name: 'Español' },
+      { code: 'en', iso: 'en', language: 'en', file: 'en.json', name: 'English' }
     ],
     lazy: false,
     langDir: 'locales',
@@ -172,7 +193,7 @@ export default defineNuxtConfig({
         // Preconnects removidos (maps deferred, fonts no usados) - Lighthouse: máx 4, solo orígenes críticos
       ],
       meta: [
-        { name: 'description', content: 'Fletes Santiago económicos desde $28.000. Cotización online instantánea, calculadora de precios, mudanzas y transporte en RM. Servicio 24/7. WhatsApp +56 9 7979 6841.' },
+        { name: 'description', content: 'Fletes Santiago económicos desde $28.000. Cotización online instantánea, calculadora de precios, mudanzas y transporte en RM. Servicio 24/7. WhatsApp +56 9 8342 0052.' },
         { name: 'robots', content: 'index, follow' },
         { name: 'author', content: 'FletesPro' },
         { name: 'publisher', content: 'FletesPro' },
@@ -185,21 +206,28 @@ export default defineNuxtConfig({
     }
   },
   
-  // Configuración de Sitemap
+  // Configuración de Sitemap (solo ES + home /en; sin copias /en/*)
   sitemap: {
     hostname: 'https://fletespro.cl',
     gzip: true,
+    autoLastmod: true,
+    autoI18n: false,
     exclude: [
       '/dashboard-admin/**',
       '/dashboard-cliente/**',
       '/dashboard-conductor/**',
+      '/dashboard-bodega/**',
+      '/dashboard-bodega',
       '/login',
       '/register',
+      '/reservar',
+      '/gracias',
       '/cliente/**',
       '/conductor/**',
       '/test',
       '/no-disponible',
-      '/api/**'
+      '/api/**',
+      '/en/**'
     ],
     routes: async () => {
       try {
@@ -214,15 +242,25 @@ export default defineNuxtConfig({
         const blogRoutes = blogSlugs.map(slug => `/blog/${slug}`)
         const { comunasRM } = await import('./config/comunasRM.js')
         const comunaRoutes = comunasRM.map(c => `/fletes-${c.slug}`)
-        return [...blogRoutes, ...comunaRoutes, '/empresa-fletes-santiago', '/fletes-santiago']
+        return [
+          ...blogRoutes,
+          ...comunaRoutes,
+          '/empresa-fletes-santiago',
+          '/fletes-santiago',
+          '/fletes-a-regiones',
+          '/flete-santiago-vina-del-mar',
+          '/flete-santiago-rancagua',
+          '/flete-santiago-curico',
+          '/flete-santiago-talca',
+          '/en'
+        ]
       } catch {
-        return []
+        return ['/en']
       }
     },
     defaults: {
       changefreq: 'weekly',
-      priority: 0.8,
-      lastmod: new Date().toISOString()
+      priority: 0.8
     }
   }
 })

@@ -44,7 +44,7 @@
           ¿Quieres el valor exacto? Usa la
           <button type="button" class="text-teal-700 font-bold underline underline-offset-2" @click="scrollToCalc">calculadora</button>
           o pide un presupuesto gratis por
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline underline-offset-2">WhatsApp</a>.
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline underline-offset-2">WhatsApp</a>.
         </p>
       </div>
     </section>
@@ -68,7 +68,7 @@
           <NuxtLink to="/fletes-para-oficinas" class="inline-flex items-center gap-2 bg-teal-600 text-white px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">
             Mudanzas de oficinas
           </NuxtLink>
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-700 px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors">
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-700 px-5 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors">
             WhatsApp empresas
           </a>
         </div>
@@ -153,7 +153,7 @@
         </ol>
         <p class="mt-10 text-slate-600 leading-relaxed font-medium">{{ content.cierre }}</p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-600 text-white px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-colors">Contactar por WhatsApp</a>
           <button type="button" class="inline-flex items-center gap-2 border-2 border-teal-600 text-teal-600 px-6 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-colors" @click="scrollToCalc">Cotizar con la calculadora</button>
         </div>
         <p class="mt-6 text-sm text-slate-500">
@@ -194,7 +194,7 @@ import { enrichLocalBusinessWithReviews } from '~/utils/fletesProReviewsSchema.j
 const siteUrl = FLETESPRO_CL_URL
 const currentUrl = `${siteUrl}/mudanzas-las-condes`
 const logoUrl = `${siteUrl}/logo-portespro.png`
-const waUrl = 'https://wa.me/56979796841'
+const waUrl = 'https://wa.me/56983420052'
 const { allReviews } = useFletesProReviews()
 
 function parseClpNumbers (precio) {
@@ -256,7 +256,7 @@ const movingCompanyBase = {
   name: 'FletesPro',
   image: logoUrl,
   url: currentUrl,
-  telephone: '+56 9 7979 6841',
+  telephone: '+56 9 8342 0052',
   priceRange: '$$',
   description: 'Empresa de mudanzas en Las Condes: residenciales, de oficinas (El Golf y Apoquindo) y premium. San Carlos, Los Dominicos, Estoril y toda la comuna.',
   areaServed: {
@@ -393,7 +393,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 4,
       name: 'Confirma por WhatsApp',
-      text: 'Escríbenos al +56 9 7979 6841. Presupuesto gratis.'
+      text: 'Escríbenos al +56 9 8342 0052. Presupuesto gratis.'
     }
   ]
 }
@@ -441,23 +441,23 @@ useHead(() => ({
     { property: 'og:description', content: content.meta.description.slice(0, 200) },
     { property: 'og:image', content: logoUrl },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: content.meta.title },
     { name: 'twitter:description', content: content.meta.description.slice(0, 200) }
   ],
   link: [{ rel: 'canonical', href: currentUrl }],
   script: [
-    { key: 'ld-breadcrumb-lc', type: 'application/ld+json', children: JSON.stringify(breadcrumbSchema) },
-    { key: 'ld-website-lc', type: 'application/ld+json', children: JSON.stringify(websiteSchema) },
-    { key: 'ld-webpage-lc', type: 'application/ld+json', children: JSON.stringify(webPageSchema) },
-    { key: 'ld-founder-lc', type: 'application/ld+json', children: JSON.stringify(founderSchema) },
-    { key: 'ld-company-lc', type: 'application/ld+json', children: JSON.stringify(movingCompanySchema.value) },
-    { key: 'ld-service-lc', type: 'application/ld+json', children: JSON.stringify(serviceSchema) },
-    { key: 'ld-offers-lc', type: 'application/ld+json', children: JSON.stringify(offerCatalogSchema) },
-    { key: 'ld-product-lc', type: 'application/ld+json', children: JSON.stringify(productSchema) },
-    { key: 'ld-howto-lc', type: 'application/ld+json', children: JSON.stringify(howToSchema) },
-    { key: 'ld-faq-lc', type: 'application/ld+json', children: JSON.stringify(faqSchema) }
+    { key: 'ld-breadcrumb-lc', type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbSchema) },
+    { key: 'ld-website-lc', type: 'application/ld+json', innerHTML: JSON.stringify(websiteSchema) },
+    { key: 'ld-webpage-lc', type: 'application/ld+json', innerHTML: JSON.stringify(webPageSchema) },
+    { key: 'ld-founder-lc', type: 'application/ld+json', innerHTML: JSON.stringify(founderSchema) },
+    { key: 'ld-company-lc', type: 'application/ld+json', innerHTML: JSON.stringify(movingCompanySchema.value) },
+    { key: 'ld-service-lc', type: 'application/ld+json', innerHTML: JSON.stringify(serviceSchema) },
+    { key: 'ld-offers-lc', type: 'application/ld+json', innerHTML: JSON.stringify(offerCatalogSchema) },
+    { key: 'ld-product-lc', type: 'application/ld+json', innerHTML: JSON.stringify(productSchema) },
+    { key: 'ld-howto-lc', type: 'application/ld+json', innerHTML: JSON.stringify(howToSchema) },
+    { key: 'ld-faq-lc', type: 'application/ld+json', innerHTML: JSON.stringify(faqSchema) }
   ]
 }))
 

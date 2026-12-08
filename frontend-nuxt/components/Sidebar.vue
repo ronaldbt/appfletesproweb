@@ -233,7 +233,13 @@ const loadReservasCount = async () => {
     const data = await response.json()
 
     if (Array.isArray(data)) {
-      globalReservasCount.value = data.length
+      const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+      globalReservasCount.value = data.filter((r) => {
+        const iso = r.programado_para || r.fecha
+        if (!iso) return false
+        const clave = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
+        return clave >= hoy
+      }).length
     }
   } catch (error) {
     console.error('❌ [Sidebar] Error al cargar número de reservas:', error)

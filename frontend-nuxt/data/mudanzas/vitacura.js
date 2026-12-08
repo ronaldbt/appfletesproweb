@@ -9,7 +9,7 @@ export default {
     title:
       'Mudanzas Vitacura | Mudanzas en Vitacura, Permiso de mudanza y salvoconducto | FletesPro',
     description:
-      'Mudanzas en Vitacura y mudanzas Vitacura con cotización online. Permiso de mudanza Vitacura, permiso estacionamiento mudanza Vitacura, salvoconducto mudanza Vitacura y solicitud de permiso de mudanza Vitacura. Vitacura permiso para mudanzas: te orientamos. WhatsApp +56 9 7979 6841.',
+      'Mudanzas en Vitacura y mudanzas Vitacura con cotización online. Permiso de mudanza Vitacura, permiso estacionamiento mudanza Vitacura, salvoconducto mudanza Vitacura y solicitud de permiso de mudanza Vitacura. Vitacura permiso para mudanzas: te orientamos. WhatsApp +56 9 8342 0052.',
     keywords:
       'mudanzas en vitacura, mudanzas vitacura, permiso de mudanza vitacura, permiso estacionamiento mudanza vitacura, salvoconducto mudanza vitacura, solicitud de permiso de mudanza vitacura, vitacura permiso para mudanzas, mudanzas vitacura precios'
   },
@@ -75,7 +75,7 @@ export default {
     'Atención clara para permiso estacionamiento mudanza Vitacura en edificios.'
   ],
   cierre:
-    'Contáctanos para mudanzas en Vitacura. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    'Contáctanos para mudanzas en Vitacura. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Qué es el permiso de mudanza Vitacura?',

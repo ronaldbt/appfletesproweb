@@ -235,7 +235,7 @@
         },
         "faq6": {
           "question": "How much does freight cost from Santiago to Arica?",
-          "answer": "The price depends on volume and type of load. Request a quote with our calculator or via WhatsApp +56 9 7979 6841 for a personalized estimate."
+          "answer": "The price depends on volume and type of load. Request a quote with our calculator or via WhatsApp +56 9 8342 0052 for a personalized estimate."
         },
         "faq7": {
           "question": "What does freight include?",
@@ -255,7 +255,7 @@
         },
         "faq11": {
           "question": "How do I hire freight or a move?",
-          "answer": "You can use the calculator on the main page for an estimate, message us on WhatsApp at +56 9 7979 6841, or request a quote in the contact section. We reply with no obligation."
+          "answer": "You can use the calculator on the main page for an estimate, message us on WhatsApp at +56 9 8342 0052, or request a quote in the contact section. We reply with no obligation."
         },
         "faq12": {
           "question": "Do you include packing?",
@@ -1830,8 +1830,14 @@
     "step3Full": "Summary",
     "origin": "Origin",
     "destination": "Destination",
-    "originPlaceholder": "Enter an address...",
-    "destinationPlaceholder": "Enter an address...",
+    "originPlaceholder": "Search and select an address...",
+    "destinationPlaceholder": "Search and select an address...",
+    "addressInvalid": "Not a valid address. Please select an option from the list.",
+    "addressRequiredHint": "Pick origin and destination from Google suggestions to calculate distance.",
+    "routeIncomplete": "Missing distance: select valid addresses",
+    "needValidRoute": "Select origin and destination from the list before continuing.",
+    "cantFindAddress": "I can't find my address",
+    "manualQuoteWa": "Hi FletesPro, I can't find my address in the list. I need a manual quote.\nOrigin (typed): {origin}\nDestination (typed): {destination}\nNote: no calculated distance, no locked-in price.",
     "distance": "Distance",
     "volume": "Volume",
     "items": "Items",

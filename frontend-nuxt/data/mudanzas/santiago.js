@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Mudanzas en Santiago【Precios y Cotización】Baratas y Rápidas',
-    description: 'Mudanzas en Santiago desde $40.000. Empresa de mudanzas baratas y profesionales en toda la RM. Precios claros, calculadora online y presupuesto gratis. Camión, ayudantes y salvoconducto. Cotiza por WhatsApp ☎ +56 9 7979 6841.',
+    description: 'Mudanzas en Santiago desde $40.000. Empresa de mudanzas baratas y profesionales en toda la RM. Precios claros, calculadora online y presupuesto gratis. Camión, ayudantes y salvoconducto. Cotiza por WhatsApp ☎ +56 9 8342 0052.',
     keywords: 'mudanzas Santiago, mudanzas en Santiago, mudanzas Santiago precios, empresa de mudanzas Santiago, mudanzas Región Metropolitana, mudanzas baratas Santiago, camion mudanza santiago, mudanzas santiago centro, mudanzas en santiago de chile, mudanzas economicas santiago, mudanzas dentro de santiago, mudanza dentro de santiago, mudanzas chile santiago, transporte mudanza santiago, empresa de mudanzas en santiago, camion de mudanza santiago precio, camion para mudanza santiago, mudanzas baratas en santiago de chile, mudanzas en santiago chile, transporte de mudanza santiago, mudanzas urgentes santiago'
   },
   hero: {
@@ -66,10 +66,10 @@ export default {
         cta: 'Ver mudanzas de oficinas'
       },
       {
-        title: 'Mudanzas a regiones',
-        text: 'Rutas Santiago–Valparaíso, Viña, Concepción y todo Chile. Precio por kilómetro, carga y descarga incluidas.',
-        to: '#rutas-mudanzas',
-        cta: 'Ver rutas a regiones'
+        title: 'Mudanzas y fletes a regiones',
+        text: 'Flete compartido a Viña del Mar, Rancagua, Curicó y Talca con fechas fijas, o mudanza exclusiva a otras ciudades.',
+        to: '/fletes-a-regiones',
+        cta: 'Ver fletes a regiones'
       },
       {
         title: 'Mudanzas baratas y económicas',
@@ -113,7 +113,7 @@ export default {
     'Cotización por WhatsApp sin compromiso.',
     'Presupuesto gratis. Sin costos ocultos.'
   ],
-  cierre: 'Contáctanos para mudanzas en Santiago. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Santiago. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta una mudanza en Santiago?',
@@ -133,7 +133,7 @@ export default {
     },
     {
       question: '¿Hacen mudanzas a regiones desde Santiago?',
-      answer: 'Sí. Cubrimos rutas Santiago–Valparaíso, Santiago–Viña del Mar, Santiago–Concepción y otras regiones. Hasta 120 km el precio es $28.000 + $2.000 por km. Desde el km 121, cada kilómetro extra suma $1.400. Escríbenos por WhatsApp con origen y destino para un presupuesto.'
+      answer: 'Sí. Para cargas pequeñas o medianas tenemos flete compartido con fechas fijas: Santiago–Viña del Mar, Santiago–Rancagua, Santiago–Curicó y Santiago–Talca (ver Fletes a regiones). Para mudanza completa o camión exclusivo a otras ciudades, cotizamos por km: hasta 120 km $28.000 + $2.000/km; desde el km 121, +$1.400/km. Escríbenos por WhatsApp con origen y destino.'
     },
     {
       question: '¿Hacen mudanzas baratas y económicas en Santiago?',

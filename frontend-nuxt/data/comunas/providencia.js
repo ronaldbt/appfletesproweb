@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Providencia | Fletes baratos y económicos Providencia | FletesPro',
-    description: 'Fletes en Providencia. Fletes baratos y económicos Providencia. Servicio de fletes y mudanzas en Providencia, La Reina, Ñuñoa, Estación Central. Mini fletes y fletes pequeños. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Providencia. Fletes baratos y económicos Providencia. Servicio de fletes y mudanzas en Providencia, La Reina, Ñuñoa, Estación Central. Mini fletes y fletes pequeños. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes providencia, fletes economicos providencia, flete barato providencia, fletes baratos providencia, fletes y mudanzas providencia, fletes desde providencia, fletes entre providencia y la reina, servicio de fletes providencia, mini fletes providencia, fletes pequeños providencia'
   },
   hero: {
@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Providencia',
     intro: 'El valor del flete en Providencia depende del volumen y la distancia. Para fletes dentro de Providencia o trayectos cortos (por ejemplo flete de La Reina a Providencia o flete Providencia a Ñuñoa) el precio suele ser menor. Para fletes desde Providencia a comunas más lejanas aplicamos tarifa por kilómetro. Fletes baratos en Providencia son posibles cuando la carga es liviana: usa la calculadora de esta página.',
-    p1: '¿Cuánto cuesta un flete en Providencia? Fletes económicos Providencia desde $28.000 para cargas de hasta 2 m³. Flete barato Providencia para un colchón, un mueble o bultos: indica origen y destino en la calculadora. Servicio de fletes Providencia con carga y descarga incluida. Para mudanzas completas o fletes y mudanzas en Providencia cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis.',
+    p1: '¿Cuánto cuesta un flete en Providencia? Fletes económicos Providencia desde $28.000 para cargas de hasta 2 m³. Flete barato Providencia para un colchón, un mueble o bultos: indica origen y destino en la calculadora. Servicio de fletes Providencia con carga y descarga incluida. Para mudanzas completas o fletes y mudanzas en Providencia cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis.',
     h3Valores: 'Tarifas para fletes en Providencia',
     p2: 'Fletes en Providencia con camioneta o camión según el volumen. Fletes baratos Providencia y fletes económicos Providencia con el mismo estándar: precios transparentes y respuesta rápida.'
   },
@@ -58,11 +58,11 @@ export default {
     'Precios transparentes; servicio de fletes Providencia con cotización al instante.',
     'Respuesta rápida por WhatsApp para fletes y mudanzas en Providencia.'
   ],
-  cierre: 'Contáctanos para fletes en Providencia. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Providencia. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete en Providencia?',
-      answer: 'Depende del volumen y la distancia. Fletes económicos Providencia desde $28.000 para hasta 2 m³. Para fletes dentro de Providencia o trayectos cortos (por ejemplo flete de La Reina a Providencia) el valor suele ser menor. Usa la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'Depende del volumen y la distancia. Fletes económicos Providencia desde $28.000 para hasta 2 m³. Para fletes dentro de Providencia o trayectos cortos (por ejemplo flete de La Reina a Providencia) el valor suele ser menor. Usa la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen fletes de La Reina a Providencia?',

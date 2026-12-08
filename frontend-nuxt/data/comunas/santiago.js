@@ -41,7 +41,7 @@ export default {
     'Servicio de fletes en Santiago para particulares y empresas.',
     'Cotización al instante: calculadora online y presupuesto por WhatsApp sin compromiso.'
   ],
-  cierre: 'Cotiza online con la calculadora o escríbenos por WhatsApp al +56 9 7979 6841. Te respondemos de inmediato.',
+  cierre: 'Cotiza online con la calculadora o escríbenos por WhatsApp al +56 9 8342 0052. Te respondemos de inmediato.',
   h2Ventajas: '¿Por qué elegir FletesPro para tus fletes en Santiago?',
   precios: {
     h2: 'Precios de Fletes en Santiago 2026 – Tarifas actualizadas',
@@ -72,7 +72,7 @@ export default {
   cotizarYPresupuesto: {
     h2: 'Presupuesto y tarifa fletes Santiago',
     intro: 'Para obtener un presupuesto flete santiago o presupuesto de fletes santiago sin compromiso, usa la calculadora de esta página o escríbenos por WhatsApp. La tarifa fletes santiago dentro de la RM es $28.000 + $2.000/km; las tarifas de flete dentro de santiago chile pueden variar si sumas metros cúbicos o ayudante.',
-    p2: 'Puedes calcular fletes en santiago con nuestra herramienta online: solo indicas origen, destino y volumen y obtienes un estimado. Calcula valor flete santiago en segundos. Si prefieres que te armemos el presupuesto a mano, contacto de fletes santiago por WhatsApp +56 9 7979 6841. No tenemos aplicación de fletes santiago ni fletes santiago app por ahora: cotizamos por web y WhatsApp, que suele ser más rápido. Nosotros realizamos el servicio completo de flete (no arriendo de fletes santiago ni arriendo de vehículos).'
+    p2: 'Puedes calcular fletes en santiago con nuestra herramienta online: solo indicas origen, destino y volumen y obtienes un estimado. Calcula valor flete santiago en segundos. Si prefieres que te armemos el presupuesto a mano, contacto de fletes santiago por WhatsApp +56 9 8342 0052. No tenemos aplicación de fletes santiago ni fletes santiago app por ahora: cotizamos por web y WhatsApp, que suele ser más rápido. Nosotros realizamos el servicio completo de flete (no arriendo de fletes santiago ni arriendo de vehículos).'
   },
   tipos: [
     { h3: 'Mini fletes Santiago', text: 'Para un mueble suelto, un electrodoméstico o pocas cajas. Camioneta adecuada al tamaño de tu carga, con precio desde $28.000 según distancia.' },
@@ -81,15 +81,48 @@ export default {
   ],
   rutas: {
     h2: 'Fletes Santiago a regiones – Rutas y precios de referencia',
-    p: 'Hasta 120 km el flete es $28.000 + $2.000 por km. Desde el km 121, cada kilómetro extra suma $1.400. Algunas rutas frecuentes: flete Santiago Valparaíso, flete Santiago Viña del Mar, flete Santiago Temuco, flete Santiago La Serena, flete Santiago Rancagua, flete Santiago Talca, flete Santiago Concepción, flete Santiago Puerto Montt. Cuánto cuesta un flete de Santiago a Temuco, Valparaíso o La Serena depende del volumen; usa la calculadora o pide cotización por WhatsApp para el valor flete Santiago a tu destino.',
-    items: ['Flete Santiago Valparaíso', 'Flete Santiago Viña del Mar', 'Flete Santiago Temuco', 'Flete Santiago La Serena', 'Flete Santiago Rancagua', 'Flete Santiago Talca', 'Flete Santiago Concepción', 'Flete Santiago Chillán', 'Flete Santiago Puerto Montt', 'Flete Santiago Antofagasta', 'Flete Santiago Iquique']
+    p: 'Hasta 120 km el flete es $28.000 + $2.000 por km. Desde el km 121, cada kilómetro extra suma $1.400. También tenemos flete compartido con fechas fijas a Viña del Mar, Rancagua, Curicó y Talca. Para otras ciudades usa la calculadora o pide cotización por WhatsApp.',
+    items: [
+      { label: 'Flete Santiago Viña del Mar', to: '/flete-santiago-vina-del-mar' },
+      { label: 'Flete Santiago Valparaíso', to: '/flete-santiago-vina-del-mar' },
+      { label: 'Flete Santiago Rancagua', to: '/flete-santiago-rancagua' },
+      { label: 'Flete Santiago Curicó', to: '/flete-santiago-curico' },
+      { label: 'Flete Santiago Talca', to: '/flete-santiago-talca' },
+      { label: 'Flete Santiago Temuco', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'Flete Santiago La Serena', to: '/fletes-a-regiones' },
+      { label: 'Flete Santiago Concepción', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'Flete Santiago Chillán', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'Flete Santiago Puerto Montt', to: '/fletes-a-regiones' },
+      { label: 'Flete Santiago Antofagasta', to: '/fletes-a-regiones' },
+      { label: 'Flete Santiago Iquique', to: '/fletes-a-regiones' },
+      { label: 'Todas las rutas a regiones', to: '/fletes-a-regiones' }
+    ]
   },
   // Sección movida desde home: Fletes Santiago a regiones (texto completo)
   fletesSantiagoRegiones: {
     h2: 'Fletes Santiago a regiones',
-    p1: 'Realizamos fletes Santiago centro y flete Santiago a cualquier comuna de la capital. Si necesitas fletes fuera de Santiago, contamos con fletes económicos que cubren diversas áreas. Fletes disponible las 24 horas, para brindarte flexibilidad y conveniencia en el horario de tus traslados.',
+    p1: 'Realizamos fletes Santiago centro y flete Santiago a cualquier comuna de la capital. Si necesitas fletes fuera de Santiago, contamos con fletes económicos y flete compartido con salidas fijas. Disponible las 24 horas para brindarte flexibilidad en el horario de tus traslados.',
     ciudadesTitulo: 'Ciudades y zonas que cubrimos',
-    ciudades: ['Santiago Centro', 'Concepción', 'La Serena', 'Antofagasta', 'Viña del Mar', 'Temuco', 'Puerto Montt', 'Valparaíso', 'Iquique', 'Rancagua', 'Talca', 'Chillán', 'Valdivia', 'Osorno', 'Copiapó', 'Calama', 'y regiones cercanas'],
+    ciudades: [
+      { label: 'Santiago Centro', to: '/fletes-santiago' },
+      { label: 'Viña del Mar', to: '/flete-santiago-vina-del-mar' },
+      { label: 'Valparaíso', to: '/flete-santiago-vina-del-mar' },
+      { label: 'Rancagua', to: '/flete-santiago-rancagua' },
+      { label: 'Curicó', to: '/flete-santiago-curico' },
+      { label: 'Talca', to: '/flete-santiago-talca' },
+      { label: 'Concepción', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'Chillán', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'Temuco', to: '/fletes-a-regiones?waitlist=1#reservar' },
+      { label: 'La Serena', to: '/fletes-a-regiones' },
+      { label: 'Puerto Montt', to: '/fletes-a-regiones' },
+      { label: 'Antofagasta', to: '/fletes-a-regiones' },
+      { label: 'Iquique', to: '/fletes-a-regiones' },
+      { label: 'Valdivia', to: '/fletes-a-regiones' },
+      { label: 'Osorno', to: '/fletes-a-regiones' },
+      { label: 'Copiapó', to: '/fletes-a-regiones' },
+      { label: 'Calama', to: '/fletes-a-regiones' },
+      { label: 'y regiones cercanas', to: '/fletes-a-regiones' }
+    ],
     p2: 'Además, ofrecemos servicios de acarreos pequeños, ideales para transportar cargas de menor tamaño. Nuestros camiones de acarreo están equipados para manejar tus necesidades de transporte de manera eficiente y segura.',
     p3: 'Con 6 años de experiencia en Santiago, ofrecemos servicio express, mudanzas completas y fletes a regiones. Cotiza con la calculadora o por WhatsApp y recibe el precio al instante.'
   },
@@ -132,7 +165,7 @@ export default {
     },
     {
       question: '¿Cuánto sale un flete de Santiago a Rancagua o Talca?',
-      answer: 'Flete Santiago Rancagua (unos 87 km) parte cerca de $202.000, porque sigue dentro de los 120 km ($28.000 + $2.000/km). Cuanto sale un flete de santiago a rancagua y cuanto vale un flete de santiago a talca dependen del volumen. Valor flete Santiago talca y flete Santiago Talca se cotizan con la misma tarifa por km. Fletes Santiago a regiones: usa la calculadora o escríbenos por WhatsApp.'
+      answer: 'Para un camión exclusivo, el flete Santiago–Rancagua (unos 87 km) parte cerca de $202.000 con la tarifa hasta 120 km. También tenemos flete compartido con fecha fija: Flete Santiago–Rancagua, Flete Santiago–Curicó y Flete Santiago–Talca (precio por m³, más económico para pocas cosas). Cotiza en esas páginas o con la calculadora / WhatsApp.'
     },
     {
       question: '¿Usan camión o camioneta para fletes en Santiago?',
@@ -140,7 +173,7 @@ export default {
     },
     {
       question: '¿Cómo cotizar fletes Santiago?',
-      answer: 'Puedes cotizar fletes Santiago con la calculadora de esta página (origen, destino y volumen) o por WhatsApp +56 9 7979 6841. Cotizar fletes santiago es gratis y sin compromiso. Para valor flete Santiago, fletes Santiago precios o costo flete santiago a regiones, la calculadora te da un estimado y por WhatsApp te damos el presupuesto final. Servicio de fletes santiago con cotización rápida.'
+      answer: 'Puedes cotizar fletes Santiago con la calculadora de esta página (origen, destino y volumen) o por WhatsApp +56 9 8342 0052. Cotizar fletes santiago es gratis y sin compromiso. Para valor flete Santiago, fletes Santiago precios o costo flete santiago a regiones, la calculadora te da un estimado y por WhatsApp te damos el presupuesto final. Servicio de fletes santiago con cotización rápida.'
     },
     {
       question: '¿Cuánto sale un flete de Santiago a Concepción o Puerto Montt?',
@@ -152,7 +185,7 @@ export default {
     },
     {
       question: '¿Son empresa de fletes Santiago?',
-      answer: 'Sí. Somos empresa de fletes santiago con años de experiencia. Empresa de flete santiago y servicio de fletes en Santiago para particulares y empresas. Fletes en Santiago de Chile con calculadora online, fletes Santiago centro 24 horas y fletes express Santiago. Contacto de fletes santiago: WhatsApp +56 9 7979 6841.'
+      answer: 'Sí. Somos empresa de fletes santiago con años de experiencia. Empresa de flete santiago y servicio de fletes en Santiago para particulares y empresas. Fletes en Santiago de Chile con calculadora online, fletes Santiago centro 24 horas y fletes express Santiago. Contacto de fletes santiago: WhatsApp +56 9 8342 0052.'
     },
     {
       question: '¿Cuánto sale un flete dentro de Santiago?',
@@ -176,7 +209,7 @@ export default {
     },
     {
       question: '¿Tienen aplicación de fletes Santiago o fletes Santiago app?',
-      answer: 'Por ahora no tenemos aplicacion de fletes santiago ni fletes santiago app: cotizamos por la web (calculadora de esta página) y por WhatsApp, que suele ser más rápido para presupuesto flete santiago y para flete a domicilio en santiago de chile. Si necesitas servicio de fletes santiago o contacto de fletes santiago, escríbenos al +56 9 7979 6841.'
+      answer: 'Por ahora no tenemos aplicacion de fletes santiago ni fletes santiago app: cotizamos por la web (calculadora de esta página) y por WhatsApp, que suele ser más rápido para presupuesto flete santiago y para flete a domicilio en santiago de chile. Si necesitas servicio de fletes santiago o contacto de fletes santiago, escríbenos al +56 9 8342 0052.'
     },
     {
       question: '¿Hacen flete a domicilio en Santiago y fletes en camioneta?',

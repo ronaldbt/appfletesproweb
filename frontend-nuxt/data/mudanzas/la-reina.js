@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas La Reina | Mudanzas en La Reina',
-    description: 'Mudanzas en La Reina. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Cobertura oriente RM. WhatsApp +56 9 7979 6841.',
+    description: 'Mudanzas en La Reina. Cotiza online. Presupuesto gratis. Salvoconducto, ayudantes. Cobertura oriente RM. WhatsApp +56 9 8342 0052.',
     keywords: 'mudanzas La Reina, mudanzas en La Reina, traslado mudanza La Reina, fletes La Reina, cambio de domicilio oriente'
   },
   hero: {
@@ -50,7 +50,7 @@ export default {
     'Asesoría sobre salvoconducto.',
     'Presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para mudanzas en La Reina. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en La Reina. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     { question: '¿Cuánto cuesta una mudanza en La Reina?', answer: 'Depende de la distancia y el volumen. Usa la calculadora para estimar. Mudanzas dentro de La Reina o a Ñuñoa suelen partir desde unos $38.000.' },
     { question: '¿Necesito salvoconducto?', answer: 'Sí. Es obligatorio tramitarlo en notaría 2 a 5 días antes del traslado.' },

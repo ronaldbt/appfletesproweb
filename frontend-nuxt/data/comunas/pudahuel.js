@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Pudahuel | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en Pudahuel. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Pudahuel. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes pudahuel, fletes economicos pudahuel, fletes pudahuel sur, flete camioneta pudahuel, flete escombros pudahuel, flete san bernado pudahuel, fletes baratos en pudahuel, fletes baratos pudahuel, fletes cerca de pudahuel norte, fletes comuna de independencia a pudahuel, fletes pudahuel 24 7, fletes pudahuel norte, fletes serca de pudahuel norte, fletes victor pudahuel, fletes y mudanzas pudahuel, mudanza y fletes comuna pudahuel"
   },
   "hero": {
@@ -22,6 +22,6 @@ export default {
     "Años de experiencia en fletes y mudanzas.",
     "Cotiza por WhatsApp o con la calculadora de esta página."
   ],
-  "cierre": "Contáctanos para fletes y mudanzas en Pudahuel. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes y mudanzas en Pudahuel. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Pudahuel?"
 }

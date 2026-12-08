@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Talagante | Fletes Santiago Talagante, Flete Talagante Vitacura | FletesPro",
-    "description": "Fletes Talagante. Fletes Santiago Talagante. Flete Talagante Vitacura. Valor flete Santiago a Talagante. Fletes y mudanzas Talagante. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes Talagante. Fletes Santiago Talagante. Flete Talagante Vitacura. Valor flete Santiago a Talagante. Fletes y mudanzas Talagante. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes talagante, flete a talagante, flete camion talagante, flete talagante vitacura, fletes santiago talagante, valor de flete santiago a talagante, fletes y mudanzas en talagante"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en Talagante",
     "intro": "El valor del flete en Talagante depende del volumen y la distancia. Talagante queda al surponiente de Santiago; aplicamos tarifa por kilómetro. Para valor de flete Santiago a Talagante, flete Talagante Vitacura o flete hasta Talagante indica origen y destino en la calculadora. Flete camión Talagante para mudanzas; camioneta para cargas livianas.",
-    "p1": "¿Cuánto cuesta un flete a Talagante? Fletes Talagante con carga y descarga incluida. Fletes Santiago Talagante, fletes a Talagante desde Buin, Melipilla o Santiago. Fletes y mudanzas en Talagante; para flete Pichilemu Talagante o rutas largas cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis.",
+    "p1": "¿Cuánto cuesta un flete a Talagante? Fletes Talagante con carga y descarga incluida. Fletes Santiago Talagante, fletes a Talagante desde Buin, Melipilla o Santiago. Fletes y mudanzas en Talagante; para flete Pichilemu Talagante o rutas largas cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis.",
     "h3Valores": "Tarifas para fletes en Talagante",
     "p2": "Fletes Talagante con camioneta o flete camión Talagante según la carga. Valor de flete Santiago a Talagante transparente; la calculadora te da el precio al instante."
   },
@@ -50,10 +50,10 @@ export default {
     "Valor de flete Santiago a Talagante transparente.",
     "Cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en Talagante. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en Talagante. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Talagante?",
   "faqs": [
-    { "question": "¿Cuál es el valor de flete Santiago a Talagante?", "answer": "Depende del volumen y la dirección exacta. Indica origen y destino en la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841. El presupuesto es gratis. Fletes Talagante con tarifa clara." },
+    { "question": "¿Cuál es el valor de flete Santiago a Talagante?", "answer": "Depende del volumen y la dirección exacta. Indica origen y destino en la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052. El presupuesto es gratis. Fletes Talagante con tarifa clara." },
     { "question": "¿Hacen flete Talagante Vitacura?", "answer": "Sí. Realizamos flete Talagante Vitacura, flete hasta Talagante desde Santiago y fletes Santiago Talagante. Fletes a Talagante con carga y descarga incluida. Cotiza con la calculadora para ver el precio." },
     { "question": "¿Ofrecen flete camión Talagante?", "answer": "Sí. Para mudanzas o cargas grandes ofrecemos flete camión Talagante. Fletes y mudanzas en Talagante con equipo de carga y descarga. Cotiza con la calculadora o por WhatsApp." }
   ]

@@ -43,7 +43,7 @@
           class="min-h-[92px] sm:min-h-[112px] min-w-0 overflow-hidden border-b border-r border-slate-100 p-1 text-left align-top hover:bg-slate-50/80"
           :class="celda.inMonth ? 'bg-white' : 'bg-slate-50/60'"
           @click="elegirDia(celda.key)"
-          @dblclick.stop="pedirFlete(celda.key, '')"
+          @dblclick.stop="dobleClickCelda(celda, $event)"
           @keydown.enter="elegirDia(celda.key)"
         >
           <div class="flex items-center gap-1 min-w-0">
@@ -64,21 +64,21 @@
               :key="ev.id"
               class="flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] font-semibold leading-tight"
               :class="claseEvento(ev)"
-              @click.stop="detalle = ev"
-              @dblclick.stop
+              @click.stop="verAbajo(ev)"
+              @dblclick.stop="abrirModal(ev)"
             >
               <span class="min-w-0 flex-1 truncate">
                 <span v-if="ev.hora" class="font-bold">{{ ev.hora }}</span>
                 {{ ev.titulo }}
               </span>
-              <button type="button" class="shrink-0 rounded p-0.5 text-slate-700 hover:bg-white/80" aria-label="Editar flete" title="Editar" @click.stop="emit('editar', ev)" @dblclick.stop>
+              <button v-if="editable" type="button" class="shrink-0 rounded p-0.5 text-slate-700 hover:bg-white/80" aria-label="Editar flete" title="Editar" @click.stop="emit('editar', ev)" @dblclick.stop>
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
               </button>
-              <button type="button" class="shrink-0 rounded p-0.5 text-red-700 hover:bg-white/80" aria-label="Eliminar flete" title="Eliminar" @click.stop="pedirEliminar(ev)" @dblclick.stop>
+              <button v-if="editable" type="button" class="shrink-0 rounded p-0.5 text-red-700 hover:bg-white/80" aria-label="Eliminar flete" title="Eliminar" @click.stop="pedirEliminar(ev)" @dblclick.stop>
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
-            <p v-if="celda.events.length > 3" class="px-1 text-[11px] font-bold text-slate-500">+{{ celda.events.length - 3 }} más</p>
+            <button v-if="celda.events.length > 3" type="button" class="px-1 text-[11px] font-bold text-slate-500" @click.stop @dblclick.stop="abrirListaDia(celda, $event)">+{{ celda.events.length - 3 }} más</button>
           </div>
         </div>
       </div>
@@ -118,18 +118,18 @@
           class="inline-flex items-center rounded text-xs font-semibold"
           :class="claseEvento(ev)"
         >
-          <button type="button" class="px-2 py-1" @click="detalle = ev">{{ ev.titulo }}</button>
-          <button type="button" class="px-1 py-1 text-slate-700 hover:bg-white/80" aria-label="Editar flete" title="Editar" @click.stop="emit('editar', ev)">
+          <button type="button" class="px-2 py-1" @click="verAbajo(ev)" @dblclick.stop="abrirModal(ev)">{{ ev.titulo }}</button>
+          <button v-if="editable" type="button" class="px-1 py-1 text-slate-700 hover:bg-white/80" aria-label="Editar flete" title="Editar" @click.stop="emit('editar', ev)">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
           </button>
-          <button type="button" class="px-1 py-1 text-red-700 hover:bg-white/80" aria-label="Eliminar flete" title="Eliminar" @click.stop="pedirEliminar(ev)">
+          <button v-if="editable" type="button" class="px-1 py-1 text-red-700 hover:bg-white/80" aria-label="Eliminar flete" title="Eliminar" @click.stop="pedirEliminar(ev)">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
       </div>
     </div>
 
-    <p v-if="vista === 'horas'" class="px-4 pt-2 text-xs text-slate-400">Doble clic en una hora para anotar un flete.</p>
+    <p v-if="vista === 'horas' && editable" class="px-4 pt-2 text-xs text-slate-400">Doble clic en una hora para anotar un flete.</p>
     <div v-if="vista === 'horas'" class="max-h-[640px] overflow-y-auto">
       <div class="relative" :style="{ height: altoGrilla + 'px' }">
         <div
@@ -147,13 +147,13 @@
             class="absolute flex overflow-hidden rounded-md text-left text-[11px] font-semibold leading-tight shadow-sm"
             :class="claseEvento(ev)"
             :style="estiloEvento(ev)"
-            @dblclick.stop
+            @dblclick.stop="abrirModal(ev)"
           >
-            <button type="button" class="min-w-0 flex-1 overflow-hidden px-1.5 py-1 text-left" @click="detalle = ev" @dblclick.stop>
+            <button type="button" class="min-w-0 flex-1 overflow-hidden px-1.5 py-1 text-left" @click="verAbajo(ev)" @dblclick.stop="abrirModal(ev)">
               <span class="block font-black">{{ ev.hora }} {{ ev.titulo }}</span>
               <span class="block truncate opacity-80">{{ ev.origen }} → {{ ev.destino }}</span>
             </button>
-            <div class="flex shrink-0 flex-col gap-1 p-1">
+            <div v-if="editable" class="flex shrink-0 flex-col gap-1 p-1">
               <button type="button" class="flex h-6 w-6 items-center justify-center rounded bg-white/90 text-slate-700 shadow-sm hover:bg-white" aria-label="Editar flete" title="Editar" @click.stop="emit('editar', ev)" @dblclick.stop>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
               </button>
@@ -169,7 +169,7 @@
 
     <div v-if="detalle" class="border-t border-slate-200 bg-slate-50 px-4 py-3">
       <div class="flex flex-wrap items-start justify-between gap-2">
-        <div>
+        <div class="min-w-0">
           <p class="text-sm font-black text-slate-900">{{ detalle.titulo }}</p>
           <p class="text-sm text-slate-600">{{ detalle.origen || '—' }} → {{ detalle.destino || '—' }}</p>
           <p class="text-xs text-slate-500 mt-1">
@@ -181,31 +181,95 @@
           <p v-if="detalle.comentario" class="text-xs text-slate-600 mt-1">Comentario: {{ detalle.comentario }}</p>
           <p v-if="showPrice && detalle.precio != null" class="text-sm font-bold text-slate-900 mt-1">${{ Number(detalle.precio).toLocaleString('es-CL') }}</p>
         </div>
-        <div class="flex items-center gap-3">
-          <button type="button" class="text-xs font-bold text-teal-700 hover:underline" @click="emit('editar', detalle)">Editar</button>
-          <button type="button" class="text-xs font-bold text-red-600 hover:underline" @click="pedirEliminar(detalle)">Eliminar</button>
-          <button type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800" @click="detalle = null">Cerrar</button>
-        </div>
+        <button type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800" @click="detalle = null">Cerrar</button>
       </div>
     </div>
+
+    <Teleport to="body">
+      <div
+        v-if="listaDia"
+        class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/50 p-4"
+        @click.self="cerrarModal"
+      >
+        <div role="dialog" aria-modal="true" class="flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div class="flex items-start gap-3 border-b border-slate-200 px-4 py-3">
+            <h3 class="min-w-0 flex-1 text-lg font-black text-slate-900">{{ formatFechaLarga(listaDia.key) }}</h3>
+            <button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700" aria-label="Cerrar" @click="cerrarModal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <div class="min-h-0 flex-1 space-y-2 overflow-y-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <button
+              v-for="ev in listaDia.events"
+              :key="ev.id"
+              type="button"
+              class="flex w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-3 text-left"
+              @click="abrirModal(ev)"
+            >
+              <span class="shrink-0 text-sm font-black text-slate-700">{{ ev.hora || '—' }}</span>
+              <span class="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{{ ev.titulo }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        v-if="modal"
+        class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/50 p-4"
+        @click.self="cerrarModal"
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titulo-flete"
+          class="flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        >
+          <div class="flex items-start gap-3 border-b border-slate-200 px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-teal-700">{{ textoEstado(modal.estado) }}</p>
+              <h3 id="titulo-flete" class="text-lg font-black leading-tight text-slate-900 break-words">{{ modal.titulo }}</h3>
+            </div>
+            <button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700" aria-label="Cerrar" @click="cerrarModal">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <dl class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div v-for="fila in filasDetalle" :key="fila.label" class="grid grid-cols-1 gap-0.5 sm:grid-cols-[9rem_1fr] sm:gap-3">
+              <dt class="text-[11px] font-bold uppercase tracking-wide text-slate-400">{{ fila.label }}</dt>
+              <dd class="text-sm font-semibold text-slate-900 break-words">
+                <a v-if="fila.href" :href="fila.href" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">{{ fila.value }}</a>
+                <span v-else>{{ fila.value }}</span>
+              </dd>
+            </div>
+          </dl>
+          <div v-if="editable" class="border-t border-slate-200 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <button type="button" class="w-full rounded-xl bg-teal-600 py-3.5 text-sm font-black uppercase tracking-widest text-white hover:bg-teal-700" @click="editarDesdeModal">
+              Editar
+            </button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </section>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const emit = defineEmits(['crear', 'editar', 'eliminar'])
 
 const props = defineProps({
   events: { type: Array, default: () => [] },
   conductores: { type: Array, default: () => [] },
-  showPrice: { type: Boolean, default: false }
+  showPrice: { type: Boolean, default: false },
+  editable: { type: Boolean, default: true }
 })
 
 const tabActiva = ref('todos')
 const vista = ref('horas')
 const dia = ref(inicioDia(new Date()))
 const detalle = ref(null)
+const modal = ref(null)
+const listaDia = ref(null)
 const diasSemana = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 const altoHora = 64
 const padHora = 18
@@ -349,6 +413,7 @@ function topHora (h) {
 }
 
 function dobleClickHora (e) {
+  if (!props.editable) return
   const zona = e.currentTarget.getBoundingClientRect()
   const y = e.clientY - zona.top
   const fraccion = Math.min(1, Math.max(0, y / zona.height))
@@ -359,13 +424,108 @@ function dobleClickHora (e) {
   pedirFlete(diaKey.value, `${hh}:${mm}`)
 }
 
-function pedirEliminar (ev) {
+function verAbajo (ev) {
   if (!ev) return
+  detalle.value = ev
+}
+
+function abrirModal (ev) {
+  if (!ev) return
+  listaDia.value = null
+  modal.value = ev
+}
+
+function abrirListaDia (celda) {
+  if (!celda?.events?.length) return
+  if (celda.events.length === 1) {
+    abrirModal(celda.events[0])
+    return
+  }
+  modal.value = null
+  listaDia.value = { key: celda.key, events: celda.events }
+}
+
+function dobleClickCelda (celda) {
+  if (celda.events?.length) {
+    abrirListaDia(celda)
+    return
+  }
+  pedirFlete(celda.key, '')
+}
+
+function cerrarModal () {
+  modal.value = null
+  listaDia.value = null
+}
+
+function editarDesdeModal () {
+  const ev = modal.value
+  cerrarModal()
+  if (ev) emit('editar', ev)
+}
+
+function onEscape (e) {
+  if (e.key === 'Escape' && (modal.value || listaDia.value)) cerrarModal()
+}
+
+watch([modal, listaDia], ([modalAbierto, listaAbierta]) => {
+  if (!process.client) return
+  document.body.style.overflow = (modalAbierto || listaAbierta) ? 'hidden' : ''
+})
+
+onMounted(() => {
+  if (process.client) window.addEventListener('keydown', onEscape)
+})
+
+onUnmounted(() => {
+  if (process.client) {
+    window.removeEventListener('keydown', onEscape)
+    document.body.style.overflow = ''
+  }
+})
+
+const filasDetalle = computed(() => {
+  const ev = modal.value
+  if (!ev) return []
+  const filas = [
+    { label: 'Fecha', value: formatFechaLarga(ev.fecha) },
+    { label: 'Hora', value: ev.hora || 'Sin hora' },
+    { label: 'Origen', value: ev.origen || '—' },
+    { label: 'Destino', value: ev.destino || '—' },
+    { label: 'Carga', value: ev.carga || '—' },
+    { label: 'Teléfono', value: ev.telefono || '—', href: enlaceWhatsapp(ev.telefono) },
+    { label: 'Estado', value: textoEstado(ev.estado) },
+    { label: 'Conductor', value: ev.conductorNombre || 'Sin asignar' },
+    { label: 'Ayudante', value: ev.ayudante == null ? '—' : (ev.ayudante ? 'Sí' : 'No') },
+    { label: 'Comentario', value: ev.comentario || '—' }
+  ]
+  if (props.showPrice) {
+    const precio = ev.precio != null && ev.precio !== '' ? `$${Number(ev.precio).toLocaleString('es-CL')}` : '—'
+    filas.splice(6, 0, { label: 'Precio', value: precio })
+    if (ev.ivaIncluido != null) filas.splice(7, 0, { label: 'IVA', value: ev.ivaIncluido ? 'Incluido' : 'No incluido' })
+  }
+  return filas
+})
+
+function enlaceWhatsapp (telefono) {
+  const digitos = String(telefono || '').replace(/\D/g, '')
+  return digitos ? `https://wa.me/${digitos}` : ''
+}
+
+function formatFechaLarga (iso) {
+  if (!iso) return '—'
+  return parseKey(iso).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+function pedirEliminar (ev) {
+  if (!props.editable || !ev) return
   if (detalle.value?.id === ev.id) detalle.value = null
+  if (modal.value?.id === ev.id) modal.value = null
   emit('eliminar', ev)
 }
 
 function pedirFlete (fecha, hora) {
+  if (!props.editable) return
   if (fecha < fechaHoyChile()) return
   const tab = tabActiva.value
   const conductorId = tab !== 'todos' && tab !== 'sin' ? tab : ''
@@ -416,8 +576,6 @@ function cambiarMes (delta) {
 
 function elegirDia (key) {
   dia.value = parseKey(key)
-  const lista = porDia.value[key] || []
-  detalle.value = lista[0] || null
 }
 
 function moverDia (delta) {

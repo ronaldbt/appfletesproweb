@@ -57,7 +57,7 @@
             Ir a la calculadora
           </a>
           <a
-            href="https://wa.me/56979796841"
+            href="https://wa.me/56983420052"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 border-2 border-white/80 text-white px-6 py-3 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors"
@@ -151,6 +151,7 @@
 const mudanzasComunas = [
   { to: '/mudanzas-santiago', label: 'Mudanzas Santiago' },
   { to: '/mudanzas-las-condes', label: 'Mudanzas Las Condes' },
+  { to: '/mudanzas-vitacura', label: 'Mudanzas Vitacura' },
   { to: '/mudanzas-providencia', label: 'Mudanzas Providencia' },
   { to: '/mudanzas-nunoa', label: 'Mudanzas Ñuñoa' },
   { to: '/mudanzas-lo-barnechea', label: 'Mudanzas Lo Barnechea' },
@@ -172,7 +173,8 @@ const bodegajeLinks = [
 ]
 
 const especialidades = [
-  { to: '/fletes-piano', label: 'Mudanzas de piano' },
+  { to: '/fletes-piano', label: 'Traslado de pianos' },
+  { to: '/flete-santiago-vina-del-mar', label: 'Flete Santiago – Viña del Mar' },
   { to: '/fletes-obras-de-arte', label: 'Transporte de obras de arte' },
   { to: '/fletes-antiguedades', label: 'Mudanzas de antigüedades' },
   { to: '/embalajes', label: 'Embalaje de frágiles' }

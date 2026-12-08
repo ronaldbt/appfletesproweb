@@ -62,11 +62,11 @@ export default {
     'Fletes Ciudad Satélite Maipú, fletes Villa Los Héroes Maipú y flete Los Profesores Maipú con el mismo estándar.',
     'Valor de flete desde Maipú hasta La Florida y otras rutas con la calculadora; fletes Sodimac Maipú y fletes en comuna de Maipú con respuesta rápida por WhatsApp.'
   ],
-  cierre: 'Contáctanos para fletes en Maipú, fletes y mudanzas Maipú o valor de flete desde Maipú hasta La Florida. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Maipú, fletes y mudanzas Maipú o valor de flete desde Maipú hasta La Florida. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuál es el valor de flete desde Maipú hasta La Florida?',
-      answer: 'El valor de flete desde Maipú hasta La Florida depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Maipú) y destino (La Florida), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El valor de flete desde Maipú hasta La Florida depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Maipú) y destino (La Florida), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete desde Maipú a Quilicura?',

@@ -9,9 +9,17 @@
         </h1>
         <div class="flex items-center space-x-4">
           <div class="text-sm text-gray-500">
-            <span class="font-semibold text-green-700">{{ stats.totalClientes }}</span> clientes • 
-            <span class="font-semibold text-green-700">{{ stats.totalConductores }}</span> conductores
+            <span class="font-semibold text-green-700">{{ stats.totalClientes }}</span> clientes •
+            <span class="font-semibold text-green-700">{{ stats.totalConductores }}</span> conductores •
+            <span class="font-semibold text-green-700">{{ stats.totalAdmins }}</span> admins
           </div>
+          <button
+            type="button"
+            class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            @click="openCreateModal"
+          >
+            Agregar usuario
+          </button>
         </div>
       </div>
 
@@ -37,6 +45,7 @@
               <option value="todos">Todos</option>
               <option value="clientes">Clientes</option>
               <option value="conductores">Conductores</option>
+              <option value="admins">Administradores</option>
             </select>
           </div>
           <div>
@@ -164,6 +173,15 @@
                     >
                       ✏️ Editar
                     </button>
+                    <button
+                      type="button"
+                      class="text-red-600 hover:text-red-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      :disabled="deletingId === usuario.id || isCurrentUser(usuario)"
+                      :title="isCurrentUser(usuario) ? 'No puedes eliminar tu propia sesión' : 'Eliminar usuario'"
+                      @click="eliminarUsuario(usuario)"
+                    >
+                      🗑️ Eliminar
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -208,6 +226,71 @@
             Siguiente →
           </button>
         </div>
+      </div>
+    </div>
+
+    <div v-if="showCreateModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-xl p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-semibold text-green-700">Agregar usuario</h3>
+          <button type="button" class="text-gray-500 hover:text-gray-700" @click="closeCreateModal">Cerrar</button>
+        </div>
+        <form class="space-y-4" @submit.prevent="createUser">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+              <input v-model="createForm.nombre" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+              <select v-model="createForm.tipo" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="admin">Administrador</option>
+                <option value="cliente">Cliente</option>
+                <option value="conductor">Conductor</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <input v-model="createForm.email" type="email" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+              <input v-model="createForm.telefono" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+              <input v-model="createForm.password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+          </div>
+          <p class="text-sm text-gray-500">Un administrador entra con email y contraseña. El cliente puede usar email o teléfono. El conductor necesita teléfono.</p>
+          <div v-if="createForm.tipo === 'conductor'" class="border-t pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">RUT</label>
+              <input v-model="createForm.rut" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Patente</label>
+              <input v-model="createForm.vehiculo_placa" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de vehículo</label>
+              <input v-model="createForm.vehiculo_tipo" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Zona</label>
+              <input v-model="createForm.zona" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+          </div>
+          <div v-if="createMessage" class="p-3 rounded-lg" :class="createOk ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-red-50 text-red-800 border border-red-200'">
+            {{ createMessage }}
+          </div>
+          <div class="flex space-x-3">
+            <button type="submit" :disabled="createLoading" class="bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 px-6 py-2 rounded-lg font-medium">
+              {{ createLoading ? 'Guardando...' : 'Crear usuario' }}
+            </button>
+            <button type="button" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-lg font-medium" @click="closeCreateModal">Cancelar</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -371,7 +454,7 @@ import { API_BASE_URL } from '../../config/api.js'
 // Estado
 const usuarios = ref([])
 const loading = ref(false)
-const stats = ref({ totalClientes: 0, totalConductores: 0, conductoresActivos: 0 })
+const stats = ref({ totalClientes: 0, totalConductores: 0, conductoresActivos: 0, totalAdmins: 0 })
 const pagination = ref({
   currentPage: 1,
   totalPages: 1,
@@ -393,6 +476,72 @@ const showEditModal = ref(false)
 const editingUser = ref(null)
 const editLoading = ref(false)
 const editMessage = ref('')
+const deletingId = ref(null)
+const showCreateModal = ref(false)
+const createLoading = ref(false)
+const createMessage = ref('')
+const createOk = ref(false)
+const createForm = ref({
+  nombre: '',
+  email: '',
+  telefono: '',
+  password: '',
+  tipo: 'admin',
+  rut: '',
+  vehiculo_placa: '',
+  vehiculo_tipo: '',
+  zona: ''
+})
+
+const formVacio = () => ({
+  nombre: '',
+  email: '',
+  telefono: '',
+  password: '',
+  tipo: 'admin',
+  rut: '',
+  vehiculo_placa: '',
+  vehiculo_tipo: '',
+  zona: ''
+})
+
+const openCreateModal = () => {
+  createForm.value = formVacio()
+  createMessage.value = ''
+  createOk.value = false
+  showCreateModal.value = true
+}
+
+const closeCreateModal = () => {
+  showCreateModal.value = false
+  createMessage.value = ''
+}
+
+const createUser = async () => {
+  try {
+    createLoading.value = true
+    createMessage.value = ''
+    createOk.value = false
+    const response = await fetch(`${API_BASE_URL}/api/admin/usuarios`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(createForm.value)
+    })
+    const data = await response.json()
+    if (!response.ok) throw new Error(data.error || 'No se pudo crear el usuario')
+    createOk.value = true
+    createMessage.value = 'Usuario creado. Ya puede iniciar sesión.'
+    await loadUsuarios()
+    await loadStats()
+    setTimeout(() => closeCreateModal(), 900)
+  } catch (error) {
+    createOk.value = false
+    createMessage.value = error.message
+  } finally {
+    createLoading.value = false
+  }
+}
+
 const editForm = ref({
   nombre: '',
   email: '',
@@ -554,6 +703,42 @@ const saveUser = async () => {
     editMessage.value = `❌ Error: ${error.message}`
   } finally {
     editLoading.value = false
+  }
+}
+
+const isCurrentUser = (usuario) => {
+  try {
+    const raw = localStorage.getItem('usuario')
+    if (!raw) return false
+    const yo = JSON.parse(raw)
+    return String(yo?.id) === String(usuario?.id)
+  } catch (_) {
+    return false
+  }
+}
+
+const eliminarUsuario = async (usuario) => {
+  if (!usuario?.id) return
+  if (isCurrentUser(usuario)) {
+    alert('No puedes eliminar tu propia cuenta mientras estás conectado.')
+    return
+  }
+  const etiqueta = usuario.nombre || usuario.email || usuario.telefono || usuario.id
+  if (!confirm(`¿Eliminar al usuario "${etiqueta}"? Esta acción no se puede deshacer.`)) return
+
+  try {
+    deletingId.value = usuario.id
+    const response = await fetch(`${API_BASE_URL}/api/admin/usuarios/${usuario.id}`, {
+      method: 'DELETE'
+    })
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) throw new Error(data.error || 'Error al eliminar usuario')
+    await Promise.all([loadUsuarios(), loadStats()])
+  } catch (error) {
+    console.error('❌ Error al eliminar usuario:', error)
+    alert(error.message || 'Error al eliminar usuario')
+  } finally {
+    deletingId.value = null
   }
 }
 

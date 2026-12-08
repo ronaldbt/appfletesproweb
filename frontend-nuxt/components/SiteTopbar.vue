@@ -53,20 +53,22 @@
           >
             {{ $t('topbar.santiago') }}
           </NuxtLink>
-          <span class="text-slate-600" aria-hidden="true">|</span>
-          <div class="inline-flex items-center gap-1 font-black tracking-widest">
-            <button
-              v-for="(lang, index) in locales"
-              :key="`${copy}-${lang.code}`"
-              type="button"
-              class="hover:text-white"
-              :class="locale === lang.code ? 'text-white' : 'text-slate-400'"
-              :tabindex="copy === 2 ? -1 : undefined"
-              @click="switchLanguage(lang.code)"
-            >
-              <span v-if="index > 0" class="text-slate-600 font-normal mr-1">|</span>{{ languageMap[lang.code] || lang.code.toUpperCase() }}
-            </button>
-          </div>
+          <template v-if="showLanguageSwitcher">
+            <span class="text-slate-600" aria-hidden="true">|</span>
+            <div class="inline-flex items-center gap-1 font-black tracking-widest">
+              <button
+                v-for="(lang, index) in locales"
+                :key="`${copy}-${lang.code}`"
+                type="button"
+                class="hover:text-white"
+                :class="locale === lang.code ? 'text-white' : 'text-slate-400'"
+                :tabindex="copy === 2 ? -1 : undefined"
+                @click="switchLanguage(lang.code)"
+              >
+                <span v-if="index > 0" class="text-slate-600 font-normal mr-1">|</span>{{ languageMap[lang.code] || lang.code.toUpperCase() }}
+              </button>
+            </div>
+          </template>
         </div>
       </div>
     </div>
@@ -113,19 +115,21 @@
       >
         {{ $t('topbar.santiago') }}
       </NuxtLink>
-      <span class="text-slate-600" aria-hidden="true">|</span>
-      <div class="inline-flex items-center gap-1 font-black tracking-widest">
-        <button
-          v-for="(lang, index) in locales"
-          :key="`d-${lang.code}`"
-          type="button"
-          class="hover:text-white"
-          :class="locale === lang.code ? 'text-white' : 'text-slate-400'"
-          @click="switchLanguage(lang.code)"
-        >
-          <span v-if="index > 0" class="text-slate-600 font-normal mr-1">|</span>{{ languageMap[lang.code] || lang.code.toUpperCase() }}
-        </button>
-      </div>
+      <template v-if="showLanguageSwitcher">
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <div class="inline-flex items-center gap-1 font-black tracking-widest">
+          <button
+            v-for="(lang, index) in locales"
+            :key="`d-${lang.code}`"
+            type="button"
+            class="hover:text-white"
+            :class="locale === lang.code ? 'text-white' : 'text-slate-400'"
+            @click="switchLanguage(lang.code)"
+          >
+            <span v-if="index > 0" class="text-slate-600 font-normal mr-1">|</span>{{ languageMap[lang.code] || lang.code.toUpperCase() }}
+          </button>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -141,6 +145,11 @@ const phoneDisplay = FLETESPRO_CL_PHONE_DISPLAY
 const telHref = `tel:+${FLETESPRO_CL_WHATSAPP}`
 const waHref = computed(() => `https://wa.me/${FLETESPRO_CL_WHATSAPP}?text=${encodeURIComponent(t('topbar.waMessage'))}`)
 const cotizarTo = computed(() => `${localePath('/')}#hero-calculator`)
+/** Selector ES|EN solo en homes (/ y /en); el resto de /en/* redirige a ES. */
+const showLanguageSwitcher = computed(() => {
+  const p = route.path.replace(/\/$/, '') || '/'
+  return p === '/' || p === '/en'
+})
 
 const languageMap = { es: 'ES', en: 'EN' }
 
@@ -161,16 +170,7 @@ function track (name) {
 }
 
 function switchLanguage (langCode) {
-  const localeCodes = ['es', 'en']
-  const pathSegments = route.path.split('/').filter(Boolean)
-  const pathWithoutLocale = localeCodes.includes(pathSegments[0])
-    ? `/${pathSegments.slice(1).join('/')}`
-    : route.path
-  const targetPath = !pathWithoutLocale || pathWithoutLocale === '/' ? '/' : pathWithoutLocale
-  const newPath = langCode === 'es'
-    ? targetPath
-    : `/${langCode}${targetPath === '/' ? '' : targetPath}`
-  navigateTo(newPath)
+  navigateTo(langCode === 'en' ? '/en' : '/')
 }
 </script>
 

@@ -17,7 +17,7 @@
               {{ $t('pages.index.subtitle') }}
             </p>
             <p class="mt-3 md:mt-4 text-sm text-slate-600 max-w-4xl mx-auto leading-relaxed">
-              Desde pequeños fletes y mudanzas hasta envíos para ecommerce. Servicio en la RM y a regiones. ¿Estás planeando fletes o mudanzas? Para la capital tenemos una <NuxtLink to="/fletes-santiago" class="text-teal-600 font-semibold hover:underline">página dedicada</NuxtLink>. WhatsApp +56 9 7979 6841.
+              Desde pequeños fletes y mudanzas hasta envíos para ecommerce. Servicio en la RM y a regiones. ¿Estás planeando fletes o mudanzas? Para la capital tenemos una <NuxtLink to="/fletes-santiago" class="text-teal-600 font-semibold hover:underline">página dedicada</NuxtLink>. WhatsApp +56 9 8342 0052.
             </p>
           </div>
 
@@ -31,11 +31,11 @@
               </li>
               <li class="flex gap-2 items-start">
                 <span class="flex-shrink-0 w-5 h-5 bg-teal-100 text-teal-700 rounded-full flex items-center justify-center font-bold text-xs">2</span>
-                <span>WhatsApp <a href="https://wa.me/56979796841" target="_blank" rel="noopener" class="text-teal-600 font-semibold hover:underline">+56 9 7979 6841</a>.</span>
+                <span>WhatsApp <a href="https://wa.me/56983420052" target="_blank" rel="noopener" class="text-teal-600 font-semibold hover:underline">+56 9 8342 0052</a>.</span>
               </li>
               <li class="flex gap-2 items-start">
                 <span class="flex-shrink-0 w-5 h-5 bg-teal-100 text-teal-700 rounded-full flex items-center justify-center font-bold text-xs">3</span>
-                <span><strong class="text-slate-800">Flete de Santiago a regiones</strong>: <NuxtLink to="/blog/cuanto-se-cobra-por-un-flete-en-chile" class="text-teal-600 font-semibold hover:underline">clic aquí</NuxtLink>.</span>
+                <span><strong class="text-slate-800">Flete de Santiago a regiones</strong>: <NuxtLink to="/fletes-a-regiones" class="text-teal-600 font-semibold hover:underline">rutas y precios</NuxtLink> · <NuxtLink to="/flete-santiago-vina-del-mar" class="text-teal-600 font-semibold hover:underline">Viña del Mar</NuxtLink>.</span>
               </li>
             </ol>
           </section>
@@ -207,7 +207,7 @@
         <div class="container mx-auto px-4 max-w-4xl">
           <h2 class="text-3xl font-black text-slate-900 mb-6">Fletes en la RM y a regiones</h2>
           <p class="text-slate-600 leading-relaxed mb-4">
-            Realizamos fletes en la Región Metropolitana y fletes a regiones (Valparaíso, La Serena, Concepción, Temuco, Puerto Montt y más). Servicio disponible las 24 horas cuando lo necesites. Cubrimos Santiago Centro, Providencia, Las Condes, Maipú y todas las comunas de la RM.
+            Realizamos fletes en la Región Metropolitana y <NuxtLink to="/fletes-a-regiones" class="text-teal-600 font-semibold hover:underline">fletes a regiones</NuxtLink> con salidas fijas a <NuxtLink to="/flete-santiago-vina-del-mar" class="text-teal-600 font-semibold hover:underline">Viña del Mar</NuxtLink>, Rancagua, Curicó y Talca, además de cotizaciones a Valparaíso, La Serena, Concepción, Temuco, Puerto Montt y más. Servicio disponible las 24 horas cuando lo necesites. Cubrimos Santiago Centro, Providencia, Las Condes, Maipú y todas las comunas de la RM.
           </p>
           <p class="text-slate-600 leading-relaxed mb-6">
             Para precios, calculadora y toda la información detallada de <strong>fletes en Santiago</strong>, tarifas actualizadas y preguntas frecuentes, visita nuestra página dedicada.
@@ -296,8 +296,8 @@
           <p class="text-white/90 text-sm mb-6">
             <NuxtLink to="/fletes-santiago" class="underline hover:no-underline font-semibold">Ver página Fletes Santiago →</NuxtLink>
           </p>
-          <a href="https://wa.me/56979796841" target="_blank" rel="noopener" class="inline-block bg-white text-teal-700 px-10 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all">
-            WhatsApp +56 9 7979 6841
+          <a href="https://wa.me/56983420052" target="_blank" rel="noopener" class="inline-block bg-white text-teal-700 px-10 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all">
+            WhatsApp +56 9 8342 0052
           </a>
         </div>
       </section>
@@ -820,7 +820,7 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`
 
 // Locale mappings para OG (solo español e inglés)
 const localeMap = {
-  'es': 'es_ES',
+  'es': 'es_CL',
   'en': 'en_US'
 }
 
@@ -832,8 +832,8 @@ const pageTitle = computed(() => {
 
 // Meta descriptions genéricas
 const pageDescription = computed(() => {
-  if (locale.value === 'es') return 'Fletes y mudanzas en la RM y a regiones. Cotización online y servicio 24/7. Para la capital hay página dedicada. WhatsApp +56979796841'
-  return 'Freight and moving in Chile. Online quote. Free estimate. WhatsApp +56 9 7979 6841'
+  if (locale.value === 'es') return 'Fletes y mudanzas en la RM y a regiones. Cotización online y servicio 24/7. Para la capital hay página dedicada. WhatsApp +56983420052'
+  return 'Freight and moving in Chile. Online quote. Free estimate. WhatsApp +56 9 8342 0052'
 })
 
 // OG Titles y Descriptions
@@ -843,7 +843,7 @@ const ogTitle = computed(() => {
 })
 
 const ogDescription = computed(() => {
-  if (locale.value === 'es') return 'Fletes y mudanzas en la RM y a regiones. Cotización online. Página dedicada para la capital. Servicio 24/7. WhatsApp +56979796841.'
+  if (locale.value === 'es') return 'Fletes y mudanzas en la RM y a regiones. Cotización online. Página dedicada para la capital. Servicio 24/7. WhatsApp +56983420052.'
   return 'Professional freight and moving in Chile. Online price calculator. Free quote.'
 })
 
@@ -1057,7 +1057,7 @@ useHead(computed(() => {
         { property: 'og:url', content: currentCanonicalUrl },
         { property: 'og:title', content: ogTitle.value },
         { property: 'og:description', content: ogDescription.value },
-        { property: 'og:locale', content: localeMap[currentLocale] || 'es_ES' },
+        { property: 'og:locale', content: localeMap[currentLocale] || 'es_CL' },
         { property: 'og:image', content: defaultImage },
         { property: 'og:site_name', content: siteName },
         // Twitter Card

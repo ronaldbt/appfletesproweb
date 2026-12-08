@@ -61,11 +61,11 @@ export default {
     'Fletes comuna Macul, fletes por Macul y fletes San Luis de Macul con respuesta rápida.',
     'Calculadora en página y presupuesto gratis para flete en Macul o yapo flete Macul.'
   ],
-  cierre: 'Contáctanos para fletes en Macul, flete barato Macul o fletes y mudanzas Macul. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Macul, flete barato Macul o fletes y mudanzas Macul. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuál es el flete de Quilicura a Macul precios?',
-      answer: 'El flete de Quilicura a Macul precios depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Quilicura) y destino (Macul), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El flete de Quilicura a Macul precios depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Quilicura) y destino (Macul), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen fletes Macul a Ñuñoa y fletes La Florida Macul?',

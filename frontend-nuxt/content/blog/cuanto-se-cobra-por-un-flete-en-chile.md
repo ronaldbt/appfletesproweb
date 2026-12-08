@@ -28,7 +28,9 @@ El precio no se recalcula desde cero al salir de Santiago. Los primeros 120 km s
 **Hasta 120 km:** $28.000 + distancia × $2.000  
 **Después de 120 km:** $268.000 + (km − 120) × $1.400
 
-Así el total sube con cada kilómetro y no baja al pasar de un corte. Un flete Santiago–Valparaíso (unos 120 km) parte cerca de $268.000 de traslado; Santiago–Concepción (unos 500 km) parte cerca de $800.000. El precio final suma el volumen de carga y los ayudantes.
+Así el total sube con cada kilómetro y no baja al pasar de un corte. Un flete Santiago–Valparaíso (unos 120 km) parte cerca de $268.000 de traslado exclusivo; Santiago–Concepción (unos 500 km) parte cerca de $800.000. El precio final suma el volumen de carga y los ayudantes.
+
+Para bultos o mudanzas pequeñas a Viña del Mar, Rancagua, Curicó o Talca también ofrecemos [flete compartido a regiones](/fletes-a-regiones) con salidas fijas y precio por m³ (por ejemplo el [flete Santiago – Viña del Mar](/flete-santiago-vina-del-mar)).
 
 ## Precio fletes dentro de la Región metropolitana
 

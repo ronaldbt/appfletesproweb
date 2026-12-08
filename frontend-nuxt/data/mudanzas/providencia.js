@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'Mudanzas en Providencia【Precios y Cotización】Baratas y profesionales',
-    description: 'Mudanzas en Providencia desde $40.000. Empresa de mudanzas baratas y profesionales: Barrio Italia, Pedro de Valdivia, Los Leones y toda la comuna. Precios claros, calculadora online, salvoconducto y ayudantes. Cotiza gratis por WhatsApp ☎ +56 9 7979 6841.',
+    description: 'Mudanzas en Providencia desde $40.000. Empresa de mudanzas baratas y profesionales: Barrio Italia, Pedro de Valdivia, Los Leones y toda la comuna. Precios claros, calculadora online, salvoconducto y ayudantes. Cotiza gratis por WhatsApp ☎ +56 9 8342 0052.',
     keywords: 'mudanzas Providencia, mudanzas en Providencia, mudanzas Providencia precios, mudanzas baratas Providencia, salvoconducto mudanza Providencia, fletes Providencia, mudanzas Barrio Italia, mudanzas Pedro de Valdivia, mudanzas zona oriente Santiago, transporte muebles Providencia'
   },
   hero: {
@@ -72,7 +72,7 @@ export default {
     'Asesoría sobre salvoconducto en notaría.',
     'Presupuesto gratis y precios transparentes.'
   ],
-  cierre: 'Contáctanos para mudanzas en Providencia. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para mudanzas en Providencia. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta una mudanza en Providencia?',

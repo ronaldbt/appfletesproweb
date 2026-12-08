@@ -57,11 +57,11 @@ export default {
     'Flete Lo Prado hoy: coordinación para salida el mismo día cuando sea posible.',
     'Calculadora en página para flete de Cerrillos a Lo Prado valor y otras rutas; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Lo Prado, flete de Lo Prado a Lampa o fletes camión 3/4 Lo Prado. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Lo Prado, flete de Lo Prado a Lampa o fletes camión 3/4 Lo Prado. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto sale el flete de Cerrillos a Lo Prado?',
-      answer: 'El flete de Cerrillos a Lo Prado valor depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Cerrillos) y destino (Lo Prado), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El flete de Cerrillos a Lo Prado valor depende del volumen y la dirección exacta. Usa la calculadora de esta página indicando origen (Cerrillos) y destino (Lo Prado), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen flete de Lo Prado a Lampa?',

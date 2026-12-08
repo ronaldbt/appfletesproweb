@@ -12,8 +12,7 @@
 
     <div v-if="ventanaFlete" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" @click.self="cerrarVentanaFlete">
       <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
-        <h3 class="text-lg font-black text-slate-900 mb-1">Nuevo flete</h3>
-        <p class="text-sm text-slate-500 mb-4">{{ nuevoFlete.fecha }}<span v-if="nuevoFlete.hora"> · {{ nuevoFlete.hora }}</span></p>
+        <h3 class="text-lg font-black text-slate-900 mb-4">{{ editingFleteId ? 'Editar flete' : 'Nuevo flete' }}</h3>
         <form @submit.prevent="guardarFleteAgenda" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label class="md:col-span-2">
             <span class="text-xs font-bold text-slate-500 uppercase">Nombre persona o empresa</span>
@@ -22,6 +21,10 @@
           <label v-if="esAdmin">
             <span class="text-xs font-bold text-slate-500 uppercase">Precio ($)</span>
             <input v-model="nuevoFlete.precio" type="text" class="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 focus:border-teal-500 focus:outline-none" />
+          </label>
+          <label>
+            <span class="text-xs font-bold text-slate-500 uppercase">Fecha</span>
+            <input v-model="nuevoFlete.fecha" type="date" required :min="fechaMinima" class="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 focus:border-teal-500 focus:outline-none" />
           </label>
           <label>
             <span class="text-xs font-bold text-slate-500 uppercase">Hora</span>
@@ -69,7 +72,7 @@
             <textarea v-model="nuevoFlete.comentario" rows="3" placeholder="Cualquier dato extra del flete" class="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 focus:border-teal-500 focus:outline-none"></textarea>
           </label>
           <div class="md:col-span-2 flex flex-wrap gap-2">
-            <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Guardar flete</button>
+            <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">{{ editingFleteId ? 'Guardar cambios' : 'Guardar flete' }}</button>
             <button type="button" @click="cerrarVentanaFlete" class="rounded-xl border-2 border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-600">Cancelar</button>
           </div>
         </form>
@@ -342,7 +345,7 @@ definePageMeta({ layout: 'admin' })
 import { ref, reactive, computed, onMounted } from 'vue'
 import { apiUrl } from '../../config/api.js'
 
-const WHATSAPP_NUMERO = '56979796841'
+const WHATSAPP_NUMERO = '56983420052'
 const UN_MES_MS = 30 * 24 * 60 * 60 * 1000
 
 const esAdmin = ref(false)
@@ -398,8 +401,18 @@ function mapReservaToAgendaFlete(r) {
 }
 
 function fechaClave(fecha) {
-  const m = String(fecha || '').match(/^(\d{4}-\d{2}-\d{2})/)
-  return m ? m[1] : ''
+  if (!fecha) return ''
+  const d = new Date(fecha)
+  if (Number.isNaN(d.getTime())) {
+    const m = String(fecha).match(/^(\d{4}-\d{2}-\d{2})/)
+    return m ? m[1] : ''
+  }
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Santiago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(d)
 }
 
 function esHoyODespues(fecha) {
@@ -673,11 +686,11 @@ async function guardarFleteAgenda() {
 
 function editarFleteAgenda(f) {
   editingFleteId.value = f.id
-  fechaOriginal.value = (f.fecha || '').slice(0, 10)
+  fechaOriginal.value = fechaClave(f.fecha)
   nuevoFlete.value = {
     nombre: f.nombre || '',
     precio: f.precio != null ? String(f.precio) : '',
-    fecha: (f.fecha || '').slice(0, 10) || '',
+    fecha: fechaClave(f.fecha),
     hora: f.hora || '',
     origen: f.origen || '',
     destino: f.destino || '',
@@ -764,14 +777,13 @@ const reservasStats = computed(() => {
 
 const eventosCalendario = computed(() => {
   return reservas.value.map((r) => {
-    const raw = r.fecha ? String(r.fecha) : ''
-    const match = raw.match(/^(\d{4}-\d{2}-\d{2})/)
-    if (!match) return null
+    const dia = fechaClave(r.fecha)
+    if (!dia) return null
     const hora = formatTime(r.hora)
     return {
       id: `${r.source || 'reserva'}-${r.id}`,
       rawId: r.id,
-      fecha: match[1],
+      fecha: dia,
       hora: hora === '—' ? '' : hora,
       titulo: r.usuario_nombre || 'Reserva',
       origen: r.origen || '',
@@ -782,7 +794,10 @@ const eventosCalendario = computed(() => {
       source: r.source || 'reserva',
       conductorId: r.conductor_usuario_id || null,
       conductorNombre: r.conductor_nombre || '',
-      comentario: r.nota || ''
+      comentario: r.nota || '',
+      telefono: r.usuario_telefono || '',
+      ayudante: !!r.ayudante,
+      ivaIncluido: r.iva_incluido === true
     }
   }).filter(Boolean)
 })

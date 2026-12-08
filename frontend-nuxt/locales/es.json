@@ -57,7 +57,7 @@
     "costaDelSol": "Chile",
     "estepona": "Providencia",
     "fuengirola": "Las Condes",
-    "mudanzasPiano": "Fletes piano",
+    "mudanzasPiano": "Fletes de pianos",
     "mudanzasAntiguedades": "Fletes antigüedades",
     "mudanzasObrasArte": "Fletes obras de arte"
   },
@@ -211,7 +211,7 @@
         },
         "faq17": {
           "question": "¿Tienen fletes Santiago centro 24 horas?",
-          "answer": "Sí. Ofrecemos servicio de fletes Santiago centro 24 horas y en toda la RM. Nuestros fletes están disponibles todos los días para urgencias y traslados programados. Contáctanos por WhatsApp +56 9 7979 6841 para coordinar un flete mismo día o en la madrugada."
+          "answer": "Sí. Ofrecemos servicio de fletes Santiago centro 24 horas y en toda la RM. Nuestros fletes están disponibles todos los días para urgencias y traslados programados. Contáctanos por WhatsApp +56 9 8342 0052 para coordinar un flete mismo día o en la madrugada."
         },
         "faq18": {
           "question": "¿Fletes baratos Santiago? ¿Cómo cotizar?",
@@ -1861,65 +1861,177 @@
     },
     "mudanzasPiano": {
       "hero": {
-        "badge": "FletesPro · Fletes piano",
-        "title": "Fletes piano: mudanza y traslado seguro en Santiago",
-        "subtitle": "Fletes piano para pianos verticales y de cola en Santiago y Región Metropolitana. Embalaje reforzado, equipo coordinado, accesos estrechos y cotización personalizada según medidas reales."
+        "badge": "FletesPro · Fletes de piano",
+        "title": "Fletes de piano en Santiago: traslado y mudanza de pianos",
+        "subtitle": "Somos una empresa especializada en traslado de pianos: flete de pianos verticales, de cola y pianolas en Santiago y toda la Región Metropolitana. Hacemos el acarreo con carro portapiano, rampas, correas y mantas de protección para mover un piano por escaleras, pasillos angostos y ascensores. Si buscas mudadores de piano con precio visible, cotiza online en 1 minuto o envíanos fotos por WhatsApp."
       },
       "services": {
-        "title": "Servicios para tu piano",
-        "subtitle": "Planificación, embalaje y transporte en Santiago y Región Metropolitana.",
+        "title": "Servicio de traslado de pianos",
+        "subtitle": "Flete para piano, mudanza de pianos y transporte de pianos en Santiago, con evaluación de accesos antes de salir.",
         "service1": {
-          "title": "Inspección y planificación",
-          "description": "Evaluación del volumen, accesos y riesgos. Presupuesto detallado y cronograma coordinado contigo."
+          "title": "Evaluación de escaleras y peso",
+          "description": "Revisamos tipo de piano, pisos, ancho de puerta, giros de pasillo y si hay ascensor de servicio. Con eso definimos ayudantes y si el traslado cabe por la escalera."
         },
         "service2": {
-          "title": "Embalaje profesional",
-          "description": "Materiales adecuados, fijación interior de cajas y protección frente a vibraciones y humedad."
+          "title": "Carro, rampas y correas",
+          "description": "El piano se mueve con carro portapiano, rampa de carga, correas de amarre y mantas de embalaje. No se arrastra por el piso."
         },
         "service3": {
-          "title": "Transporte y descarga",
-          "description": "Equipo capacitado, vehículo adecuado y seguro. Descarga cuidadosa en destino."
+          "title": "Descarga y reposicionamiento",
+          "description": "En destino lo bajamos con el mismo cuidado, protegemos el piso y lo dejamos en el lugar acordado. El flete puede ir solo o junto a una mudanza de depto."
         }
       },
       "benefits": {
-        "title": "Por qué contratar con FletesPro",
-        "subtitle": "Experiencia en cargas delicadas y atención personalizada.",
+        "title": "Por qué contratar el traslado de pianos con FletesPro",
+        "subtitle": "Fletes para pianos en todo Chile central: transporte de pianos en Santiago, la Región Metropolitana y regiones, con equipo propio y precio visible.",
         "benefit1": {
-          "title": "Presupuesto transparente",
-          "description": "Cotización clara antes del servicio, sin sorpresas en el día de la mudanza."
+          "title": "Precio visible",
+          "description": "Digital desde $80.000, vertical desde $145.000 y piano de cola desde $300.000, más $2.000 por km hasta 120 km. Mínimo $90.000. El cierre se hace con fotos."
         },
         "benefit2": {
-          "title": "Equipo coordinado",
-          "description": "Conductores y ayudantes alineados con protocolos para objetos de alto valor."
+          "title": "Carro y rampas",
+          "description": "Transportistas de piano con carro portapiano, rampa y correas para vertical, piano de cola y pianola."
         },
         "benefit3": {
-          "title": "Seguro y trazabilidad",
-          "description": "Opciones de cobertura y comunicación durante el traslado."
+          "title": "Cobertura al cotizar",
+          "description": "El traslado de piano con seguro se confirma al contratar: alcance y monto se acuerdan antes, no van implícitos en la calculadora."
         },
         "benefit4": {
-          "title": "Cobertura RM",
-          "description": "Servicio en comunas de Santiago y desplazamientos según disponibilidad."
+          "title": "Santiago y regiones",
+          "description": "Traslado de pianos Santiago y flete piano a regiones. Después de 120 km, cada kilómetro extra suma $1.400."
         }
       },
       "process": {
-        "title": "Cómo trabajamos",
-        "subtitle": "Proceso ordenado para reducir riesgos.",
+        "title": "Cómo trasladar un piano con nosotros",
+        "subtitle": "Del primer mensaje a la entrega, con fotos del instrumento y de los accesos.",
         "step1": {
-          "title": "Contacto",
-          "description": "Nos cuentas origen, destino, fechas y características de la carga."
+          "title": "Datos para cotizar",
+          "description": "Tipo de piano, fotos, origen, destino, pisos, ascensor y fecha. Así cotizamos el transporte de pianos sin adivinar el acceso."
         },
         "step2": {
-          "title": "Visita o fotos",
-          "description": "Cuando aplica, valoración con fotos o visita para definir embalaje y medios."
+          "title": "Medidas de puerta y pasillo",
+          "description": "Evaluación previa de ancho, giros y escalera angosta. Si no pasa, se propone otra ruta antes del día del flete."
         },
         "step3": {
-          "title": "Ejecución",
-          "description": "Embalaje, carga, ruta y descarga según lo acordado."
+          "title": "Protección y carga",
+          "description": "Piso protegido, mantas, film estirable en zonas sensibles, fijación en el vehículo y ruta acordada."
         },
         "step4": {
           "title": "Entrega",
-          "description": "Revisión conjunta en destino y cierre del servicio."
+          "description": "Descarga, reposicionar en destino y revisión contigo. La afinación posterior la hace un afinador, no el equipo de flete."
         }
+      },
+      "how": {
+        "title": "Cómo movemos tu piano",
+        "body": "Mover un piano no es una mudanza de living. Un piano vertical suele pesar entre 150 y 300 kg; un piano de cola, desde unos 250 kg y puede pasar de 500 kg según el modelo. La caja de resonancia, las cuerdas, el clavijero y los martillos sufren con golpes, humedad y cambios de temperatura. En FletesPro el instrumento no se arrastra ni se inclina sin control: va en carro portapiano, sube con rampa y se afirma con correas. Antes evaluamos escaleras, giros, ascensor y ancho de puertas.",
+        "closing": "Si te preguntas cómo mover un piano sin dañarlo, la respuesta corta es: nunca se arrastra ni se inclina sin control. Para mover un piano o mudar un piano en un edificio usamos carro, rampa y correas. Si las ruedas del piano están antiguas o trabadas, no se fuerzan: se desplaza con el carro para proteger el mecanismo y el piso.",
+        "points": [
+          "Carro portapiano y patines de transporte para desplazarlo sin cargar todo el peso en el aire.",
+          "Rampa de carga para el camión o la camioneta, sin saltos en el borde.",
+          "Correas de amarre, mantas de embalaje y cubierta acolchada durante el viaje.",
+          "Evaluación previa con fotos: ayudantes, ruta y si hace falta coordinar el ascensor del edificio."
+        ]
+      },
+      "prices": {
+        "title": "Cuánto cuesta mover un piano",
+        "intro": "¿Cuánto cuesta mudar un piano en Santiago? Un flete de piano económico parte de la base del instrumento: digital $80.000, vertical $145.000 y cola $300.000. El valor flete piano por kilómetro es $2.000 hasta 120 km y $1.400 desde el km 121. La tarifa mínima es $90.000. Puedes cotizar el traslado de piano en la calculadora; el precio final del transporte de un piano se cierra con fotos.",
+        "note": "El ejemplo de 8 km supone primer piso o ascensor, sin escalera angosta. El día no cambia el precio. En piano de cola incluye desmontaje de patas y lira. Gran cola o concierto se cotiza a medida. El izaje por balcón no va en estos montos.",
+        "columns": ["", "Digital / eléctrico", "Vertical o de pared", "Piano de cola"],
+        "matrix": [
+          { "label": "Base, con personas y equipo", "cells": ["$80.000 · 2 personas", "$145.000 · 3 personas", "$300.000 · 4 personas"] },
+          { "label": "Cada km hasta 120 km", "cells": ["$2.000", "$2.000", "$2.000"] },
+          { "label": "Cada km desde el 121", "cells": ["$1.400", "$1.400", "$1.400"] },
+          { "label": "Cada piso por escalera", "cells": ["$15.000", "$30.000", "$60.000"] },
+          { "label": "Escalera angosta o pasillo estrecho", "cells": ["$40.000", "$40.000", "$40.000"] },
+          { "label": "Desmontaje de patas y lira", "cells": ["—", "—", "$90.000"] },
+          { "label": "Ayudante extra cada 4 pisos", "cells": ["$35.000", "$35.000", "$35.000"] },
+          { "label": "Ejemplo: 8 km, primer piso o ascensor", "cells": ["$91.000 – $110.000", "$153.000 – $185.000", "$386.000 – $467.000"], "highlight": true }
+        ],
+        "extraTitle": "Flete de pianos: precios de referencia",
+        "extras": [
+          { "title": "¿Cuánto cuesta transportar un piano vertical?", "body": "A 8 km, en primer piso o con ascensor, el valor central es $161.000 (rango $153.000 a $185.000). Incluye 3 personas, carro, rampa, mantas y correas. Cada piso de escalera suma $30.000." },
+          { "title": "¿Cuánto cuesta el transporte de un piano de cola?", "body": "A 8 km, con desmontaje de patas y lira, el valor central es $406.000 (rango $386.000 a $467.000). La base es $300.000 con 4 personas. Sin desmontaje, ese ítem de $90.000 no se suma." },
+          { "title": "Valor flete piano por kilómetro", "body": "$2.000 por km hasta 120 km y $1.400 por km desde el 121, encima de la base del piano. La tarifa mínima del flete de piano es $90.000." }
+        ]
+      },
+      "compare": {
+        "title": "Piano vertical y piano de cola",
+        "verticalTitle": "Mudanza de piano vertical o de pared",
+        "verticalBody": "El transporte de piano vertical es el más habitual en departamentos. Pesa entre 150 y 300 kg, pasa mejor por escaleras si la puerta y el giro del pasillo lo permiten, y la base del flete incluye 3 personas, carro y mantas. También trasladamos piano de pie, piano digital y piano eléctrico, con protección del teclado y los pedales. Si necesitas una mudanza de piano vertical, te decimos de antemano si pasa por la escalera.",
+        "grandTitle": "Mudanza de piano de cola",
+        "grandBody": "El transporte de piano de cola exige más espacio. La base incluye 4 personas. Un piano de media cola o de cuarto de cola puede necesitar sacar patas y lira: en la calculadora ese desmontaje suma $90.000. Se protege la tapa del teclado y se transporta en posición segura. En la mudanza piano de cola el desmontaje se define antes de cotizar.",
+        "tableTitle": "Mudanza de piano vertical vs. mudanza piano de cola",
+        "colVertical": "Piano vertical",
+        "colGrand": "Piano de cola",
+        "rows": [
+          { "label": "Peso", "vertical": "150–300 kg", "grand": "Desde unos 250 kg, puede pasar de 500 kg" },
+          { "label": "Personas en la base", "vertical": "3", "grand": "4" },
+          { "label": "Equipo", "vertical": "Carro, rampa y mantas", "grand": "Carro, rampa, mantas y desmontaje de patas si corresponde" },
+          { "label": "Acceso", "vertical": "Escalera, si el ancho y los giros lo permiten", "grand": "Se evalúa; si no pasa, se cotiza otra ruta" }
+        ]
+      },
+      "coverage": {
+        "title": "Traslado de pianos en Santiago y comunas",
+        "intro": "Hacemos fletes de pianos en Santiago y la Región Metropolitana, y también flete piano a regiones como Valparaíso, Viña del Mar, Rancagua y Concepción, calculado por distancia. También hacemos transporte de pianos en Chile hacia regiones, y acarreo a bodega o sala de ensayo si necesitas guardar el instrumento. En estas comunas ya tenemos página de fletes:",
+        "items": [
+          { "name": "Las Condes", "to": "/fletes-las-condes" },
+          { "name": "Providencia", "to": "/fletes-providencia" },
+          { "name": "Vitacura", "to": "/fletes-vitacura" },
+          { "name": "Ñuñoa", "to": "/fletes-en-nunoa" },
+          { "name": "La Reina", "to": "/fletes-en-la-reina" },
+          { "name": "Lo Barnechea", "to": "/fletes-lo-barnechea" },
+          { "name": "Chicureo", "to": "/fletes-en-chicureo" },
+          { "name": "Colina", "to": "/fletes-colina" },
+          { "name": "Maipú", "to": "/fletes-maipu" },
+          { "name": "Puente Alto", "to": "/fletes-puente-alto" },
+          { "name": "La Florida", "to": "/fletes-la-florida" },
+          { "name": "San Bernardo", "to": "/fletes-san-bernardo" },
+          { "name": "Peñalolén", "to": "/fletes-penalolen" },
+          { "name": "Lampa", "to": "/fletes-lampa" },
+          { "name": "Pirque", "to": "/fletes-pirque" },
+          { "name": "Paine", "to": "/fletes-paine" }
+        ]
+      },
+      "guide": {
+        "title": "Cómo mover un piano vertical paso a paso",
+        "intro": "Si te preguntas cómo transportar un piano o cómo se transporta un piano vertical, este es el método que seguimos para mover piano sin dañar el mecanismo ni la casa.",
+        "steps": [
+          "Medir antes de mover. Puerta, pasillo, giros y escalera. Un piano vertical suele pesar entre 150 y 300 kg.",
+          "Cerrar y proteger. Tapa del teclado cerrada, mantas en las esquinas y film estirable en zonas sensibles.",
+          "Subirlo al carro. Con ayudantes y correas; nunca se arrastra. Si las ruedas del piano están trabadas, no se fuerzan.",
+          "Pasillos y escaleras. Cómo mover un piano a un segundo piso se evalúa primero por el ancho y el giro de la escalera. Si no pasa, se propone otra ruta.",
+          "Carga en el vehículo. Fijado con correas, de pie y sin presión sobre el mecanismo.",
+          "Entrega y reposicionamiento. Se deja en el lugar acordado y se revisa contigo."
+        ],
+        "floorTitle": "Si el piano está en un segundo piso",
+        "floorBody": "Para cómo mover un piano a un segundo piso, el factor clave es la escalera: ancho, giros y número de peldaños. Con fotos podemos decirte si se puede subir con carro y ayudantes. Si no es seguro, no se carga a ciegas: se busca otra ruta y se cotiza antes de agendar."
+      },
+      "gear": {
+        "title": "Equipo para mover tu piano",
+        "intro": "Usamos carro, rampa, correas, mantas y film. Las ruedas del piano no se usan para escaleras ni para trayectos largos, porque pueden dañar el mecanismo y el piso.",
+        "items": [
+          { "title": "Carro portapiano", "body": "Soporta el peso y evita arrastrar el piano." },
+          { "title": "Rampa de carga", "body": "Para subir y bajar escalones o del vehículo." },
+          { "title": "Correas de amarre", "body": "Fijan el piano al carro y al vehículo." },
+          { "title": "Mantas y esquineros", "body": "Los esquineros protegen las puntas del mueble y de la pared." },
+          { "title": "Film estirable", "body": "Protege el teclado y el mecanismo del polvo y los roces." }
+        ]
+      },
+      "lift": {
+        "title": "Grúa, pluma o izaje por balcón",
+        "body": "Cuando la escalera no deja pasar el piano, se puede evaluar un izaje por balcón con grúa o pluma. Ese trabajo no está en la tarifa de la calculadora: se cotiza aparte, con fotos, y solo se agenda si el acceso y el edificio lo permiten."
+      },
+      "storage": {
+        "title": "Acarreo de piano a bodega, sala o tienda",
+        "body": "Hacemos acarreo de pianos entre casa, bodega, sala de ensayo, colegio, iglesia o tienda. Si necesitas guardar el piano, coordinamos la entrega en tu bodega o en la que elijas. No es un guardado nuestro: el destino lo defines tú."
+      },
+      "identity": {
+        "title": "Mudadores de piano: empresa especializada en traslado de pianos",
+        "body": "Hacemos flete de pianos verticales, de cola y digitales, y transporte de pianos en Chile hacia regiones. El equipo trabaja con carro, rampas y correas, y el precio se entrega antes del servicio."
+      },
+      "liability": {
+        "title": "Responsabilidad civil del traslado",
+        "body": "Consulta por las opciones de cobertura y la responsabilidad civil aplicable al traslado antes de confirmar. Los alcances se acuerdan por escrito. La calculadora no incluye un seguro automático."
       },
       "cta": {
         "title": "¿Necesitas cotización?",
@@ -1928,42 +2040,134 @@
         "button2": "Calcular precio online"
       },
       "faqs": {
-        "title": "Preguntas frecuentes · mudanza de piano",
-        "subtitle": "Información general; el detalle contractual se formaliza al contratar.",
+        "title": "Preguntas frecuentes sobre mudanza de piano",
+        "subtitle": "Precios y condiciones de referencia. El detalle se cierra al cotizar el traslado.",
         "faq1": {
-          "question": "¿Incluye desmontaje y montaje?",
-          "answer": "Según lo acordado en el presupuesto. Para pianos y piezas voluminosas puede requerirse técnico adicional; te lo indicamos al cotizar."
+          "question": "¿Incluye desmontaje y montaje del piano de cola?",
+          "answer": "Solo si queda escrito en el presupuesto. Sacar patas y pedalera de un piano de cola a veces lo hace un técnico, no el equipo de flete. Al cotizar te decimos si ese paso va incluido o si hay que coordinarlo aparte."
         },
         "faq2": {
-          "question": "¿Debo contratar seguro adicional?",
-          "answer": "Recomendamos declarar el valor y revisar coberturas disponibles. Te orientamos según el tipo de bien."
+          "question": "¿El piano va asegurado durante el traslado?",
+          "answer": "Hay opciones de cobertura para el transporte de piano. Consulta por la responsabilidad civil aplicable al traslado antes de confirmar: los alcances y el monto se acuerdan por escrito. La calculadora no incluye un seguro automático."
         },
         "faq3": {
           "question": "¿Trabajan fines de semana?",
-          "answer": "Sujeto a disponibilidad. Coordinamos fecha y ventana horaria contigo."
+          "answer": "Sí, según disponibilidad de camión y ayudantes. Al pedir el traslado de pianos coordinamos fecha y horario, también si el edificio solo permite mudanza en un tramo del día."
         },
         "faq4": {
-          "question": "¿Cómo preparo el origen?",
-          "answer": "Despeja pasillos y accesos, protege suelos si lo necesitas y avisa restricciones de edificio (horario ascensor, estacionamiento)."
+          "question": "¿Cómo preparo el piano antes de la mudanza?",
+          "answer": "Cierra la tapa del teclado, despeja pasillos y avisa a la administración del edificio el horario de ascensor o de escalera. Si puedes, mide el ancho de la puerta. No hace falta afinarlo antes de moverlo."
         },
         "faq5": {
-          "question": "¿Sirve la calculadora para este tipo de mudanza?",
-          "answer": "La calculadora estima fletes/mudanzas generales. Para pianos, arte o antigüedades suele requerirse ajuste manual tras revisar fotos o visita."
+          "question": "¿Sirve la calculadora para cotizar traslado de piano?",
+          "answer": "Sí. La calculadora de esta página usa la tarifa de piano: base según el tipo, $2.000 por km hasta 120 km y $1.400 desde el km 121. Cada piso de escalera tiene un valor propio y el izaje por balcón se cotiza aparte. El cierre sigue siendo con fotos."
         },
         "faq6": {
-          "question": "¿Hacen embalaje en el mismo día?",
-          "answer": "Según complejidad puede programarse embalaje el día anterior o el mismo día; lo definimos en la planificación."
+          "question": "¿Hacen el embalaje el mismo día?",
+          "answer": "Sí, en un traslado local el embalaje con mantas y film se hace al llegar. Un traslado dentro de Santiago suele tomar entre 1 y 3 horas según pisos y accesos. Si el edificio exige protección de pasillos el día anterior, lo agendamos así."
+        },
+        "faq7": {
+          "question": "¿Cuánto cuesta mover un piano en Santiago?",
+          "answer": "Depende del tipo, los pisos y los kilómetros. Un vertical a 8 km, en primer piso o con ascensor, queda en un valor central de $161.000. Un piano de cola en el mismo tramo, con desmontaje de patas y lira, queda en $406.000. El precio traslado de piano en Santiago se cierra con fotos. Desde el km 121 cada kilómetro suma $1.400."
+        },
+        "faq8": {
+          "question": "¿Cuánto pesa un piano vertical y uno de cola?",
+          "answer": "Un piano vertical suele pesar entre 150 y 300 kg. Un piano de cola parte cerca de 250 kg y puede superar los 500 kg según el modelo. Por eso el transporte de pianos se planifica con ayudantes, carro portapiano y rampa, no a pulso."
+        },
+        "faq9": {
+          "question": "¿Pueden subir o bajar un piano por escaleras?",
+          "answer": "Sí, si el ancho, los giros y el número de pisos lo permiten. Cómo mover un piano por escaleras se define antes, con fotos o medidas. Si no cabe —escalera angosta o departamento sin ascensor— se busca otra ruta. No prometemos izaje por balcón si no está evaluado."
+        },
+        "faq10": {
+          "question": "¿Hay que afinar el piano después de moverlo?",
+          "answer": "Conviene esperar unos días a que se estabilice y luego llamar a un afinador. El movimiento y el cambio de humedad o temperatura pueden alterar la afinación. El flete no reemplaza ese trabajo: el traslado no debería dañar el instrumento si va protegido."
+        },
+        "faq11": {
+          "question": "¿Cuántas personas se necesitan para mover un piano?",
+          "answer": "Lo habitual es 2 a 4, según peso y accesos. Un vertical en primer piso puede ir con 2 ayudantes. Un piano de cola o una subida de varios pisos pide más gente. No se recomienda mover un piano solo: el riesgo de lesión y de daño al piso es alto."
+        },
+        "faq12": {
+          "question": "¿Hacen traslado de pianos a regiones?",
+          "answer": "Sí. El traslado de piano desde Santiago a Valparaíso, Viña del Mar, Rancagua o Concepción suma la distancia a la base del instrumento: $2.000 por km hasta 120 km y $1.400 desde el km 121."
+        },
+        "faq13": {
+          "question": "¿Mueven pianos eléctricos o digitales?",
+          "answer": "Sí. El piano digital y el piano eléctrico se trasladan con protección del teclado y los pedales. Pesan menos que un vertical acústico, pero igual se fijan en el vehículo para que no se golpeen."
+        },
+        "faq14": {
+          "question": "¿Cuál es la diferencia entre flete y mudanza de piano?",
+          "answer": "El flete para piano traslada solo el instrumento. La mudanza de piano puede incluir muebles y cajas del depto. Las dos se pueden combinar: el piano va con su embalaje y el resto de la carga en el mismo camión si el volumen lo permite."
+        },
+        "faq15": {
+          "question": "¿Hacen mudanza de piano de iglesias, colegios o salas de ensayo?",
+          "answer": "Sí. Coordinamos horario con la administración, el comité o quien abre la sala. El acceso de una iglesia o un teatro se revisa igual que un departamento: puertas, escalones y dónde queda el piano al llegar."
+        },
+        "faq16": {
+          "question": "¿Qué datos necesito para cotizar traslado de piano?",
+          "answer": "Tipo de piano (vertical, cola, media cola, pianola o digital), fotos, dirección de origen y destino, pisos, si hay ascensor y la fecha. Con eso se arma el servicio de traslado de pianos y se confirma si hacen falta más ayudantes."
+        },
+        "faq17": {
+          "question": "¿Cuánto cuesta mudar un piano en Santiago?",
+          "answer": "La base de un vertical es $145.000, con 3 personas, más $2.000 por kilómetro hasta 120 km. A 8 km y sin escalera, el valor central es $161.000. El precio final se cierra con fotos y accesos."
+        },
+        "faq18": {
+          "question": "¿Cuánto cuesta transportar un piano vertical?",
+          "answer": "A 8 km, en primer piso o con ascensor, el valor central es $161.000. Cada piso de escalera suma $30.000. Una escalera angosta suma $40.000."
+        },
+        "faq19": {
+          "question": "¿Cuánto cuesta el transporte de un piano de cola?",
+          "answer": "A 8 km, con desmontaje de patas y lira, el valor central es $406.000. Sin ese desmontaje no se suman los $90.000. El izaje se cotiza aparte, con fotos."
+        },
+        "faq20": {
+          "question": "¿Cómo se transporta un piano vertical?",
+          "answer": "Con carro, rampa y correas, mantas y film en zonas sensibles, fijado al vehículo. No se arrastra. Si las ruedas del piano están trabadas, no se fuerzan."
+        },
+        "faq21": {
+          "question": "¿Cómo mover un piano vertical por una escalera?",
+          "answer": "Se mide el ancho y los giros, y se usan ayudantes, carro y correas. Si no pasa, se propone otra ruta antes del día del flete."
+        },
+        "faq22": {
+          "question": "¿Cómo mover un piano a un segundo piso?",
+          "answer": "Se evalúa la escalera con fotos. Si el ancho y los giros alcanzan, se sube con carro y ayudantes. Si no es seguro, no se carga a ciegas."
+        },
+        "faq23": {
+          "question": "¿Hacen izaje por balcón con grúa o pluma?",
+          "answer": "Solo se estudia cuando la escalera no deja pasar el piano. El izaje por balcón con grúa o pluma se cotiza aparte, con fotos, y no forma parte de la tarifa de la calculadora."
+        },
+        "faq24": {
+          "question": "¿Qué es el acarreo de un piano?",
+          "answer": "Es el traslado del instrumento entre dos puntos: casa, bodega, sala de ensayo o tienda. El precio sigue la misma tarifa por distancia y ayudantes."
+        },
+        "faq25": {
+          "question": "¿Pueden llevar el piano a una bodega?",
+          "answer": "Sí, como destino del flete. Coordinamos la entrega en tu bodega o en la que indiques. El guardado lo define el lugar de destino, no es un servicio de almacenaje nuestro."
+        },
+        "faq26": {
+          "question": "¿Tienen seguro de responsabilidad civil?",
+          "answer": "Las opciones de cobertura y la responsabilidad civil aplicable se consultan antes de confirmar. Los alcances se acuerdan por escrito. No van incluidos de forma automática en la calculadora."
+        },
+        "faq27": {
+          "question": "¿Mueven pianos con ruedas?",
+          "answer": "Sí. Las ruedas del piano no se usan para trayectos largos ni para escaleras, porque pueden dañar el mecanismo y el piso. El traslado se hace con carro y correas."
+        },
+        "faq28": {
+          "question": "¿Qué es un flete de piano económico?",
+          "answer": "Es el servicio con la tarifa de piano publicada en la calculadora, sin intermediarios: base según el instrumento, kilómetros y pisos, y el cierre con fotos antes de salir. El mínimo es $90.000."
+        },
+        "faq29": {
+          "question": "¿Cómo cotizar el traslado de un piano?",
+          "answer": "Envía fotos, pisos, ascensor y fecha por WhatsApp, o usa la calculadora como referencia. El monto se confirma cuando vemos el acceso."
         }
       },
       "seo": {
-        "title": "Fletes piano Santiago | mudanza de piano y traslado profesional | FletesPro",
-        "description": "Fletes piano en Santiago y Región Metropolitana: mudanza y traslado de pianos verticales y de cola con embalaje reforzado, fijación interior y personal con experiencia en subidas, ascensores y pianolas. Cotiza con fotos y medidas por WhatsApp o usa la calculadora como referencia; cerramos precio tras revisión.",
-        "ogTitle": "Fletes piano Santiago | mudanza de piano",
-        "ogDescription": "Fletes piano en Santiago y RM: traslado profesional de pianos con embalaje reforzado y equipo coordinado.",
-        "twitterTitle": "Fletes piano | mudanza de piano Santiago",
-        "twitterDescription": "Fletes piano en Santiago y Región Metropolitana: mudanza segura de pianos con cotización personalizada.",
-        "schemaServiceType": "Fletes piano",
-        "schemaDescription": "Fletes piano y mudanza de pianos en Santiago y Región Metropolitana. Embalaje reforzado, equipo coordinado y cotización personalizada."
+        "title": "Fletes de Piano Santiago · Traslado de Pianos | FletesPro",
+        "description": "Fletes de piano en Santiago: traslado y mudanza de pianos verticales y de cola con carro, rampas y embalaje reforzado. Cotiza online o por WhatsApp.",
+        "ogTitle": "Fletes de piano en Santiago | Traslado de pianos",
+        "ogDescription": "Traslado y mudanza de pianos verticales y de cola en Santiago, con carro portapiano, rampas y cotización online.",
+        "twitterTitle": "Fletes de piano Santiago | FletesPro",
+        "twitterDescription": "Transporte de pianos en Santiago: vertical, de cola y pianola. Cotiza el flete online o por WhatsApp.",
+        "schemaServiceType": "Traslado de pianos",
+        "schemaDescription": "Fletes de piano, mudanza de piano y transporte de pianos en Santiago y la Región Metropolitana. Carro portapiano, rampas y cotización según distancia y ayudantes."
       }
     },
     "mudanzasAntiguedades": {
@@ -2414,8 +2618,14 @@
     "step3Full": "Resumen",
     "origin": "Origen",
     "destination": "Destino",
-    "originPlaceholder": "Introduce una dirección...",
-    "destinationPlaceholder": "Introduce una dirección...",
+    "originPlaceholder": "Busca y selecciona una dirección...",
+    "destinationPlaceholder": "Busca y selecciona una dirección...",
+    "addressInvalid": "No es una dirección válida. Selecciona una opción de la lista.",
+    "addressRequiredHint": "Elige origen y destino desde las sugerencias de Google para calcular la distancia.",
+    "routeIncomplete": "Falta distancia: selecciona direcciones válidas",
+    "needValidRoute": "Selecciona origen y destino de la lista antes de continuar.",
+    "cantFindAddress": "No encuentro mi dirección",
+    "manualQuoteWa": "Hola FletesPro, no encuentro mi dirección en el listado. Necesito cotización manual.\nOrigen (escrito): {origin}\nDestino (escrito): {destination}\nNota: sin distancia calculada, sin precio cerrado.",
     "distance": "Distancia",
     "volume": "Volumen",
     "items": "Objetos",

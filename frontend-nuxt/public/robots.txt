@@ -1,22 +1,27 @@
 User-agent: *
 Allow: /
 
-# Sitemap
+# Sitemap único (autoI18n off → /sitemap.xml, locale es-CL)
 Sitemap: https://fletespro.cl/sitemap.xml
 
-# Disallow admin and dashboard pages
+# Dashboards y flujos sin valor SEO
 Disallow: /dashboard-admin/
 Disallow: /dashboard-cliente/
 Disallow: /dashboard-conductor/
+Disallow: /dashboard-bodega/
 Disallow: /login
 Disallow: /register
+Disallow: /reservar
+Disallow: /gracias
 Disallow: /api/
 Disallow: /cliente/
 Disallow: /conductor/
 Disallow: /test
 Disallow: /no-disponible
+# Bloquea /en/... (copias); /en (home EN) no coincide con este prefijo
+Disallow: /en/
 
-# Allow important pages
+# Páginas públicas importantes
 Allow: /mudanzas/
 Allow: /embalajes
 Allow: /bodegaje
@@ -24,6 +29,5 @@ Allow: /transporte-frio
 Allow: /ultima-milla
 Allow: /contacto
 Allow: /blog/
-
-# Crawl-delay (opcional, ayuda a no sobrecargar el servidor)
-Crawl-delay: 1
+Allow: /fletes-a-regiones
+Allow: /flete-santiago-vina-del-mar

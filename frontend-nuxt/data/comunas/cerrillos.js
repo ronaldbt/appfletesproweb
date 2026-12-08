@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Cerrillos | Fletes y mudanzas | FletesPro",
-    "description": "Fletes en Cerrillos. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Cerrillos. Fletes y mudanzas en la Región Metropolitana. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes Cerrillos, fletes y mudanzas Cerrillos, flete Cerrillos, fletes baratos Cerrillos, fletes económicos Cerrillos"
   },
   "hero": {
@@ -22,6 +22,6 @@ export default {
     "Años de experiencia en fletes y mudanzas.",
     "Cotiza por WhatsApp o con la calculadora de esta página."
   ],
-  "cierre": "Contáctanos para fletes y mudanzas en Cerrillos. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes y mudanzas en Cerrillos. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Cerrillos?"
 }

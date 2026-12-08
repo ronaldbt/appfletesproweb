@@ -327,7 +327,7 @@ useHead(computed(() => ({
     { property: 'og:description', content: t('pages.mudanzasInternacionales.seo.ogDescription') },
     { property: 'og:image', content: defaultImage },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:url', content: currentUrl.value },
     { name: 'twitter:title', content: t('pages.mudanzasInternacionales.seo.twitterTitle') },
@@ -340,7 +340,7 @@ useHead(computed(() => ({
   script: [
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Service',
         serviceType: t('pages.mudanzasInternacionales.seo.schemaServiceType'),
@@ -358,7 +358,7 @@ useHead(computed(() => ({
     },
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -385,7 +385,7 @@ useHead(computed(() => ({
     },
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faqs.value.map(faq => ({

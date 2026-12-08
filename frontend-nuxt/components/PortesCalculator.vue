@@ -12,7 +12,8 @@
         <button
           v-for="s in [1, 2, 3]"
           :key="s"
-          @click="step = s"
+          type="button"
+          @click="goToStep(s)"
           :class="step === s ? 'bg-slate-900 text-white shadow-xl scale-105' : 'bg-slate-100 text-slate-400 hover:bg-slate-200'"
           class="flex items-center gap-1.5 max-lg:gap-1 whitespace-nowrap px-5 max-lg:px-2.5 py-2.5 max-lg:py-1.5 rounded-xl max-lg:rounded-lg font-bold transition-all duration-300 text-sm max-lg:text-[10px]"
         >
@@ -48,10 +49,15 @@
                 ref="origenInput"
                 v-model="origin"
                 type="text"
+                autocomplete="off"
                 :placeholder="$t('calculator.originPlaceholder')"
-                class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl max-lg:rounded-lg p-3 max-lg:p-2 font-bold text-slate-900 focus:border-teal-500 focus:bg-white outline-none transition-all shadow-sm text-sm max-lg:text-[11px]"
+                :class="origenInvalid ? 'border-red-500 bg-red-50 focus:border-red-600' : 'border-slate-200 focus:border-teal-500 focus:bg-white'"
+                class="w-full bg-slate-50 border-2 rounded-xl max-lg:rounded-lg p-3 max-lg:p-2 font-bold text-slate-900 outline-none transition-all shadow-sm text-sm max-lg:text-[11px]"
                 @focus="ensureMapsLoaded"
+                @input="onOriginTyped"
+                @blur="origenTouched = true"
               />
+              <p v-if="origenInvalid" class="text-[10px] max-lg:text-[8px] font-bold text-red-600 leading-tight">{{ $t('calculator.addressInvalid') }}</p>
             </div>
             <div class="space-y-3 max-lg:space-y-1">
               <label for="destino" class="text-[10px] max-lg:text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] max-lg:tracking-wide flex items-center gap-2">
@@ -66,12 +72,19 @@
                 ref="destinoInput"
                 v-model="destination"
                 type="text"
+                autocomplete="off"
                 :placeholder="$t('calculator.destinationPlaceholder')"
-                class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl max-lg:rounded-lg p-3 max-lg:p-2 font-bold text-slate-900 focus:border-teal-500 focus:bg-white outline-none transition-all shadow-sm text-sm max-lg:text-[11px]"
+                :class="destinoInvalid ? 'border-red-500 bg-red-50 focus:border-red-600' : 'border-slate-200 focus:border-teal-500 focus:bg-white'"
+                class="w-full bg-slate-50 border-2 rounded-xl max-lg:rounded-lg p-3 max-lg:p-2 font-bold text-slate-900 outline-none transition-all shadow-sm text-sm max-lg:text-[11px]"
                 @focus="ensureMapsLoaded"
+                @input="onDestinoTyped"
+                @blur="destinoTouched = true"
               />
+              <p v-if="destinoInvalid" class="text-[10px] max-lg:text-[8px] font-bold text-red-600 leading-tight">{{ $t('calculator.addressInvalid') }}</p>
             </div>
           </div>
+          <p v-if="rutaErrorMsg" class="text-[11px] max-lg:text-[9px] font-bold text-red-600 shrink-0">{{ rutaErrorMsg }}</p>
+          <p v-else class="text-[10px] max-lg:text-[8px] text-slate-500 font-medium shrink-0">{{ $t('calculator.addressRequiredHint') }}</p>
 
           <div class="max-lg:flex max-lg:gap-2 max-lg:flex-1 max-lg:min-h-0 max-lg:items-stretch">
             <div class="relative aspect-[3/2] max-lg:aspect-auto max-lg:flex-1 max-lg:min-w-0 max-lg:h-[8.75rem] bg-slate-900 rounded-3xl max-lg:rounded-2xl overflow-hidden group border border-slate-800 shadow-inner">
@@ -86,9 +99,9 @@
               <p class="text-[7px] text-slate-500 font-bold">CLP</p>
               <div class="border-t border-slate-800 pt-1 space-y-0.5 min-h-0 flex-1 overflow-hidden">
                 <p class="text-[7px] text-slate-500 font-black uppercase">{{ $t('calculator.distance') }}</p>
-                <p class="text-[9px] font-bold text-teal-400 tabular-nums">
-                  <span v-if="calculation.distancia != null && calculation.distancia > 0">{{ calculation.distancia.toFixed(1) }} km</span>
-                  <span v-else>—</span>
+                <p class="text-[9px] font-bold tabular-nums" :class="rutaValida ? 'text-teal-400' : 'text-red-400'">
+                  <span v-if="rutaValida">{{ calculation.distancia.toFixed(1) }} km</span>
+                  <span v-else>— · incompleta</span>
                 </p>
                 <p class="text-[7px] text-slate-500 font-black uppercase pt-0.5">{{ $t('calculator.loadEstimation') }}</p>
                 <p class="text-[9px] font-bold">{{ calculation.totalVolume.toFixed(1) }} m³</p>
@@ -105,15 +118,26 @@
             </aside>
           </div>
 
-          <button 
-            @click="step = 2"
-            class="w-full bg-slate-900 text-white py-3.5 max-lg:py-2.5 rounded-xl max-lg:rounded-lg font-black text-sm max-lg:text-xs shadow-2xl flex items-center justify-center gap-3 hover:bg-teal-600 transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0"
+          <button
+            type="button"
+            :disabled="!rutaValida"
+            :class="rutaValida ? 'bg-slate-900 text-white hover:bg-teal-600 hover:scale-[1.02]' : 'bg-slate-200 text-slate-500 cursor-not-allowed'"
+            class="w-full py-3.5 max-lg:py-2.5 rounded-xl max-lg:rounded-lg font-black text-sm max-lg:text-xs shadow-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] shrink-0"
+            @click="goToStep(2)"
           >
             {{ $t('calculator.configureLoad') }}
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </button>
+          <a
+            :href="whatsappManualUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full text-center text-[11px] max-lg:text-[9px] font-bold text-slate-500 underline hover:text-teal-700 shrink-0 py-1"
+          >
+            {{ $t('calculator.cantFindAddress') }}
+          </a>
         </div>
 
         <!-- Step 2: Inventory -->
@@ -194,11 +218,12 @@
             <button @click="step = 1" class="px-6 bg-slate-100 text-slate-600 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-200 transition-colors">
               {{ $t('calculator.back') }}
             </button>
-            <button 
-              @click="step = 3"
-              :disabled="items.length === 0"
-              :class="items.length > 0 ? 'bg-slate-900 text-white shadow-slate-200 hover:bg-teal-600' : 'bg-slate-200 text-slate-400 cursor-not-allowed'"
+            <button
+              type="button"
+              :disabled="items.length === 0 || !rutaValida"
+              :class="items.length > 0 && rutaValida ? 'bg-slate-900 text-white shadow-slate-200 hover:bg-teal-600' : 'bg-slate-200 text-slate-400 cursor-not-allowed'"
               class="flex-grow py-2.5 rounded-xl font-black text-sm shadow-xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              @click="goToStep(3)"
             >
               {{ $t('calculator.finishQuote') }}
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -242,10 +267,25 @@
           </div>
 
           <div class="mt-8 max-lg:mt-3 space-y-3 max-lg:space-y-2 shrink-0">
-            <a :href="whatsappQuoteUrl" target="_blank" rel="noopener noreferrer" class="w-full bg-teal-600 text-white py-4 max-lg:py-2.5 rounded-2xl max-lg:rounded-xl font-black text-lg max-lg:text-sm shadow-2xl shadow-teal-500/30 hover:bg-teal-500 transition-all hover:scale-[1.05] active:scale-[0.95] flex items-center justify-center gap-2" @click="saveQuoteToStorage">
+            <a
+              v-if="rutaValida"
+              :href="whatsappQuoteUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full bg-teal-600 text-white py-4 max-lg:py-2.5 rounded-2xl max-lg:rounded-xl font-black text-lg max-lg:text-sm shadow-2xl shadow-teal-500/30 hover:bg-teal-500 transition-all hover:scale-[1.05] active:scale-[0.95] flex items-center justify-center gap-2"
+              @click="saveQuoteToStorage"
+            >
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               {{ $t('calculator.reserveMove') }}
             </a>
+            <button
+              v-else
+              type="button"
+              class="w-full bg-slate-200 text-slate-500 py-4 max-lg:py-2.5 rounded-2xl max-lg:rounded-xl font-black text-lg max-lg:text-sm cursor-not-allowed"
+              @click="markRouteTouched"
+            >
+              {{ $t('calculator.needValidRoute') }}
+            </button>
             <p class="text-[9px] text-slate-400 font-black uppercase tracking-widest">{{ $t('calculator.immediateConfirmation') }}</p>
           </div>
         </div>
@@ -275,10 +315,10 @@
               <p class="text-slate-500 text-[9px] font-black uppercase tracking-widest mb-1">{{ $t('calculator.routePlanning') }}</p>
               <p class="font-bold text-xs leading-snug text-white truncate" :title="origin">{{ origin || '—' }}</p>
               <p class="font-bold text-xs leading-snug text-teal-400 truncate" :title="destination">{{ destination || '—' }}</p>
-              <p class="text-[10px] text-slate-500 font-bold mt-1 tabular-nums tracking-tight">
+              <p class="text-[10px] font-bold mt-1 tabular-nums tracking-tight" :class="rutaValida ? 'text-slate-500' : 'text-red-400'">
                 {{ $t('calculator.distance') }}:
-                <span v-if="calculation.distancia != null && calculation.distancia > 0" class="text-teal-400">{{ calculation.distancia.toFixed(1) }} km</span>
-                <span v-else class="text-slate-600">—</span>
+                <span v-if="rutaValida" class="text-teal-400">{{ calculation.distancia.toFixed(1) }} km</span>
+                <span v-else>— · incompleta</span>
               </p>
             </div>
           </div>
@@ -355,9 +395,9 @@
       <div class="grid grid-cols-3 gap-1.5 text-center">
         <div class="bg-white/5 rounded-lg py-1 px-1">
           <p class="text-[6px] text-slate-500 uppercase font-black">{{ $t('calculator.distance') }}</p>
-          <p class="text-[10px] font-bold text-teal-400 tabular-nums">
-            <span v-if="calculation.distancia != null && calculation.distancia > 0">{{ calculation.distancia.toFixed(1) }} km</span>
-            <span v-else>—</span>
+          <p class="text-[10px] font-bold tabular-nums" :class="rutaValida ? 'text-teal-400' : 'text-red-400'">
+            <span v-if="rutaValida">{{ calculation.distancia.toFixed(1) }} km</span>
+            <span v-else>— · incompleta</span>
           </p>
         </div>
         <div class="bg-white/5 rounded-lg py-1 px-1">
@@ -412,12 +452,125 @@ const origenPlace = ref(null)
 const destinoPlace = ref(null)
 const distancia = ref(null)
 const precio = ref(null)
+const origenTouched = ref(false)
+const destinoTouched = ref(false)
+const rutaErrorMsg = ref('')
+/** Texto confirmado al elegir de Google Places (comparar al tipear). */
+const origenConfirmado = ref('')
+const destinoConfirmado = ref('')
+/** Ventana tras place_changed: Google dispara input y no debe invalidar. */
+let lockOriginUntil = 0
+let lockDestinoUntil = 0
 
 let mapInstance = null
 let directionsService = null
 let directionsRenderer = null
 let autocompleteOrigen = null
 let autocompleteDestino = null
+
+const hasOrigenPlace = computed(() => Boolean(origenPlace.value?.place_id))
+const hasDestinoPlace = computed(() => Boolean(destinoPlace.value?.place_id))
+const rutaValida = computed(() =>
+  hasOrigenPlace.value &&
+  hasDestinoPlace.value &&
+  distancia.value != null &&
+  Number(distancia.value) > 0
+)
+const origenInvalid = computed(() =>
+  origenTouched.value && origin.value.trim().length > 0 && !hasOrigenPlace.value
+)
+const destinoInvalid = computed(() =>
+  destinoTouched.value && destination.value.trim().length > 0 && !hasDestinoPlace.value
+)
+
+function normAddr (s) {
+  return String(s || '').trim().toLowerCase()
+}
+
+function clearRouteMetrics () {
+  distancia.value = null
+  precio.value = null
+  if (directionsRenderer) {
+    try { directionsRenderer.setDirections({ routes: [] }) } catch (_) {}
+  }
+}
+
+function onOriginTyped () {
+  origenTouched.value = true
+  rutaErrorMsg.value = ''
+  if (Date.now() < lockOriginUntil) return
+  if (hasOrigenPlace.value && normAddr(origin.value) === normAddr(origenConfirmado.value)) return
+  if (origenPlace.value || origenConfirmado.value) {
+    origenPlace.value = null
+    origenConfirmado.value = ''
+    clearRouteMetrics()
+  }
+}
+
+function onDestinoTyped () {
+  destinoTouched.value = true
+  rutaErrorMsg.value = ''
+  if (Date.now() < lockDestinoUntil) return
+  if (hasDestinoPlace.value && normAddr(destination.value) === normAddr(destinoConfirmado.value)) return
+  if (destinoPlace.value || destinoConfirmado.value) {
+    destinoPlace.value = null
+    destinoConfirmado.value = ''
+    clearRouteMetrics()
+  }
+}
+
+function commitPlace (side, place) {
+  const label = place.formatted_address || place.name || ''
+  if (side === 'origen') {
+    lockOriginUntil = Date.now() + 1000
+    origenPlace.value = place
+    origenConfirmado.value = label
+    origin.value = label
+    origenTouched.value = true
+    // Google a veces deja otro texto breve en el input; sincronizar y mantener el place
+    setTimeout(() => {
+      const el = document.getElementById('origen')
+      if (el?.value) {
+        origin.value = el.value
+        origenConfirmado.value = el.value
+      }
+      lockOriginUntil = Date.now() + 300
+    }, 100)
+  } else {
+    lockDestinoUntil = Date.now() + 1000
+    destinoPlace.value = place
+    destinoConfirmado.value = label
+    destination.value = label
+    destinoTouched.value = true
+    setTimeout(() => {
+      const el = document.getElementById('destino')
+      if (el?.value) {
+        destination.value = el.value
+        destinoConfirmado.value = el.value
+      }
+      lockDestinoUntil = Date.now() + 300
+    }, 100)
+  }
+  rutaErrorMsg.value = ''
+  calculateRoute()
+}
+
+function markRouteTouched () {
+  origenTouched.value = true
+  destinoTouched.value = true
+  rutaErrorMsg.value = t('calculator.needValidRoute')
+  step.value = 1
+}
+
+function goToStep (s) {
+  if (s === step.value) return
+  if (s > 1 && !rutaValida.value) {
+    markRouteTouched()
+    return
+  }
+  rutaErrorMsg.value = ''
+  step.value = s
+}
 
 const presets = computed(() => [
   { name: t('calculator.presets.smallBox'), category: t('calculator.categories.small'), volume: 0.1, key: 'smallBox' },
@@ -501,17 +654,19 @@ function fareLineFromKm(km) {
 
 const calculation = computed(() => {
   const totalVolume = items.value.reduce((acc, item) => acc + (item.volume * item.quantity), 0)
+  const routeOk = distancia.value != null && Number(distancia.value) > 0 && origenPlace.value?.place_id && destinoPlace.value?.place_id
   let baseFromDist = 0
-  if (precio.value !== null && precio.value > 0) {
-    baseFromDist = precio.value
-  } else if (distancia.value !== null && distancia.value > 0) {
-    baseFromDist = calcPrecioFromDistancia(distancia.value)
-    precio.value = baseFromDist
+  if (routeOk) {
+    if (precio.value !== null && precio.value > 0) {
+      baseFromDist = precio.value
+    } else {
+      baseFromDist = calcPrecioFromDistancia(distancia.value)
+    }
   }
   const extraM3 = Math.max(0, totalVolume - FREE_M3)
-  const volumeExtra = Math.round(extraM3 * PRICE_PER_EXTRA_M3)
-  const helpersExtra = (helpersCount.value || 0) * HELPER_PRICE_CLP
-  const totalPrice = baseFromDist + volumeExtra + helpersExtra
+  const volumeExtra = routeOk ? Math.round(extraM3 * PRICE_PER_EXTRA_M3) : 0
+  const helpersExtra = routeOk ? (helpersCount.value || 0) * HELPER_PRICE_CLP : 0
+  const totalPrice = routeOk ? baseFromDist + volumeExtra + helpersExtra : 0
   return {
     totalVolume,
     basePrice: baseFromDist,
@@ -519,23 +674,24 @@ const calculation = computed(() => {
     extraM3,
     helpersExtra,
     price: totalPrice,
-    priceFormatted: totalPrice > 0 ? `$${Math.round(totalPrice).toLocaleString('es-CL')}` : '0',
+    priceFormatted: totalPrice > 0 ? `$${Math.round(totalPrice).toLocaleString('es-CL')}` : (routeOk ? '0' : '—'),
     itemCount: items.value.reduce((acc, i) => acc + i.quantity, 0),
     distancia: distancia.value,
     includesFreeM3: FREE_M3,
-    fareLine: fareLineFromKm(distancia.value)
+    fareLine: routeOk ? fareLineFromKm(distancia.value) : ''
   }
 })
 
-const WHATSAPP_PHONE = '56979796841'
+const WHATSAPP_PHONE = '56983420052'
 const whatsappQuoteUrl = computed(() => {
   const c = calculation.value
+  if (!rutaValida.value) return '#'
   const schedule = fleteImmediate.value ? 'Inmediato' : `Programado: ${fleteDate.value || '--'} ${fleteTime.value || ''}`
   const itemsLine = items.value.length ? items.value.map(i => `${i.name} x${i.quantity} (${(i.volume * i.quantity).toFixed(1)} m³)`).join(', ') : 'Sin ítems'
   const msg = [
     'Hola, quiero cotización / reservar flete FletesPro',
     `Ruta: ${origin.value || '--'} → ${destination.value || '--'}`,
-    `Distancia: ${c.distancia != null ? c.distancia.toFixed(1) + ' km' : '--'}`,
+    `Distancia: ${c.distancia.toFixed(1)} km`,
     c.fareLine ? `Traslado: ${c.fareLine}` : '',
     `Carga: ${c.totalVolume.toFixed(1)} m³ (incluye ${FREE_M3} m³)`,
     `Ítems: ${itemsLine}`,
@@ -546,7 +702,19 @@ const whatsappQuoteUrl = computed(() => {
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`
 })
 
+const whatsappManualUrl = computed(() => {
+  const msg = t('calculator.manualQuoteWa', {
+    origin: origin.value?.trim() || '(sin origen)',
+    destination: destination.value?.trim() || '(sin destino)'
+  })
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`
+})
+
 function saveQuoteToStorage() {
+  if (!rutaValida.value) {
+    markRouteTouched()
+    return
+  }
   if (process.client && typeof localStorage !== 'undefined') {
     try {
       const payload = {
@@ -648,27 +816,37 @@ function createMap() {
 
     autocompleteOrigen = new google.maps.places.Autocomplete(inputOrigen, {
       bounds: chileBounds,
-      componentRestrictions: { country: 'cl' }
+      componentRestrictions: { country: 'cl' },
+      fields: ['place_id', 'formatted_address', 'geometry', 'name']
     })
 
     autocompleteDestino = new google.maps.places.Autocomplete(inputDestino, {
       bounds: chileBounds,
-      componentRestrictions: { country: 'cl' }
+      componentRestrictions: { country: 'cl' },
+      fields: ['place_id', 'formatted_address', 'geometry', 'name']
     })
 
     autocompleteOrigen.addListener('place_changed', () => {
-      origenPlace.value = autocompleteOrigen.getPlace()
-      if (origenPlace.value && origenPlace.value.formatted_address) {
-        origin.value = origenPlace.value.formatted_address
-        calculateRoute()
+      const place = autocompleteOrigen.getPlace()
+      if (place?.place_id) {
+        commitPlace('origen', place)
+      } else {
+        origenPlace.value = null
+        origenConfirmado.value = ''
+        clearRouteMetrics()
+        origenTouched.value = true
       }
     })
 
     autocompleteDestino.addListener('place_changed', () => {
-      destinoPlace.value = autocompleteDestino.getPlace()
-      if (destinoPlace.value && destinoPlace.value.formatted_address) {
-        destination.value = destinoPlace.value.formatted_address
-        calculateRoute()
+      const place = autocompleteDestino.getPlace()
+      if (place?.place_id) {
+        commitPlace('destino', place)
+      } else {
+        destinoPlace.value = null
+        destinoConfirmado.value = ''
+        clearRouteMetrics()
+        destinoTouched.value = true
       }
     })
   }
@@ -690,20 +868,21 @@ function calculateRoute() {
   directionsService.route(request, (result, status) => {
     if (status === 'OK') {
       directionsRenderer.setDirections(result)
-      
-      // Calcular distancia y precio usando la fórmula en CLP (Chile)
+
       const leg = result.routes[0].legs[0]
-      distancia.value = leg.distance.value / 1000 // Convertir metros a kilómetros
-      
+      distancia.value = leg.distance.value / 1000
       precio.value = calcPrecioFromDistancia(distancia.value)
-      
-      // Ajustar el zoom para que se vea toda la ruta
+      rutaErrorMsg.value = ''
+
       const bounds = new google.maps.LatLngBounds()
-      result.routes[0].legs.forEach(leg => {
-        bounds.extend(leg.start_location)
-        bounds.extend(leg.end_location)
+      result.routes[0].legs.forEach((routeLeg) => {
+        bounds.extend(routeLeg.start_location)
+        bounds.extend(routeLeg.end_location)
       })
       mapInstance.fitBounds(bounds)
+    } else {
+      clearRouteMetrics()
+      rutaErrorMsg.value = t('calculator.routeIncomplete')
     }
   })
 }

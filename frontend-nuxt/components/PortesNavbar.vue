@@ -1,7 +1,7 @@
 <template>
   <nav :class="`w-full transition-all duration-500 ${scrolled ? 'bg-white/95 backdrop-blur-xl shadow-lg py-2' : 'bg-white py-2'}`">
-    <div ref="barra" class="container mx-auto px-4 md:px-6 flex justify-between items-center">
-      <NuxtLink to="/" class="flex items-center gap-2 group">
+    <div ref="barra" class="container mx-auto px-4 md:px-6 relative flex justify-between items-center">
+      <NuxtLink to="/" class="relative z-10 flex items-center gap-2 group shrink-0">
         <div class="bg-white p-1.5 rounded-lg group-hover:bg-teal-50 border-2 border-slate-200 group-hover:border-teal-600 transition-all duration-300 transform group-hover:rotate-12 shadow-lg flex items-center justify-center">
           <NuxtImg 
             src="/logo-portespro.png" 
@@ -19,8 +19,8 @@
         </span>
       </NuxtLink>
 
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-2">
+      <!-- Desktop Links (centrados entre logo e Ingresar) -->
+      <div class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-2 lg:gap-3">
         <!-- Mudanzas Dropdown -->
         <div class="relative group">
           <button 
@@ -50,28 +50,23 @@
           <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
         </NuxtLink>
 
-        <!-- Bodegaje Dropdown -->
+        <!-- Fletes a regiones -->
         <div class="relative group">
           <button
             type="button"
             class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
           >
-            {{ $t('nav.guardamuebles') }}
+            Fletes a regiones
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="absolute top-full left-0 mt-2 w-64 max-h-[70vh] overflow-y-auto bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-slate-100 overflow-hidden z-50">
-            <NuxtLink to="/bodegaje" class="block px-6 py-4 text-sm font-bold text-teal-700 hover:bg-teal-50 hover:text-teal-600 transition-all border-b border-slate-100">
-              {{ $t('nav.bodegajeHub') }}
+          <div class="absolute top-full left-0 mt-2 w-72 max-h-[70vh] overflow-y-auto bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-slate-100 overflow-hidden z-50">
+            <NuxtLink to="/fletes-a-regiones" class="block px-6 py-4 text-sm font-bold text-teal-700 hover:bg-teal-50 hover:text-teal-600 transition-all border-b border-slate-100">
+              Todas las rutas
             </NuxtLink>
-            <NuxtLink
-              v-for="row in bodegajeComunasLanding"
-              :key="row.slug"
-              :to="`/bodegaje/${row.slug}`"
-              class="block px-6 py-4 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-600 transition-all"
-            >
-              {{ $t('nav.bodegajeComuna', { comuna: row.comunaLabel }) }}
+            <NuxtLink v-for="ruta in rutasRegiones" :key="ruta.to" :to="ruta.to" class="block px-6 py-4 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-600 transition-all">
+              {{ ruta.label }}
             </NuxtLink>
           </div>
         </div>
@@ -82,33 +77,6 @@
           class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative group whitespace-nowrap"
         >
           {{ $t('nav.transporteFrio') }}
-          <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
-        </NuxtLink>
-
-        <!-- Última Milla -->
-        <NuxtLink 
-          to="/ultima-milla"
-          class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative group whitespace-nowrap"
-        >
-          {{ $t('nav.ultimaMilla') }}
-          <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
-        </NuxtLink>
-
-        <!-- Fletes Construcción -->
-        <NuxtLink 
-          to="/fletes-construccion"
-          class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative group whitespace-nowrap"
-        >
-          {{ $t('nav.fletesConstruccion') }}
-          <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
-        </NuxtLink>
-
-        <!-- Blog -->
-        <NuxtLink 
-          to="/blog"
-          class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative group whitespace-nowrap"
-        >
-          {{ $t('common.blog') }}
           <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
         </NuxtLink>
 
@@ -129,6 +97,15 @@
           </div>
         </div>
 
+        <!-- Empresa (junto a Contacto) -->
+        <NuxtLink 
+          to="/empresa-fletes-santiago"
+          class="text-xs font-bold uppercase tracking-wide text-slate-500 hover:text-teal-600 transition-all relative group whitespace-nowrap"
+        >
+          Empresa
+          <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
+        </NuxtLink>
+
         <!-- Contacto -->
         <NuxtLink 
           to="/contacto"
@@ -137,24 +114,26 @@
           {{ $t('nav.contacto') }}
           <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-600 group-hover:w-full transition-all duration-300" />
         </NuxtLink>
+      </div>
 
+      <div class="relative z-10 flex items-center gap-2 shrink-0">
         <NuxtLink 
           to="/login"
-          class="px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-teal-600 text-teal-600 hover:bg-teal-50 transition-all"
+          class="hidden md:inline-flex px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-teal-600 text-teal-600 hover:bg-teal-50 transition-all"
         >
           {{ $t('nav.login') }}
         </NuxtLink>
-      </div>
 
-      <!-- Mobile Toggle -->
-      <button type="button" class="md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-900" :aria-expanded="isOpen" aria-controls="menu-movil" aria-label="Abrir menú" @click="isOpen = !isOpen">
-        <svg v-if="!isOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+        <!-- Mobile Toggle -->
+        <button type="button" class="md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-900" :aria-expanded="isOpen" aria-controls="menu-movil" aria-label="Abrir menú" @click="isOpen = !isOpen">
+          <svg v-if="!isOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Menú móvil: los enlaces van en el HTML aunque esté cerrado, para que se puedan rastrear. -->
@@ -168,7 +147,7 @@
       <div class="absolute left-2.5 right-2.5 top-2 bottom-2.5 flex flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl">
         <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
           <NuxtLink to="/" class="flex items-center gap-2 min-w-0" @click="cerrarMenu">
-            <img src="/logo-portespro.png" alt="" width="36" height="36" class="h-9 w-9 object-contain" />
+            <img src="/logo-portespro.png" alt="FletesPro" width="36" height="36" class="h-9 w-9 object-contain" />
             <span class="text-lg font-black tracking-tight text-slate-900 truncate">FLETES<span class="text-teal-600">PRO</span></span>
           </NuxtLink>
           <button type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700" aria-label="Cerrar menú" @click="cerrarMenu">
@@ -235,19 +214,19 @@
               <NuxtLink v-for="comuna in mudanzasComunas" :key="comuna.slug" :to="`/mudanzas-${comuna.slug}`" class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600" @click="cerrarMenu">Mudanzas {{ comuna.name }}</NuxtLink>
             </div>
 
-            <button type="button" class="flex w-full items-center gap-3 rounded-2xl px-1 py-2 text-left" :aria-expanded="abierto === 'bodegaje'" @click="toggleSeccion('bodegaje')">
+            <button type="button" class="flex w-full items-center gap-3 rounded-2xl px-1 py-2 text-left" :aria-expanded="abierto === 'regiones'" @click="toggleSeccion('regiones')">
               <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-teal-700" aria-hidden="true">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 7l2-3h12l2 3M9 12h6" /></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-sm font-black text-slate-900">{{ $t('nav.guardamuebles') }}</span>
-                <span class="block text-xs text-slate-500">Guardamuebles por comuna</span>
+                <span class="block text-sm font-black text-slate-900">Fletes a regiones</span>
+                <span class="block text-xs text-slate-500">Viña, Rancagua, Curicó, Talca</span>
               </span>
-              <svg class="w-4 h-4 text-slate-400 transition-transform" :class="abierto === 'bodegaje' ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              <svg class="w-4 h-4 text-slate-400 transition-transform" :class="abierto === 'regiones' ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
             </button>
-            <div v-show="abierto === 'bodegaje'" class="mb-2 ml-12 flex flex-col">
-              <NuxtLink to="/bodegaje" class="rounded-xl px-3 py-2 text-sm font-bold text-teal-700" @click="cerrarMenu">{{ $t('nav.bodegajeHub') }}</NuxtLink>
-              <NuxtLink v-for="row in bodegajeComunasLanding" :key="row.slug" :to="`/bodegaje/${row.slug}`" class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600" @click="cerrarMenu">{{ $t('nav.bodegajeComuna', { comuna: row.comunaLabel }) }}</NuxtLink>
+            <div v-show="abierto === 'regiones'" class="mb-2 ml-12 flex flex-col">
+              <NuxtLink to="/fletes-a-regiones" class="rounded-xl px-3 py-2 text-sm font-bold text-teal-700" @click="cerrarMenu">Todas las rutas</NuxtLink>
+              <NuxtLink v-for="ruta in rutasRegiones" :key="ruta.to" :to="ruta.to" class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600" @click="cerrarMenu">{{ ruta.label }}</NuxtLink>
             </div>
 
             <button type="button" class="flex w-full items-center gap-3 rounded-2xl px-1 py-2 text-left" :aria-expanded="abierto === 'comunas'" @click="toggleSeccion('comunas')">
@@ -290,7 +269,6 @@
 import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
 import { comunasRM } from '~/config/comunasRM'
 import { mudanzasComunas } from '~/config/mudanzasComunas'
-import { bodegajeComunasLanding } from '~/config/bodegajeComunas.js'
 import { FLETESPRO_CL_PHONE_DISPLAY, FLETESPRO_CL_PHONE, FLETESPRO_CL_WHATSAPP } from '~/config/brandEntity'
 
 defineEmits(['get-quote'])
@@ -300,12 +278,18 @@ const phoneDisplay = FLETESPRO_CL_PHONE_DISPLAY
 const telHref = `tel:${FLETESPRO_CL_PHONE}`
 const waHref = computed(() => `https://wa.me/${FLETESPRO_CL_WHATSAPP}?text=${encodeURIComponent(t('topbar.waMessage'))}`)
 
+const rutasRegiones = [
+  { to: '/flete-santiago-vina-del-mar', label: 'Santiago – Viña del Mar' },
+  { to: '/flete-santiago-rancagua', label: 'Santiago – Rancagua' },
+  { to: '/flete-santiago-curico', label: 'Santiago – Curicó' },
+  { to: '/flete-santiago-talca', label: 'Santiago – Talca' }
+]
+
 const serviciosMenu = [
   { to: '/embalajes', titulo: 'Embalajes', sub: 'Cajas, protección y armado', icon: 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8' },
+  { to: '/fletes-a-regiones', titulo: 'Fletes a regiones', sub: 'Viña, Rancagua, Curicó, Talca', icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7' },
   { to: '/transporte-frio', titulo: 'Transporte frío', sub: 'Carga refrigerada', icon: 'M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11' },
-  { to: '/ultima-milla', titulo: 'Última milla', sub: 'Entregas en la ciudad', icon: 'M3 7h11v8H3zM14 10h4l3 3v2h-7zM6 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm10 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z' },
-  { to: '/fletes-construccion', titulo: 'Fletes construcción', sub: 'Materiales y escombros', icon: 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5' },
-  { to: '/blog', titulo: 'Blog', sub: 'Guías y precios', icon: 'M5 4h11a2 2 0 012 2v14H7a2 2 0 01-2-2V4zM5 4a2 2 0 00-2 2v12' },
+  { to: '/empresa-fletes-santiago', titulo: 'Empresa', sub: 'Historia de FletesPro', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' },
   { to: '/contacto', titulo: 'Contacto', sub: 'Escríbenos o llámanos', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
   { to: '/login', titulo: 'Ingresar', sub: 'Clientes y conductores', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0116 0' }
 ]

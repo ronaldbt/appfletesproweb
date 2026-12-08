@@ -146,7 +146,7 @@
         </p>
         <p class="text-slate-600 font-medium mb-10">
           ¿Quieres cotizar con nosotros? Usa la calculadora online o escríbenos por WhatsApp al
-          <a href="https://wa.me/56979796841" class="text-teal-600 font-bold hover:underline">+56 9 7979 6841</a>.
+          <a href="https://wa.me/56983420052" class="text-teal-600 font-bold hover:underline">+56 9 8342 0052</a>.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <NuxtLink
@@ -225,7 +225,7 @@ const movingCompanySchema = {
     addressRegion: 'Región Metropolitana',
     addressCountry: 'CL'
   },
-  telephone: '+56 9 7979 6841',
+  telephone: '+56 9 8342 0052',
   areaServed: {
     '@type': 'AdministrativeArea',
     name: 'Región Metropolitana de Santiago'
@@ -260,7 +260,7 @@ useHead(computed(() => ({
     { property: 'og:description', content: pageDescription },
     { property: 'og:image', content: `${siteUrl}/ejemplo-flete-sencillo.webp` },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription }

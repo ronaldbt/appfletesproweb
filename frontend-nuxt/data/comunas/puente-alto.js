@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Puente Alto | Fletes baratos y económicos Puente Alto | FletesPro",
-    "description": "Fletes en Puente Alto. Fletes baratos y económicos Puente Alto. Camión 3/4 y camioneta. Fletes Puente Alto Quilicura, Isla de Maipo, San Joaquín, El Bosque. Outlet y Homecenter. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en Puente Alto. Fletes baratos y económicos Puente Alto. Camión 3/4 y camioneta. Fletes Puente Alto Quilicura, Isla de Maipo, San Joaquín, El Bosque. Outlet y Homecenter. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "fletes puente alto, fletes economicos puente alto, fletes baratos puente alto, fletes y mudanzas puente alto, camion 3 4 puente alto, fletes puente alto quilicura, flete isla de maipo puente alto, homecenter puente alto fletes, yapo fletes puente alto"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en Puente Alto",
     "intro": "El valor del flete en Puente Alto depende del volumen y la distancia. Fletes económicos Puente Alto desde $28.000 para cargas de hasta 2 m³. Para mudanzas o cargas grandes usamos camión 3/4 o camión plano; el precio se calcula según metros cúbicos y kilómetros. Si necesitas saber cuánto sale un flete de Puente Alto a Quilicura o desde el outlet o Homecenter Puente Alto, indica origen y destino en la calculadora de esta página.",
-    "p1": "¿Cuánto sale un flete en Puente Alto? Fletes baratos Puente Alto para una camioneta con pocos bultos; fletes con camión 3/4 para mudanzas o muebles grandes. Flete de refrigerador en Puente Alto, flete para tierra o retiro de cachureos: cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis. Fletes Puente Alto con carga y descarga incluida.",
+    "p1": "¿Cuánto sale un flete en Puente Alto? Fletes baratos Puente Alto para una camioneta con pocos bultos; fletes con camión 3/4 para mudanzas o muebles grandes. Flete de refrigerador en Puente Alto, flete para tierra o retiro de cachureos: cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis. Fletes Puente Alto con carga y descarga incluida.",
     "h3Valores": "Tarifas para fletes en Puente Alto",
     "p2": "Fletes en Puente Alto con camioneta o camión 3/4. Fletes económicos y baratos en Puente Alto con precios transparentes; la calculadora y WhatsApp te dan el valor al instante."
   },
@@ -53,10 +53,10 @@ export default {
     "Retiro en Homecenter, plaza u outlet Puente Alto y entrega a domicilio.",
     "Precios transparentes; cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en Puente Alto. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en Puente Alto. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Puente Alto?",
   "faqs": [
-    { "question": "¿Cuánto sale un flete de Puente Alto a Quilicura?", "answer": "El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de Puente Alto a Quilicura indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 7979 6841. El presupuesto es gratis. Fletes Puente Alto Quilicura con tarifa clara." },
+    { "question": "¿Cuánto sale un flete de Puente Alto a Quilicura?", "answer": "El precio depende del volumen y la dirección exacta. Para saber cuánto sale un flete de Puente Alto a Quilicura indica origen y destino en la calculadora de esta página; también puedes escribir por WhatsApp al +56 9 8342 0052. El presupuesto es gratis. Fletes Puente Alto Quilicura con tarifa clara." },
     { "question": "¿Hacen fletes desde el Homecenter o outlet de Puente Alto?", "answer": "Sí. Realizamos retiro en Homecenter Puente Alto, plaza o outlet y entrega a domicilio. Fletes en Puente Alto con el mismo estándar de servicio. Indica la dirección de retiro y entrega en la calculadora para ver el precio." },
     { "question": "¿Ofrecen camión 3/4 en Puente Alto?", "answer": "Sí. Para mudanzas o cargas grandes ofrecemos fletes en Puente Alto con camión 3/4 o camión plano. Fletes económicos Puente Alto según volumen y distancia. Cotiza con la calculadora o por WhatsApp." }
   ]

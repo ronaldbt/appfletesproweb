@@ -1,34 +1,31 @@
-const SPANISH_ONLY = ['/transporte-frio', '/transporte-en-frio-santiago']
-
+/**
+ * Hreflang solo entre la home ES (/) y la home EN (/en).
+ * El resto de páginas no deben declarar alternativa en inglés
+ * (esas URLs redirigen 301 a español).
+ */
 export const useHreflang = () => {
   const route = useRoute()
   const siteUrl = 'https://fletespro.cl'
 
   const getAlternateLinks = () => {
-    const links = []
-    const pathWithoutLocale = route.path.replace(/^\/(es|en|sv|ru)/, '') || '/'
-    const basePath = pathWithoutLocale === '' ? '/' : pathWithoutLocale
-    const spanishUrl = `${siteUrl}${basePath === '/' ? '' : basePath}`
-    const spanishOnly = SPANISH_ONLY.some((path) => basePath === path || basePath.startsWith(`${path}/`))
+    const path = route.path.replace(/\/$/, '') || '/'
+    const isHomeEs = path === '/'
+    const isHomeEn = path === '/en'
 
-    links.push({ rel: 'alternate', hreflang: 'es-CL', href: spanishUrl, key: 'hreflang-es-CL' })
-    links.push({ rel: 'alternate', hreflang: 'x-default', href: spanishUrl, key: 'hreflang-x-default' })
-
-    if (!spanishOnly) {
-      const enPath = `/en${basePath === '/' ? '' : basePath}`
-      links.push({
-        rel: 'alternate',
-        hreflang: 'en',
-        href: `${siteUrl}${enPath}`,
-        key: 'hreflang-en'
-      })
+    if (isHomeEs || isHomeEn) {
+      return [
+        { rel: 'alternate', hreflang: 'es-CL', href: `${siteUrl}/`, key: 'hreflang-es-CL' },
+        { rel: 'alternate', hreflang: 'en', href: `${siteUrl}/en`, key: 'hreflang-en' },
+        { rel: 'alternate', hreflang: 'x-default', href: `${siteUrl}/`, key: 'hreflang-x-default' }
+      ]
     }
 
-    return links
+    const spanishUrl = `${siteUrl}${path}`
+    return [
+      { rel: 'alternate', hreflang: 'es-CL', href: spanishUrl, key: 'hreflang-es-CL' },
+      { rel: 'alternate', hreflang: 'x-default', href: spanishUrl, key: 'hreflang-x-default' }
+    ]
   }
-  
-  return {
-    getAlternateLinks
-  }
-}
 
+  return { getAlternateLinks }
+}

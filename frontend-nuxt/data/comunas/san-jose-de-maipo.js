@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes San José de Maipo | Fletes mudanzas San José de Maipo | FletesPro",
-    "description": "Fletes en San José de Maipo. Fletes mudanzas San José de Maipo. Fletes mudanzas fuera de Santiago. Zona cordillera. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes en San José de Maipo. Fletes mudanzas San José de Maipo. Fletes mudanzas fuera de Santiago. Zona cordillera. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "flete san jose de maipo, fletes en san jose de maipo, fletes mudanzas fuera de santiago san jose de maipo, fletes mudanzas san jose de maipo, fletes san josé de maipo"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes en San José de Maipo",
     "intro": "El valor del flete en San José de Maipo depende del volumen y la distancia. La comuna está en zona cordillera al sureste de Santiago; aplicamos tarifa por kilómetro para fletes en San José de Maipo. Fletes mudanzas San José de Maipo con precios transparentes. La calculadora de esta página te da el valor según origen y destino.",
-    "p1": "¿Cuánto cuesta un flete en San José de Maipo? Flete San José de Maipo desde Santiago, Puente Alto o Pirque con tarifa según volumen y km. Fletes mudanzas fuera de Santiago San José de Maipo para mudanzas a regiones: cotiza por WhatsApp al +56 9 7979 6841. Presupuesto gratis.",
+    "p1": "¿Cuánto cuesta un flete en San José de Maipo? Flete San José de Maipo desde Santiago, Puente Alto o Pirque con tarifa según volumen y km. Fletes mudanzas fuera de Santiago San José de Maipo para mudanzas a regiones: cotiza por WhatsApp al +56 9 8342 0052. Presupuesto gratis.",
     "h3Valores": "Tarifas para fletes en San José de Maipo",
     "p2": "Fletes en San José de Maipo con camioneta o camión según la carga. Fletes mudanzas San José de Maipo con el mismo estándar de servicio."
   },
@@ -49,10 +49,10 @@ export default {
     "Camioneta o camión según tu carga.",
     "Cotización al instante por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes en San José de Maipo. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes en San José de Maipo. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en San José de Maipo?",
   "faqs": [
-    { "question": "¿Hacen fletes en San José de Maipo?", "answer": "Sí. Realizamos fletes en San José de Maipo, flete San José de Maipo desde Santiago o Puente Alto y fletes mudanzas San José de Maipo. Fletes mudanzas fuera de Santiago San José de Maipo para regiones. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis." },
+    { "question": "¿Hacen fletes en San José de Maipo?", "answer": "Sí. Realizamos fletes en San José de Maipo, flete San José de Maipo desde Santiago o Puente Alto y fletes mudanzas San José de Maipo. Fletes mudanzas fuera de Santiago San José de Maipo para regiones. Indica origen y destino en la calculadora o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis." },
     { "question": "¿Fletes mudanzas San José de Maipo a regiones?", "answer": "Sí. Ofrecemos fletes mudanzas fuera de Santiago San José de Maipo. Cotiza por WhatsApp con origen, destino y lo que necesitas trasladar; te damos el valor sin compromiso." }
   ]
 }

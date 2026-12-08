@@ -5,7 +5,7 @@
 export default {
   "meta": {
     "title": "Fletes Til Til | Cuánto sale flete Santiago a Tiltil | FletesPro",
-    "description": "Fletes Til Til. Cuánto sale un flete de Santiago a Tiltil. Fletes San Joaquín a Tiltil. Valor flete materiales Santiago centro a Tiltil. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+    "description": "Fletes Til Til. Cuánto sale un flete de Santiago a Tiltil. Fletes San Joaquín a Tiltil. Valor flete materiales Santiago centro a Tiltil. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
     "keywords": "cuanto sale un flete de santiago a tiltil, flete de barnechea a tiltil cuanto sale, flete sodimac quilicual a tiltil valor, fletes de santiago tiltil, fletes san joaquin a tiltil, valor flete materiales santiago centro a tiltil"
   },
   "hero": {
@@ -17,7 +17,7 @@ export default {
   "precios": {
     "h2": "Precios de fletes a Tiltil",
     "intro": "El valor del flete a Tiltil depende del volumen y la distancia. Tiltil queda en zona norte; aplicamos tarifa por kilómetro. Para cuánto sale un flete de Santiago a Tiltil o valor flete materiales Santiago centro a Tiltil indica origen y destino en la calculadora.",
-    "p1": "¿Cuánto sale un flete de Santiago a Tiltil? Fletes San Joaquín a Tiltil, fletes de Santiago Tiltil: cotiza con la calculadora o por WhatsApp al +56 9 7979 6841. Presupuesto gratis. Fletes a Tiltil con carga y descarga incluida.",
+    "p1": "¿Cuánto sale un flete de Santiago a Tiltil? Fletes San Joaquín a Tiltil, fletes de Santiago Tiltil: cotiza con la calculadora o por WhatsApp al +56 9 8342 0052. Presupuesto gratis. Fletes a Tiltil con carga y descarga incluida.",
     "h3Valores": "Tarifas para fletes a Tiltil",
     "p2": "Fletes a Tiltil con camioneta o camión según el volumen. Valor flete materiales Santiago centro a Tiltil y fletes de Santiago Tiltil con el mismo estándar."
   },
@@ -50,10 +50,10 @@ export default {
     "Valor flete materiales Santiago centro a Tiltil transparente.",
     "Cotización por calculadora o WhatsApp."
   ],
-  "cierre": "Contáctanos para fletes a Tiltil. Presupuesto gratis. WhatsApp +56 9 7979 6841.",
+  "cierre": "Contáctanos para fletes a Tiltil. Presupuesto gratis. WhatsApp +56 9 8342 0052.",
   "h2Ventajas": "¿Por qué elegir FletesPro para fletes en Tiltil?",
   "faqs": [
-    { "question": "¿Cuánto sale un flete de Santiago a Tiltil?", "answer": "El precio depende del volumen y la dirección exacta. Indica origen y destino en la calculadora de esta página o escribe por WhatsApp al +56 9 7979 6841. El presupuesto es gratis. Fletes de Santiago Tiltil con tarifa clara." },
+    { "question": "¿Cuánto sale un flete de Santiago a Tiltil?", "answer": "El precio depende del volumen y la dirección exacta. Indica origen y destino en la calculadora de esta página o escribe por WhatsApp al +56 9 8342 0052. El presupuesto es gratis. Fletes de Santiago Tiltil con tarifa clara." },
     { "question": "¿Hacen fletes San Joaquín a Tiltil?", "answer": "Sí. Realizamos fletes San Joaquín a Tiltil, fletes de Santiago Tiltil y flete de Barnechea a Tiltil. Valor flete materiales Santiago centro a Tiltil también. Cotiza con la calculadora para ver el precio." }
   ]
 }

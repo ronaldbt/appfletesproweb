@@ -52,9 +52,9 @@ export default {
     'Fletes urgentes La Florida y flete urgencia desde La Florida cuando lo necesites.',
     'Calculadora en página para estimar el valor de flete desde Maipú hasta La Florida o cualquier ruta.'
   ],
-  cierre: 'Contáctanos para fletes en La Florida, fletes La Florida Macul o fletes y mudanzas La Florida. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en La Florida, fletes La Florida Macul o fletes y mudanzas La Florida. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
-    { question: '¿Cuánto cuesta un flete desde Maipú a La Florida?', answer: 'El valor de flete desde Maipú hasta La Florida depende del volumen. Usa la calculadora de esta página indicando origen (Maipú) y destino (La Florida), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.' },
+    { question: '¿Cuánto cuesta un flete desde Maipú a La Florida?', answer: 'El valor de flete desde Maipú hasta La Florida depende del volumen. Usa la calculadora de esta página indicando origen (Maipú) y destino (La Florida), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.' },
     { question: '¿Tienen camión 3/4 y camioneta para fletes La Florida?', answer: 'Sí. Ofrecemos camioneta fletes La Florida para cargas livianas, camión 3/4 flete La Florida para cargas medianas y flete camión 3/4 cerrado La Florida cuando necesites cubierta. Camión fletes La Florida para mudanzas completas.' },
     { question: '¿Hacen fletes urgentes La Florida?', answer: 'Sí. Realizamos fletes urgentes La Florida y flete urgencia desde La Florida hacia cualquier comuna. Fletes en La Florida Chile con respuesta rápida. Cotiza por WhatsApp para fletes urgentes La Florida.' },
     { question: '¿Ofrecen fletes baratos y económicos en La Florida?', answer: 'Sí. Fletes baratos La Florida y fletes económicos La Florida con tarifa base desde $28.000. Fletes en la comuna de La Florida y fletes La Florida Santiago con cotización al instante.' },

@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Fletes Pirque | Fletes y encargos Pirque | FletesPro',
-    description: 'Fletes en Pirque. Fletes y encargos Pirque. Servicio de fletes y mudanzas en Pirque y zona cordillera. Cotiza online. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+    description: 'Fletes en Pirque. Fletes y encargos Pirque. Servicio de fletes y mudanzas en Pirque y zona cordillera. Cotiza online. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
     keywords: 'fletes encargos pirque, fletes pirque, fletes en pirque, fletes y mudanzas pirque'
   },
   hero: {
@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Pirque',
     intro: 'El valor del flete en Pirque depende de la distancia y del volumen. Hasta 120 km el precio es $28.000 + $2.000 por km. La calculadora de esta página te da el precio según la ruta que indiques.',
-    p1: '¿Cuánto cuesta un flete a Pirque o fletes y encargos Pirque? Indica origen y destino en la calculadora. Fletes en Pirque desde Santiago, Puente Alto o otras comunas con tarifas transparentes. Para encargos o cargas especiales escríbenos por WhatsApp al +56 9 7979 6841. Presupuesto gratis.',
+    p1: '¿Cuánto cuesta un flete a Pirque o fletes y encargos Pirque? Indica origen y destino en la calculadora. Fletes en Pirque desde Santiago, Puente Alto o otras comunas con tarifas transparentes. Para encargos o cargas especiales escríbenos por WhatsApp al +56 9 8342 0052. Presupuesto gratis.',
     h3Valores: 'Tarifas para fletes y encargos Pirque',
     p2: 'Fletes en Pirque con camioneta o camión según la carga. Fletes y encargos Pirque con el mismo estándar de servicio: carga y descarga incluida.'
   },
@@ -57,11 +57,11 @@ export default {
     'Respuesta rápida por WhatsApp para fletes en Pirque.',
     'Calculadora en página para fletes y encargos Pirque; presupuesto gratis.'
   ],
-  cierre: 'Contáctanos para fletes en Pirque o fletes y encargos Pirque. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Pirque o fletes y encargos Pirque. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete a Pirque?',
-      answer: 'El precio depende de la distancia (origen) y el volumen. Para fletes en Pirque o fletes y encargos Pirque usa la calculadora de esta página indicando origen y destino, o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende de la distancia (origen) y el volumen. Para fletes en Pirque o fletes y encargos Pirque usa la calculadora de esta página indicando origen y destino, o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Hacen fletes y encargos en Pirque?',

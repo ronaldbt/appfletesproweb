@@ -45,7 +45,7 @@
                 Abrir WhatsApp y enviar
               </button>
             </form>
-            <p class="text-center text-slate-500 text-sm mt-6">También nos puedes llamar: <a href="tel:+56979796841" class="text-teal-600 font-bold hover:underline">+56 9 7979 6841</a></p>
+            <p class="text-center text-slate-500 text-sm mt-6">También nos puedes llamar: <a href="tel:+56983420052" class="text-teal-600 font-bold hover:underline">+56 9 8342 0052</a></p>
           </div>
         </div>
       </section>
@@ -94,9 +94,10 @@
 
 <script setup>
 import { ref } from 'vue'
+import { registrarClicWhatsapp } from '../composables/useWhatsappClick.js'
 
 const lang = ref('es')
-const WHATSAPP_NUMERO = '56979796841'
+const WHATSAPP_NUMERO = '56983420052'
 
 const form = ref({
   nombre: '',
@@ -110,6 +111,7 @@ function whatsappUrl(text) {
 
 function enviarWhatsApp() {
   const msg = `*Contacto FletesPro*\nNombre: ${form.value.nombre}\nTeléfono: ${form.value.telefono}\n\nMensaje:\n${form.value.mensaje}`
+  registrarClicWhatsapp({ pagina: '/contacto', origen: 'formulario', href: whatsappUrl(msg) })
   window.open(whatsappUrl(msg), '_blank', 'noopener')
 }
 
@@ -132,7 +134,7 @@ useHead({
     { property: 'og:description', content: 'Contacta con FletesPro para mudanzas baratas, mudanzas económicas y servicio de mudanza en Santiago. Solicita presupuesto gratis y cotiza tu mudanza online.' },
     { property: 'og:image', content: defaultImage },
     { property: 'og:site_name', content: 'FletesPro' },
-    { property: 'og:locale', content: 'es_ES' },
+    { property: 'og:locale', content: 'es_CL' },
     // Twitter Card
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:url', content: currentUrl },

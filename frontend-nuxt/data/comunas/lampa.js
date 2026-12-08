@@ -17,7 +17,7 @@ export default {
   precios: {
     h2: 'Precios de fletes en Lampa',
     intro: 'El valor del flete en Lampa depende del tipo de vehículo (camioneta o camión 3/4), el volumen y la ruta. Ofrecemos fletes económicos Lampa con tarifa base desde $28.000 (hasta 2 m³).',
-    p1: '¿Cuánto cuesta un flete de Lo Prado a Lampa o un flete Melipilla Lampa? Usa la calculadora de esta página indicando direcciones y metros cúbicos. Para flete camión 3/4 a Lampa o fletes y mudanzas en Lampa con carga más grande, escríbenos por WhatsApp al +56 9 7979 6841. Te damos el precio al instante.',
+    p1: '¿Cuánto cuesta un flete de Lo Prado a Lampa o un flete Melipilla Lampa? Usa la calculadora de esta página indicando direcciones y metros cúbicos. Para flete camión 3/4 a Lampa o fletes y mudanzas en Lampa con carga más grande, escríbenos por WhatsApp al +56 9 8342 0052. Te damos el precio al instante.',
     h3Valores: 'Tarifas claras para fletes Lampa',
     p2: 'Fletes en camioneta Lampa cuando la carga es pequeña; flete camión 3/4 a Lampa o flete camión 3/4 abierto Lampa para mudanzas. Nuestro servicio de flete de Lampa incluye carga y descarga. Cotización gratis.'
   },
@@ -62,11 +62,11 @@ export default {
     'Experiencia en flete de Lampa y fletes a Lampa para particulares y empresas.',
     'Calculadora en página y cotización gratis para fletes Lampa o flete camión 3/4 a Lampa.'
   ],
-  cierre: 'Contáctanos para fletes en Lampa, fletes a Lampa o fletes y mudanzas en Lampa. Presupuesto gratis. WhatsApp +56 9 7979 6841.',
+  cierre: 'Contáctanos para fletes en Lampa, fletes a Lampa o fletes y mudanzas en Lampa. Presupuesto gratis. WhatsApp +56 9 8342 0052.',
   faqs: [
     {
       question: '¿Cuánto cuesta un flete de Lo Prado a Lampa?',
-      answer: 'El precio depende del volumen y la dirección exacta. Para flete de Lo Prado a Lampa usa la calculadora de esta página indicando origen (Lo Prado) y destino (Lampa), o escribe por WhatsApp al +56 9 7979 6841; el presupuesto es gratis.'
+      answer: 'El precio depende del volumen y la dirección exacta. Para flete de Lo Prado a Lampa usa la calculadora de esta página indicando origen (Lo Prado) y destino (Lampa), o escribe por WhatsApp al +56 9 8342 0052; el presupuesto es gratis.'
     },
     {
       question: '¿Tienen flete camión 3/4 a Lampa?',
